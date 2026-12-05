@@ -16,7 +16,7 @@ This will automatically clone the repository, build the shared library (`liby-ra
 
 ```ymm
 import Raylib
-from Raylib import *
+import * from Raylib
 
 define function main(): {
     InitWindow(800, 600, "Raylib Window")
