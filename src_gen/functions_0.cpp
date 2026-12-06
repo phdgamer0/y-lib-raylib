@@ -43,22 +43,19 @@ void registerGenerated0(Module &m) {
 		bool r = ::IsWindowResized();
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsWindowState", {{"flag", "int"}}, "bool", "Check if one specific window flag is enabled", [](Args &a) -> Value {
+	bindAs(m, "IsWindowState", {{"*flag", "Flag | list | int"}}, "bool", "Check if one specific window flag is enabled", [](Args &a) -> Value {
 		needWindow("Window.is_state", a.line, a.col);
-		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Window.is_state: flag must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
-		bool r = ::IsWindowState((unsigned int)a.i(0));
+		bool r = ::IsWindowState((unsigned int)a.flags(0, "flag"));
 		return Value::Bool(r);
 	});
-	bindAs(m, "SetWindowState", {{"flags", "int"}}, "None", "Set window configuration state using flags", [](Args &a) -> Value {
+	bindAs(m, "SetWindowState", {{"*flags", "Flag | list | int"}}, "None", "Set window configuration state using flags", [](Args &a) -> Value {
 		needWindow("Window.set_state", a.line, a.col);
-		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Window.set_state: flags must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
-		::SetWindowState((unsigned int)a.i(0));
+		::SetWindowState((unsigned int)a.flags(0, "flags"));
 		return Value::None();
 	});
-	bindAs(m, "ClearWindowState", {{"flags", "int"}}, "None", "Clear window configuration state flags", [](Args &a) -> Value {
+	bindAs(m, "ClearWindowState", {{"*flags", "Flag | list | int"}}, "None", "Clear window configuration state flags", [](Args &a) -> Value {
 		needWindow("Window.clear_state", a.line, a.col);
-		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Window.clear_state: flags must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
-		::ClearWindowState((unsigned int)a.i(0));
+		::ClearWindowState((unsigned int)a.flags(0, "flags"));
 		return Value::None();
 	});
 	bindAs(m, "ToggleFullscreen", {}, "None", "Toggle window state: fullscreen/windowed, resizes monitor to match window resolution", [](Args &a) -> Value {
@@ -512,9 +509,8 @@ void registerGenerated0(Module &m) {
 		::TakeScreenshot(s0.c_str());
 		return Value::None();
 	});
-	bindAs(m, "SetConfigFlags", {{"flags", "int"}}, "None", "Set init configuration flags (view FLAGS)", [](Args &a) -> Value {
-		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Raylib.set_config_flags: flags must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
-		::SetConfigFlags((unsigned int)a.i(0));
+	bindAs(m, "SetConfigFlags", {{"*flags", "Flag | list | int"}}, "None", "Set init configuration flags (view FLAGS)", [](Args &a) -> Value {
+		::SetConfigFlags((unsigned int)a.flags(0, "flags"));
 		return Value::None();
 	});
 	bindAs(m, "OpenURL", {{"url", "str"}}, "None", "Open URL with default system browser (if available)", [](Args &a) -> Value {
@@ -893,9 +889,8 @@ void registerGenerated0(Module &m) {
 		long long r = (long long)::GetTouchPointCount();
 		return Value::Int(r);
 	});
-	bindAs(m, "SetGesturesEnabled", {{"flags", "int"}}, "None", "Enable a set of gestures using flags", [](Args &a) -> Value {
-		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Gesture.set_enabled: flags must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
-		::SetGesturesEnabled((unsigned int)a.i(0));
+	bindAs(m, "SetGesturesEnabled", {{"*flags", "GestureType | list | int"}}, "None", "Enable a set of gestures using flags", [](Args &a) -> Value {
+		::SetGesturesEnabled((unsigned int)a.flags(0, "flags"));
 		return Value::None();
 	});
 	bindAs(m, "IsGestureDetected", {{"gesture", "int"}}, "bool", "Check if gesture has been detected", [](Args &a) -> Value {

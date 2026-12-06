@@ -20,7 +20,7 @@ Set the seed for the random number generator [raylib: SetRandomSeed]
 .PP
 Get a random value between min and max (both included) [raylib: GetRandomValue]
 .SH FUNCTION
-.B Raylib.set_config_flags(flags: int) \-> None
+.B Raylib.set_config_flags(*flags: Flag | list | int) \-> None
 .PP
 Set init configuration flags (view FLAGS) [raylib: SetConfigFlags]
 .SH FUNCTION
@@ -3336,15 +3336,15 @@ Check if window is currently focused [raylib: IsWindowFocused]
 .PP
 Check if window has been resized last frame [raylib: IsWindowResized]
 .SH METHOD
-.B Window.is_state(flag: int) \-> bool
+.B Window.is_state(*flag: Flag | list | int) \-> bool
 .PP
 Check if one specific window flag is enabled [raylib: IsWindowState]
 .SH METHOD
-.B Window.set_state(flags: int) \-> None
+.B Window.set_state(*flags: Flag | list | int) \-> None
 .PP
 Set window configuration state using flags [raylib: SetWindowState]
 .SH METHOD
-.B Window.clear_state(flags: int) \-> None
+.B Window.clear_state(*flags: Flag | list | int) \-> None
 .PP
 Clear window configuration state flags [raylib: ClearWindowState]
 .SH METHOD
@@ -4020,7 +4020,7 @@ Get number of touch points [raylib: GetTouchPointCount]
 .PP
 Gestures: Gesture.set_enabled(flags), Gesture.is_detected(GestureType.TAP).
 .SH STATIC
-.B Gesture.set_enabled(flags: int) \-> None
+.B Gesture.set_enabled(*flags: GestureType | list | int) \-> None
 .PP
 Enable a set of gestures using flags [raylib: SetGesturesEnabled]
 .SH STATIC

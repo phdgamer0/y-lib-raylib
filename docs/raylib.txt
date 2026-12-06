@@ -22,7 +22,7 @@ FUNCTION: Raylib.get_random_value(min: int, max: int) -> int
     Get a random value between min and max (both included) [raylib: GetRandomValue]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.set_config_flags(flags: int) -> None
+FUNCTION: Raylib.set_config_flags(*flags: Flag | list | int) -> None
     Set init configuration flags (view FLAGS) [raylib: SetConfigFlags]
 
 ----------------------------------------------------------------------------
@@ -3338,15 +3338,15 @@ METHOD: Window.is_resized() -> bool
     Check if window has been resized last frame [raylib: IsWindowResized]
 
 
-METHOD: Window.is_state(flag: int) -> bool
+METHOD: Window.is_state(*flag: Flag | list | int) -> bool
     Check if one specific window flag is enabled [raylib: IsWindowState]
 
 
-METHOD: Window.set_state(flags: int) -> None
+METHOD: Window.set_state(*flags: Flag | list | int) -> None
     Set window configuration state using flags [raylib: SetWindowState]
 
 
-METHOD: Window.clear_state(flags: int) -> None
+METHOD: Window.clear_state(*flags: Flag | list | int) -> None
     Clear window configuration state flags [raylib: ClearWindowState]
 
 
@@ -4022,7 +4022,7 @@ CLASS: Raylib.Gesture
     Gestures: Gesture.set_enabled(flags), Gesture.is_detected(GestureType.TAP).
 
 
-STATIC: Gesture.set_enabled(flags: int) -> None
+STATIC: Gesture.set_enabled(*flags: GestureType | list | int) -> None
     Enable a set of gestures using flags [raylib: SetGesturesEnabled]
 
 

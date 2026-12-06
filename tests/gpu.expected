@@ -1,4 +1,6 @@
-true 320 240
+true 320 240 true false
+true true
+false
 Raylib.Window: a window is open already
 64 64 true
 Color(230, 41, 55, 255) Color(0, 255, 0, 255) Color(0, 0, 0, 255) 64

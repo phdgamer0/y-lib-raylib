@@ -340,6 +340,12 @@ class Unhandled(Exception):
     pass
 
 
+# parameters that take OR-able flags: (function, parameter) -> y-- enum. The last parameter becomes '*flags' (any
+# number of members); every flag parameter also takes one int or a list of members
+FLAG_PARAMS = {('SetWindowState', 'flags'): 'Flag', ('ClearWindowState', 'flags'): 'Flag', ('SetConfigFlags', 'flags'): 'Flag',
+               ('IsWindowState', 'flag'): 'Flag', ('SetGesturesEnabled', 'flags'): 'GestureType'}
+
+
 def bind(f, mod):
     name = f['name']
     disp = objects.display(name, f.get('params', []), f['returnType'], mod)
@@ -374,7 +380,15 @@ def bind(f, mod):
             i += 2
             ai += 1
             continue
-        if ct == 'int':
+        if (name, pn) in FLAG_PARAMS:
+            en = FLAG_PARAMS[(name, pn)]
+            if i == len(params) - 1:
+                ps.append(('*' + pn, f'{en} | list | int'))
+                call.append(f'({ct})a.flags({ai}, "{pn}")')
+            else:
+                ps.append((pn, f'{en} | list | int'))
+                call.append(f'({ct})flagsOf(a.v({ai}), "{pn}", {loc})')
+        elif ct == 'int':
             ps.append((pn, 'int')); call.append(f'(int)a.i({ai})')
         elif ct in ('unsigned int', 'unsigned char'):
             mx = '255' if ct == 'unsigned char' else '4294967295LL'

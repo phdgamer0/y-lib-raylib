@@ -74,6 +74,7 @@ C enums are y-- enums without their prefix: `Raylib.Key.SPACE`, `Raylib.MouseBut
 - Fields are snake_case (`wave.frame_count`, `font.base_size`, `model.mesh_count`). Fields a program may set take
   effect at the next call: `model.transform`, `model.mesh_material`, `model.materials[i].shader` and `.maps`,
   `shader.locs[i]`, `music.looping`.
+- Flags are enum members given one after another (or as a list): `Raylib.set_config_flags(Raylib.Flag.WINDOW_RESIZABLE, Raylib.Flag.MSAA_4X_HINT)`, `win.set_state(...)`, `win.is_state(...)`, `Raylib.Gesture.set_enabled(...)`.
 - A pointer to a number is a reference: `Raylib.Gui.check_box(bounds, "on", @checked)`, `q.to_axis_angle(axis, @angle)`.
 - Bytes are lists of ints (a str is accepted as its bytes); pixels for `texture.update` are bytes or Colors; samples
   for `sound.update` and `stream.update` are floats from -1 to 1.
