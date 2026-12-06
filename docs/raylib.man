@@ -28,7 +28,7 @@ Set init configuration flags (view FLAGS) [raylib: SetConfigFlags]
 .PP
 Open URL with default system browser (if available) [raylib: OpenURL]
 .SH FUNCTION
-.B Raylib.set_trace_log_level(log_level: int) \-> None
+.B Raylib.set_trace_log_level(log_level: LogLevel) \-> None
 .PP
 Set the current threshold (minimum) log level [raylib: SetTraceLogLevel]
 .SH FUNCTION
@@ -200,7 +200,7 @@ Check if point is within a polygon described by array of vertices [raylib: Check
 .PP
 Check the collision between two lines defined by two points each, returns collision point by reference [raylib: CheckCollisionLines]
 .SH FUNCTION
-.B Raylib.get_pixel_data_size(width: int, height: int, format: int) \-> int
+.B Raylib.get_pixel_data_size(width: int, height: int, format: PixelFormat) \-> int
 .PP
 Get pixel data size in bytes for certain format [raylib: GetPixelDataSize]
 .SH FUNCTION
@@ -1640,7 +1640,7 @@ Rectangle(x, y, width, height)
 .PP
 NPatchInfo, n\-patch layout info. A value: fields source, left, top, right, bottom, layout; a vector <...> or list in this order is accepted wherever a NPatchInfo is asked.
 .SH CONSTRUCTOR
-.B Raylib.NPatchInfo(source?: Rectangle | vector | list, left?: int, top?: int, right?: int, bottom?: int, layout?: int) \-> NPatchInfo
+.B Raylib.NPatchInfo(source?: Rectangle | vector | list, left?: int, top?: int, right?: int, bottom?: int, layout?: NPatchLayout) \-> NPatchInfo
 .PP
 Every field is optional and starts at zero.
 .SH CLASS
@@ -1648,7 +1648,7 @@ Every field is optional and starts at zero.
 .PP
 Camera, defines position/orientation in 3d space. A value: fields position, target, up, fovy, projection; a vector <...> or list in this order is accepted wherever a Camera3D is asked.
 .SH CONSTRUCTOR
-.B Raylib.Camera3D(position?: Vector3 | vector | list, target?: Vector3 | vector | list, up?: Vector3 | vector | list, fovy?: float, projection?: int) \-> Camera3D
+.B Raylib.Camera3D(position?: Vector3 | vector | list, target?: Vector3 | vector | list, up?: Vector3 | vector | list, fovy?: float, projection?: CameraProjection) \-> Camera3D
 .PP
 Every field is optional and starts at zero.
 .SH METHOD
@@ -1680,7 +1680,7 @@ Get sized screen space position for a 3d world space position [raylib: GetWorldT
 .PP
 Get camera transform matrix (view matrix) [raylib: GetCameraMatrix]
 .SH METHOD
-.B Camera3D.update(mode: int) \-> None
+.B Camera3D.update(mode: CameraMode) \-> None
 .PP
 Update camera position for selected mode [raylib: UpdateCamera]
 .SH METHOD
@@ -1848,7 +1848,7 @@ An image in CPU memory (fields width, height, mipmaps, format). Made by LoadImag
 .PP
 Load image from file into CPU memory (RAM) [raylib: LoadImage]
 .SH STATIC
-.B Image.raw(file_name: str, width: int, height: int, format: int, header_size: int) \-> Image
+.B Image.raw(file_name: str, width: int, height: int, format: PixelFormat, header_size: int) \-> Image
 .PP
 Load image from RAW file data [raylib: LoadImageRaw]
 .SH STATIC
@@ -1940,7 +1940,7 @@ Create an image from another image piece [raylib: ImageFromImage]
 .PP
 Create an image from a selected channel of another image (GRAYSCALE) [raylib: ImageFromChannel]
 .SH METHOD
-.B Image.to_format(new_format: int) \-> None
+.B Image.to_format(new_format: PixelFormat) \-> None
 .PP
 Convert image data to desired format [raylib: ImageFormat]
 .SH METHOD
@@ -2176,7 +2176,7 @@ Draw text using Font and pro parameters (rotation) [raylib: ImageDrawTextPro]
 .PP
 Load texture from image data [raylib: LoadTextureFromImage]
 .SH METHOD
-.B Image.to_cubemap(layout: int) \-> Texture
+.B Image.to_cubemap(layout: CubemapLayout) \-> Texture
 .PP
 Load cubemap from image, multiple image cubemap layouts supported [raylib: LoadTextureCubemap]
 .SH METHOD
@@ -2240,11 +2240,11 @@ Check if texture is valid (loaded in GPU) [raylib: IsTextureValid]
 .PP
 Generate GPU mipmaps for a texture [raylib: GenTextureMipmaps]
 .SH METHOD
-.B Texture.set_filter(filter: int) \-> None
+.B Texture.set_filter(filter: TextureFilter) \-> None
 .PP
 Set texture scaling filter mode [raylib: SetTextureFilter]
 .SH METHOD
-.B Texture.set_wrap(wrap: int) \-> None
+.B Texture.set_wrap(wrap: TextureWrap) \-> None
 .PP
 Set texture wrapping mode [raylib: SetTextureWrap]
 .SH METHOD
@@ -2292,7 +2292,7 @@ A framebuffer to draw into (fields id, texture, depth). RenderTexture2D is the s
 .PP
 Load texture for rendering (framebuffer) [raylib: LoadRenderTexture]
 .SH STATIC
-.B RenderTexture.with_depth(width: int, height: int, format: int) \-> RenderTexture
+.B RenderTexture.with_depth(width: int, height: int, format: PixelFormat) \-> RenderTexture
 .PP
 Load texture for rendering (framebuffer), with specific format [raylib: LoadRenderTextureEx]
 .SH METHOD
@@ -2316,7 +2316,7 @@ Begin drawing to render texture [raylib: BeginTextureMode]
 .PP
 End drawing to render texture [raylib: EndTextureMode]
 .SH METHOD
-.B RenderTexture.begin_blend_mode(mode: int) \-> None
+.B RenderTexture.begin_blend_mode(mode: BlendMode) \-> None
 .PP
 Begin blending mode (alpha, additive, multiplied, subtract, custom) [raylib: BeginBlendMode] Draws into this render texture (between begin() and end()).
 .SH METHOD
@@ -3488,7 +3488,7 @@ Begin canvas (framebuffer) drawing [raylib: BeginDrawing]
 .PP
 End canvas (framebuffer) drawing and swap buffers (double buffering) [raylib: EndDrawing]
 .SH METHOD
-.B Window.begin_blend_mode(mode: int) \-> None
+.B Window.begin_blend_mode(mode: BlendMode) \-> None
 .PP
 Begin blending mode (alpha, additive, multiplied, subtract, custom) [raylib: BeginBlendMode] Draws on the window (between begin_drawing() and end_drawing()).
 .SH METHOD
@@ -3896,27 +3896,27 @@ Every field is optional.
 .PP
 The keyboard: Keyboard.is_down(Key.A), Keyboard.key_pressed(), Keyboard.char_pressed().
 .SH STATIC
-.B Keyboard.is_pressed(key: int) \-> bool
+.B Keyboard.is_pressed(key: Key) \-> bool
 .PP
 Check if key has been pressed once [raylib: IsKeyPressed]
 .SH STATIC
-.B Keyboard.is_pressed_repeat(key: int) \-> bool
+.B Keyboard.is_pressed_repeat(key: Key) \-> bool
 .PP
 Check if key has been pressed again [raylib: IsKeyPressedRepeat]
 .SH STATIC
-.B Keyboard.is_down(key: int) \-> bool
+.B Keyboard.is_down(key: Key) \-> bool
 .PP
 Check if key is being pressed [raylib: IsKeyDown]
 .SH STATIC
-.B Keyboard.is_released(key: int) \-> bool
+.B Keyboard.is_released(key: Key) \-> bool
 .PP
 Check if key has been released once [raylib: IsKeyReleased]
 .SH STATIC
-.B Keyboard.is_up(key: int) \-> bool
+.B Keyboard.is_up(key: Key) \-> bool
 .PP
 Check if key is NOT being pressed [raylib: IsKeyUp]
 .SH STATIC
-.B Keyboard.key_pressed() \-> int
+.B Keyboard.key_pressed() \-> Key
 .PP
 Get key pressed (keycode), call it multiple times for keys queued, returns 0 when the queue is empty [raylib: GetKeyPressed]
 .SH STATIC
@@ -3924,11 +3924,11 @@ Get key pressed (keycode), call it multiple times for keys queued, returns 0 whe
 .PP
 Get char pressed (unicode), call it multiple times for chars queued, returns 0 when the queue is empty [raylib: GetCharPressed]
 .SH STATIC
-.B Keyboard.key_name(key: int) \-> str
+.B Keyboard.key_name(key: Key) \-> str
 .PP
 Get name of a QWERTY key on the current keyboard layout (eg returns string 'q' for KEY_A on an AZERTY keyboard) [raylib: GetKeyName]
 .SH STATIC
-.B Keyboard.set_exit_key(key: int) \-> None
+.B Keyboard.set_exit_key(key: Key) \-> None
 .PP
 Set a custom key to exit program (default is ESC) [raylib: SetExitKey]
 .SH CLASS
@@ -3936,19 +3936,19 @@ Set a custom key to exit program (default is ESC) [raylib: SetExitKey]
 .PP
 The mouse: Mouse.position(), Mouse.is_button_down(MouseButton.LEFT), Mouse.wheel_move().
 .SH STATIC
-.B Mouse.is_button_pressed(button: int) \-> bool
+.B Mouse.is_button_pressed(button: MouseButton) \-> bool
 .PP
 Check if mouse button has been pressed once [raylib: IsMouseButtonPressed]
 .SH STATIC
-.B Mouse.is_button_down(button: int) \-> bool
+.B Mouse.is_button_down(button: MouseButton) \-> bool
 .PP
 Check if mouse button is being pressed [raylib: IsMouseButtonDown]
 .SH STATIC
-.B Mouse.is_button_released(button: int) \-> bool
+.B Mouse.is_button_released(button: MouseButton) \-> bool
 .PP
 Check if mouse button has been released once [raylib: IsMouseButtonReleased]
 .SH STATIC
-.B Mouse.is_button_up(button: int) \-> bool
+.B Mouse.is_button_up(button: MouseButton) \-> bool
 .PP
 Check if mouse button is NOT being pressed [raylib: IsMouseButtonUp]
 .SH STATIC
@@ -3988,7 +3988,7 @@ Get mouse wheel movement for X or Y, whichever is larger [raylib: GetMouseWheelM
 .PP
 Get mouse wheel movement for both X and Y [raylib: GetMouseWheelMoveV]
 .SH STATIC
-.B Mouse.set_cursor(cursor: int) \-> None
+.B Mouse.set_cursor(cursor: MouseCursor) \-> None
 .PP
 Set mouse cursor [raylib: SetMouseCursor]
 .SH CLASS
@@ -4028,7 +4028,7 @@ Enable a set of gestures using flags [raylib: SetGesturesEnabled]
 .PP
 Check if gesture has been detected [raylib: IsGestureDetected]
 .SH STATIC
-.B Gesture.detected() \-> int
+.B Gesture.detected() \-> GestureType
 .PP
 Get latest detected gesture [raylib: GetGestureDetected]
 .SH STATIC
@@ -4620,7 +4620,7 @@ Disable backface culling [raylib: rlDisableBackfaceCulling]
 .PP
 Color mask control [raylib: rlColorMask]
 .SH STATIC
-.B Rlgl.set_cull_face(mode: int) \-> None
+.B Rlgl.set_cull_face(mode: rlCullMode) \-> None
 .PP
 Set face culling mode [raylib: rlSetCullFace]
 .SH STATIC
@@ -4700,7 +4700,7 @@ Clear used screen buffers (color and depth) [raylib: rlClearScreenBuffers]
 .PP
 Check and log OpenGL error codes [raylib: rlCheckErrors]
 .SH STATIC
-.B Rlgl.set_blend_mode(mode: int) \-> None
+.B Rlgl.set_blend_mode(mode: rlBlendMode) \-> None
 .PP
 Set blending mode [raylib: rlSetBlendMode]
 .SH STATIC
@@ -4796,7 +4796,7 @@ Unload texture from GPU memory [raylib: rlUnloadTexture]
 .PP
 Load an empty framebuffer [raylib: rlLoadFramebuffer]
 .SH STATIC
-.B Rlgl.framebuffer_attach(id: int, tex_id: int, attach_type: int, tex_type: int, mip_level: int) \-> None
+.B Rlgl.framebuffer_attach(id: int, tex_id: int, attach_type: rlFramebufferAttachType, tex_type: rlFramebufferAttachTextureType, mip_level: int) \-> None
 .PP
 Attach texture/renderbuffer to a framebuffer [raylib: rlFramebufferAttach]
 .SH STATIC
@@ -4876,7 +4876,7 @@ Copy SSBO data between buffers [raylib: rlCopyShaderBuffer]
 .PP
 Get SSBO buffer size [raylib: rlGetShaderBufferSize]
 .SH STATIC
-.B Rlgl.bind_image_texture(id: int, index: int, format: int, readonly: bool) \-> None
+.B Rlgl.bind_image_texture(id: int, index: int, format: rlPixelFormat, readonly: bool) \-> None
 .PP
 Bind image texture [raylib: rlBindImageTexture]
 .SH STATIC
@@ -5048,19 +5048,19 @@ Check if gui is locked (global state) [raylib: GuiIsLocked]
 .PP
 Set gui controls alpha (global state), alpha goes from 0.0f to 1.0f [raylib: GuiSetAlpha]
 .SH STATIC
-.B Gui.set_state(state: int) \-> None
+.B Gui.set_state(state: GuiState) \-> None
 .PP
 Set gui state (global state) [raylib: GuiSetState]
 .SH STATIC
-.B Gui.state() \-> int
+.B Gui.state() \-> GuiState
 .PP
 Get gui state (global state) [raylib: GuiGetState]
 .SH STATIC
-.B Gui.set_style(control: int, property: int, value: int) \-> None
+.B Gui.set_style(control: GuiControl, property: int, value: int) \-> None
 .PP
 Set one style property [raylib: GuiSetStyle]
 .SH STATIC
-.B Gui.style(control: int, property: int) \-> int
+.B Gui.style(control: GuiControl, property: int) \-> int
 .PP
 Get one style property [raylib: GuiGetStyle]
 .SH STATIC
@@ -5088,7 +5088,7 @@ Disable gui tooltips (global state) [raylib: GuiDisableTooltip]
 .PP
 Set tooltip string [raylib: GuiSetTooltip]
 .SH STATIC
-.B Gui.icon_text(icon_id: int, text: str | None) \-> str
+.B Gui.icon_text(icon_id: GuiIconName, text: str | None) \-> str
 .PP
 Get text with icon id prepended (if supported) [raylib: GuiIconText]
 .SH STATIC
@@ -5096,7 +5096,7 @@ Get text with icon id prepended (if supported) [raylib: GuiIconText]
 .PP
 Set default icon drawing size [raylib: GuiSetIconScale]
 .SH STATIC
-.B Gui.draw_icon(icon_id: int, pos_x: int, pos_y: int, pixel_size: int, color: Color | vector | list) \-> None
+.B Gui.draw_icon(icon_id: GuiIconName, pos_x: int, pos_y: int, pixel_size: int, color: Color | vector | list) \-> None
 .PP
 Draw icon using pixel size at specified position [raylib: GuiDrawIcon]
 .SH STATIC
@@ -5276,7 +5276,7 @@ A gamepad by index: Gamepad(0).is_button_down(GamepadButton.RIGHT_FACE_DOWN), Ga
 .PP
 The Gamepad with this index (0 is the first).
 .SH STATIC
-.B Gamepad.button_pressed() \-> int
+.B Gamepad.button_pressed() \-> GamepadButton
 .PP
 Get the last gamepad button pressed [raylib: GetGamepadButtonPressed]
 .SH STATIC
@@ -5292,19 +5292,19 @@ Check if gamepad is available [raylib: IsGamepadAvailable]
 .PP
 Get gamepad internal name id [raylib: GetGamepadName]
 .SH METHOD
-.B Gamepad.is_button_pressed(button: int) \-> bool
+.B Gamepad.is_button_pressed(button: GamepadButton) \-> bool
 .PP
 Check if gamepad button has been pressed once [raylib: IsGamepadButtonPressed]
 .SH METHOD
-.B Gamepad.is_button_down(button: int) \-> bool
+.B Gamepad.is_button_down(button: GamepadButton) \-> bool
 .PP
 Check if gamepad button is being pressed [raylib: IsGamepadButtonDown]
 .SH METHOD
-.B Gamepad.is_button_released(button: int) \-> bool
+.B Gamepad.is_button_released(button: GamepadButton) \-> bool
 .PP
 Check if gamepad button has been released once [raylib: IsGamepadButtonReleased]
 .SH METHOD
-.B Gamepad.is_button_up(button: int) \-> bool
+.B Gamepad.is_button_up(button: GamepadButton) \-> bool
 .PP
 Check if gamepad button is NOT being pressed [raylib: IsGamepadButtonUp]
 .SH METHOD
@@ -5312,7 +5312,7 @@ Check if gamepad button is NOT being pressed [raylib: IsGamepadButtonUp]
 .PP
 Get axis count for a gamepad [raylib: GetGamepadAxisCount]
 .SH METHOD
-.B Gamepad.axis_movement(axis: int) \-> float
+.B Gamepad.axis_movement(axis: GamepadAxis) \-> float
 .PP
 Get movement value for a gamepad axis [raylib: GetGamepadAxisMovement]
 .SH METHOD

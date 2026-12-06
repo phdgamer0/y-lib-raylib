@@ -30,7 +30,7 @@ FUNCTION: Raylib.open_url(url: str) -> None
     Open URL with default system browser (if available) [raylib: OpenURL]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.set_trace_log_level(log_level: int) -> None
+FUNCTION: Raylib.set_trace_log_level(log_level: LogLevel) -> None
     Set the current threshold (minimum) log level [raylib: SetTraceLogLevel]
 
 ----------------------------------------------------------------------------
@@ -202,7 +202,7 @@ FUNCTION: Raylib.check_collision_lines(start_pos1: Vector2 | vector | list, end_
     Check the collision between two lines defined by two points each, returns collision point by reference [raylib: CheckCollisionLines]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.get_pixel_data_size(width: int, height: int, format: int) -> int
+FUNCTION: Raylib.get_pixel_data_size(width: int, height: int, format: PixelFormat) -> int
     Get pixel data size in bytes for certain format [raylib: GetPixelDataSize]
 
 ----------------------------------------------------------------------------
@@ -1642,7 +1642,7 @@ CLASS: Raylib.NPatchInfo
     NPatchInfo, n-patch layout info. A value: fields source, left, top, right, bottom, layout; a vector <...> or list in this order is accepted wherever a NPatchInfo is asked.
 
 
-CONSTRUCTOR: Raylib.NPatchInfo(source?: Rectangle | vector | list, left?: int, top?: int, right?: int, bottom?: int, layout?: int) -> NPatchInfo
+CONSTRUCTOR: Raylib.NPatchInfo(source?: Rectangle | vector | list, left?: int, top?: int, right?: int, bottom?: int, layout?: NPatchLayout) -> NPatchInfo
     Every field is optional and starts at zero.
 
 ----------------------------------------------------------------------------
@@ -1650,7 +1650,7 @@ CLASS: Raylib.Camera3D
     Camera, defines position/orientation in 3d space. A value: fields position, target, up, fovy, projection; a vector <...> or list in this order is accepted wherever a Camera3D is asked.
 
 
-CONSTRUCTOR: Raylib.Camera3D(position?: Vector3 | vector | list, target?: Vector3 | vector | list, up?: Vector3 | vector | list, fovy?: float, projection?: int) -> Camera3D
+CONSTRUCTOR: Raylib.Camera3D(position?: Vector3 | vector | list, target?: Vector3 | vector | list, up?: Vector3 | vector | list, fovy?: float, projection?: CameraProjection) -> Camera3D
     Every field is optional and starts at zero.
 
 
@@ -1682,7 +1682,7 @@ METHOD: Camera3D.matrix() -> Matrix
     Get camera transform matrix (view matrix) [raylib: GetCameraMatrix]
 
 
-METHOD: Camera3D.update(mode: int) -> None
+METHOD: Camera3D.update(mode: CameraMode) -> None
     Update camera position for selected mode [raylib: UpdateCamera]
 
 
@@ -1850,7 +1850,7 @@ CONSTRUCTOR: Raylib.Image(file_name: str) -> Image
     Load image from file into CPU memory (RAM) [raylib: LoadImage]
 
 
-STATIC: Image.raw(file_name: str, width: int, height: int, format: int, header_size: int) -> Image
+STATIC: Image.raw(file_name: str, width: int, height: int, format: PixelFormat, header_size: int) -> Image
     Load image from RAW file data [raylib: LoadImageRaw]
 
 
@@ -1942,7 +1942,7 @@ METHOD: Image.channel(selected_channel: int) -> Image
     Create an image from a selected channel of another image (GRAYSCALE) [raylib: ImageFromChannel]
 
 
-METHOD: Image.to_format(new_format: int) -> None
+METHOD: Image.to_format(new_format: PixelFormat) -> None
     Convert image data to desired format [raylib: ImageFormat]
 
 
@@ -2178,7 +2178,7 @@ METHOD: Image.to_texture() -> Texture
     Load texture from image data [raylib: LoadTextureFromImage]
 
 
-METHOD: Image.to_cubemap(layout: int) -> Texture
+METHOD: Image.to_cubemap(layout: CubemapLayout) -> Texture
     Load cubemap from image, multiple image cubemap layouts supported [raylib: LoadTextureCubemap]
 
 
@@ -2242,11 +2242,11 @@ METHOD: Texture.gen_mipmaps() -> None
     Generate GPU mipmaps for a texture [raylib: GenTextureMipmaps]
 
 
-METHOD: Texture.set_filter(filter: int) -> None
+METHOD: Texture.set_filter(filter: TextureFilter) -> None
     Set texture scaling filter mode [raylib: SetTextureFilter]
 
 
-METHOD: Texture.set_wrap(wrap: int) -> None
+METHOD: Texture.set_wrap(wrap: TextureWrap) -> None
     Set texture wrapping mode [raylib: SetTextureWrap]
 
 
@@ -2294,7 +2294,7 @@ CONSTRUCTOR: Raylib.RenderTexture(width: int, height: int) -> RenderTexture
     Load texture for rendering (framebuffer) [raylib: LoadRenderTexture]
 
 
-STATIC: RenderTexture.with_depth(width: int, height: int, format: int) -> RenderTexture
+STATIC: RenderTexture.with_depth(width: int, height: int, format: PixelFormat) -> RenderTexture
     Load texture for rendering (framebuffer), with specific format [raylib: LoadRenderTextureEx]
 
 
@@ -2318,7 +2318,7 @@ METHOD: RenderTexture.end() -> None
     End drawing to render texture [raylib: EndTextureMode]
 
 
-METHOD: RenderTexture.begin_blend_mode(mode: int) -> None
+METHOD: RenderTexture.begin_blend_mode(mode: BlendMode) -> None
     Begin blending mode (alpha, additive, multiplied, subtract, custom) [raylib: BeginBlendMode] Draws into this render texture (between begin() and end()).
 
 
@@ -3490,7 +3490,7 @@ METHOD: Window.end_drawing() -> None
     End canvas (framebuffer) drawing and swap buffers (double buffering) [raylib: EndDrawing]
 
 
-METHOD: Window.begin_blend_mode(mode: int) -> None
+METHOD: Window.begin_blend_mode(mode: BlendMode) -> None
     Begin blending mode (alpha, additive, multiplied, subtract, custom) [raylib: BeginBlendMode] Draws on the window (between begin_drawing() and end_drawing()).
 
 
@@ -3898,27 +3898,27 @@ CLASS: Raylib.Keyboard
     The keyboard: Keyboard.is_down(Key.A), Keyboard.key_pressed(), Keyboard.char_pressed().
 
 
-STATIC: Keyboard.is_pressed(key: int) -> bool
+STATIC: Keyboard.is_pressed(key: Key) -> bool
     Check if key has been pressed once [raylib: IsKeyPressed]
 
 
-STATIC: Keyboard.is_pressed_repeat(key: int) -> bool
+STATIC: Keyboard.is_pressed_repeat(key: Key) -> bool
     Check if key has been pressed again [raylib: IsKeyPressedRepeat]
 
 
-STATIC: Keyboard.is_down(key: int) -> bool
+STATIC: Keyboard.is_down(key: Key) -> bool
     Check if key is being pressed [raylib: IsKeyDown]
 
 
-STATIC: Keyboard.is_released(key: int) -> bool
+STATIC: Keyboard.is_released(key: Key) -> bool
     Check if key has been released once [raylib: IsKeyReleased]
 
 
-STATIC: Keyboard.is_up(key: int) -> bool
+STATIC: Keyboard.is_up(key: Key) -> bool
     Check if key is NOT being pressed [raylib: IsKeyUp]
 
 
-STATIC: Keyboard.key_pressed() -> int
+STATIC: Keyboard.key_pressed() -> Key
     Get key pressed (keycode), call it multiple times for keys queued, returns 0 when the queue is empty [raylib: GetKeyPressed]
 
 
@@ -3926,11 +3926,11 @@ STATIC: Keyboard.char_pressed() -> int
     Get char pressed (unicode), call it multiple times for chars queued, returns 0 when the queue is empty [raylib: GetCharPressed]
 
 
-STATIC: Keyboard.key_name(key: int) -> str
+STATIC: Keyboard.key_name(key: Key) -> str
     Get name of a QWERTY key on the current keyboard layout (eg returns string 'q' for KEY_A on an AZERTY keyboard) [raylib: GetKeyName]
 
 
-STATIC: Keyboard.set_exit_key(key: int) -> None
+STATIC: Keyboard.set_exit_key(key: Key) -> None
     Set a custom key to exit program (default is ESC) [raylib: SetExitKey]
 
 ----------------------------------------------------------------------------
@@ -3938,19 +3938,19 @@ CLASS: Raylib.Mouse
     The mouse: Mouse.position(), Mouse.is_button_down(MouseButton.LEFT), Mouse.wheel_move().
 
 
-STATIC: Mouse.is_button_pressed(button: int) -> bool
+STATIC: Mouse.is_button_pressed(button: MouseButton) -> bool
     Check if mouse button has been pressed once [raylib: IsMouseButtonPressed]
 
 
-STATIC: Mouse.is_button_down(button: int) -> bool
+STATIC: Mouse.is_button_down(button: MouseButton) -> bool
     Check if mouse button is being pressed [raylib: IsMouseButtonDown]
 
 
-STATIC: Mouse.is_button_released(button: int) -> bool
+STATIC: Mouse.is_button_released(button: MouseButton) -> bool
     Check if mouse button has been released once [raylib: IsMouseButtonReleased]
 
 
-STATIC: Mouse.is_button_up(button: int) -> bool
+STATIC: Mouse.is_button_up(button: MouseButton) -> bool
     Check if mouse button is NOT being pressed [raylib: IsMouseButtonUp]
 
 
@@ -3990,7 +3990,7 @@ STATIC: Mouse.wheel_move_v() -> Vector2
     Get mouse wheel movement for both X and Y [raylib: GetMouseWheelMoveV]
 
 
-STATIC: Mouse.set_cursor(cursor: int) -> None
+STATIC: Mouse.set_cursor(cursor: MouseCursor) -> None
     Set mouse cursor [raylib: SetMouseCursor]
 
 ----------------------------------------------------------------------------
@@ -4030,7 +4030,7 @@ STATIC: Gesture.is_detected(gesture: int) -> bool
     Check if gesture has been detected [raylib: IsGestureDetected]
 
 
-STATIC: Gesture.detected() -> int
+STATIC: Gesture.detected() -> GestureType
     Get latest detected gesture [raylib: GetGestureDetected]
 
 
@@ -4622,7 +4622,7 @@ STATIC: Rlgl.color_mask(r: bool, g: bool, b: bool, a: bool) -> None
     Color mask control [raylib: rlColorMask]
 
 
-STATIC: Rlgl.set_cull_face(mode: int) -> None
+STATIC: Rlgl.set_cull_face(mode: rlCullMode) -> None
     Set face culling mode [raylib: rlSetCullFace]
 
 
@@ -4702,7 +4702,7 @@ STATIC: Rlgl.check_errors() -> None
     Check and log OpenGL error codes [raylib: rlCheckErrors]
 
 
-STATIC: Rlgl.set_blend_mode(mode: int) -> None
+STATIC: Rlgl.set_blend_mode(mode: rlBlendMode) -> None
     Set blending mode [raylib: rlSetBlendMode]
 
 
@@ -4798,7 +4798,7 @@ STATIC: Rlgl.load_framebuffer() -> int
     Load an empty framebuffer [raylib: rlLoadFramebuffer]
 
 
-STATIC: Rlgl.framebuffer_attach(id: int, tex_id: int, attach_type: int, tex_type: int, mip_level: int) -> None
+STATIC: Rlgl.framebuffer_attach(id: int, tex_id: int, attach_type: rlFramebufferAttachType, tex_type: rlFramebufferAttachTextureType, mip_level: int) -> None
     Attach texture/renderbuffer to a framebuffer [raylib: rlFramebufferAttach]
 
 
@@ -4878,7 +4878,7 @@ STATIC: Rlgl.shader_buffer_size(id: int) -> int
     Get SSBO buffer size [raylib: rlGetShaderBufferSize]
 
 
-STATIC: Rlgl.bind_image_texture(id: int, index: int, format: int, readonly: bool) -> None
+STATIC: Rlgl.bind_image_texture(id: int, index: int, format: rlPixelFormat, readonly: bool) -> None
     Bind image texture [raylib: rlBindImageTexture]
 
 
@@ -5050,19 +5050,19 @@ STATIC: Gui.set_alpha(alpha: float) -> None
     Set gui controls alpha (global state), alpha goes from 0.0f to 1.0f [raylib: GuiSetAlpha]
 
 
-STATIC: Gui.set_state(state: int) -> None
+STATIC: Gui.set_state(state: GuiState) -> None
     Set gui state (global state) [raylib: GuiSetState]
 
 
-STATIC: Gui.state() -> int
+STATIC: Gui.state() -> GuiState
     Get gui state (global state) [raylib: GuiGetState]
 
 
-STATIC: Gui.set_style(control: int, property: int, value: int) -> None
+STATIC: Gui.set_style(control: GuiControl, property: int, value: int) -> None
     Set one style property [raylib: GuiSetStyle]
 
 
-STATIC: Gui.style(control: int, property: int) -> int
+STATIC: Gui.style(control: GuiControl, property: int) -> int
     Get one style property [raylib: GuiGetStyle]
 
 
@@ -5090,7 +5090,7 @@ STATIC: Gui.set_tooltip(tooltip: str | None) -> None
     Set tooltip string [raylib: GuiSetTooltip]
 
 
-STATIC: Gui.icon_text(icon_id: int, text: str | None) -> str
+STATIC: Gui.icon_text(icon_id: GuiIconName, text: str | None) -> str
     Get text with icon id prepended (if supported) [raylib: GuiIconText]
 
 
@@ -5098,7 +5098,7 @@ STATIC: Gui.set_icon_scale(scale: int) -> None
     Set default icon drawing size [raylib: GuiSetIconScale]
 
 
-STATIC: Gui.draw_icon(icon_id: int, pos_x: int, pos_y: int, pixel_size: int, color: Color | vector | list) -> None
+STATIC: Gui.draw_icon(icon_id: GuiIconName, pos_x: int, pos_y: int, pixel_size: int, color: Color | vector | list) -> None
     Draw icon using pixel size at specified position [raylib: GuiDrawIcon]
 
 
@@ -5278,7 +5278,7 @@ CONSTRUCTOR: Raylib.Gamepad(index: int) -> Gamepad
     The Gamepad with this index (0 is the first).
 
 
-STATIC: Gamepad.button_pressed() -> int
+STATIC: Gamepad.button_pressed() -> GamepadButton
     Get the last gamepad button pressed [raylib: GetGamepadButtonPressed]
 
 
@@ -5294,19 +5294,19 @@ METHOD: Gamepad.name() -> str
     Get gamepad internal name id [raylib: GetGamepadName]
 
 
-METHOD: Gamepad.is_button_pressed(button: int) -> bool
+METHOD: Gamepad.is_button_pressed(button: GamepadButton) -> bool
     Check if gamepad button has been pressed once [raylib: IsGamepadButtonPressed]
 
 
-METHOD: Gamepad.is_button_down(button: int) -> bool
+METHOD: Gamepad.is_button_down(button: GamepadButton) -> bool
     Check if gamepad button is being pressed [raylib: IsGamepadButtonDown]
 
 
-METHOD: Gamepad.is_button_released(button: int) -> bool
+METHOD: Gamepad.is_button_released(button: GamepadButton) -> bool
     Check if gamepad button has been released once [raylib: IsGamepadButtonReleased]
 
 
-METHOD: Gamepad.is_button_up(button: int) -> bool
+METHOD: Gamepad.is_button_up(button: GamepadButton) -> bool
     Check if gamepad button is NOT being pressed [raylib: IsGamepadButtonUp]
 
 
@@ -5314,7 +5314,7 @@ METHOD: Gamepad.axis_count() -> int
     Get axis count for a gamepad [raylib: GetGamepadAxisCount]
 
 
-METHOD: Gamepad.axis_movement(axis: int) -> float
+METHOD: Gamepad.axis_movement(axis: GamepadAxis) -> float
     Get movement value for a gamepad axis [raylib: GetGamepadAxisMovement]
 
 

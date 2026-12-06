@@ -42,3 +42,6 @@ Color.r must be from 0 to 255
 Image.gen_color: raylib could not make the Image (see raylib's log above)
 AudioDevice.set_master_volume: no audio device is open (an AudioDevice, Sound, Music or AudioStream opens it)
 Vector2: division by zero
+false false
+Raylib.Keyboard.is_down: argument 1 'key' must be Key, got int
+Raylib.Mouse.is_button_down: argument 1 'button' must be MouseButton, got int

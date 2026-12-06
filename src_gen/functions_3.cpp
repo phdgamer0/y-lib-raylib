@@ -452,7 +452,7 @@ void registerGenerated3(Module &m) {
 		::rlColorMask(a.b(0), a.b(1), a.b(2), a.b(3));
 		return Value::None();
 	});
-	bindAs(m, "rlSetCullFace", {{"mode", "int"}}, "None", "Set face culling mode", [](Args &a) -> Value {
+	bindAs(m, "rlSetCullFace", {{"mode", "rlCullMode"}}, "None", "Set face culling mode", [](Args &a) -> Value {
 		needWindow("Rlgl.set_cull_face", a.line, a.col);
 		::rlSetCullFace((int)a.i(0));
 		return Value::None();
@@ -556,7 +556,7 @@ void registerGenerated3(Module &m) {
 		::rlCheckErrors();
 		return Value::None();
 	});
-	bindAs(m, "rlSetBlendMode", {{"mode", "int"}}, "None", "Set blending mode", [](Args &a) -> Value {
+	bindAs(m, "rlSetBlendMode", {{"mode", "rlBlendMode"}}, "None", "Set blending mode", [](Args &a) -> Value {
 		needWindow("Rlgl.set_blend_mode", a.line, a.col);
 		::rlSetBlendMode((int)a.i(0));
 		return Value::None();
@@ -684,7 +684,7 @@ void registerGenerated3(Module &m) {
 		long long r = (long long)::rlLoadFramebuffer();
 		return Value::Int(r);
 	});
-	bindAs(m, "rlFramebufferAttach", {{"id", "int"}, {"texId", "int"}, {"attachType", "int"}, {"texType", "int"}, {"mipLevel", "int"}}, "None", "Attach texture/renderbuffer to a framebuffer", [](Args &a) -> Value {
+	bindAs(m, "rlFramebufferAttach", {{"id", "int"}, {"texId", "int"}, {"attachType", "rlFramebufferAttachType"}, {"texType", "rlFramebufferAttachTextureType"}, {"mipLevel", "int"}}, "None", "Attach texture/renderbuffer to a framebuffer", [](Args &a) -> Value {
 		needWindow("Rlgl.framebuffer_attach", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.framebuffer_attach: id must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		if (a.i(1) < 0 || a.i(1) > 4294967295LL) throw ValueError("Rlgl.framebuffer_attach: texId must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
@@ -815,7 +815,7 @@ void registerGenerated3(Module &m) {
 		long long r = (long long)::rlGetShaderBufferSize((unsigned int)a.i(0));
 		return Value::Int(r);
 	});
-	bindAs(m, "rlBindImageTexture", {{"id", "int"}, {"index", "int"}, {"format", "int"}, {"readonly", "bool"}}, "None", "Bind image texture", [](Args &a) -> Value {
+	bindAs(m, "rlBindImageTexture", {{"id", "int"}, {"index", "int"}, {"format", "rlPixelFormat"}, {"readonly", "bool"}}, "None", "Bind image texture", [](Args &a) -> Value {
 		needWindow("Rlgl.bind_image_texture", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.bind_image_texture: id must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		if (a.i(1) < 0 || a.i(1) > 4294967295LL) throw ValueError("Rlgl.bind_image_texture: index must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
@@ -913,22 +913,22 @@ void registerGenerated3(Module &m) {
 		::GuiSetAlpha((float)a.f(0));
 		return Value::None();
 	});
-	bindAs(m, "GuiSetState", {{"state", "int"}}, "None", "Set gui state (global state)", [](Args &a) -> Value {
+	bindAs(m, "GuiSetState", {{"state", "GuiState"}}, "None", "Set gui state (global state)", [](Args &a) -> Value {
 		needWindow("Gui.set_state", a.line, a.col);
 		::GuiSetState((int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "GuiGetState", {}, "int", "Get gui state (global state)", [](Args &a) -> Value {
+	bindAs(m, "GuiGetState", {}, "GuiState", "Get gui state (global state)", [](Args &a) -> Value {
 		needWindow("Gui.state", a.line, a.col);
 		long long r = (long long)::GuiGetState();
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiSetStyle", {{"control", "int"}, {"property", "int"}, {"value", "int"}}, "None", "Set one style property", [](Args &a) -> Value {
+	bindAs(m, "GuiSetStyle", {{"control", "GuiControl"}, {"property", "int"}, {"value", "int"}}, "None", "Set one style property", [](Args &a) -> Value {
 		needWindow("Gui.set_style", a.line, a.col);
 		::GuiSetStyle((int)a.i(0), (int)a.i(1), (int)a.i(2));
 		return Value::None();
 	});
-	bindAs(m, "GuiGetStyle", {{"control", "int"}, {"property", "int"}}, "int", "Get one style property", [](Args &a) -> Value {
+	bindAs(m, "GuiGetStyle", {{"control", "GuiControl"}, {"property", "int"}}, "int", "Get one style property", [](Args &a) -> Value {
 		needWindow("Gui.style", a.line, a.col);
 		long long r = (long long)::GuiGetStyle((int)a.i(0), (int)a.i(1));
 		return Value::Int(r);
@@ -966,7 +966,7 @@ void registerGenerated3(Module &m) {
 		::GuiSetTooltip((a.has(0) ? s0.c_str() : nullptr));
 		return Value::None();
 	});
-	bindAs(m, "GuiIconText", {{"iconId", "int"}, {"text", "str | None"}}, "str", "Get text with icon id prepended (if supported)", [](Args &a) -> Value {
+	bindAs(m, "GuiIconText", {{"iconId", "GuiIconName"}, {"text", "str | None"}}, "str", "Get text with icon id prepended (if supported)", [](Args &a) -> Value {
 		needWindow("Gui.icon_text", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		const char *r = ::GuiIconText((int)a.i(0), (a.has(1) ? s1.c_str() : nullptr));
@@ -978,7 +978,7 @@ void registerGenerated3(Module &m) {
 		::GuiSetIconScale((int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "GuiDrawIcon", {{"iconId", "int"}, {"posX", "int"}, {"posY", "int"}, {"pixelSize", "int"}, {"color", "Color | vector | list"}}, "None", "Draw icon using pixel size at specified position", [](Args &a) -> Value {
+	bindAs(m, "GuiDrawIcon", {{"iconId", "GuiIconName"}, {"posX", "int"}, {"posY", "int"}, {"pixelSize", "int"}, {"color", "Color | vector | list"}}, "None", "Draw icon using pixel size at specified position", [](Args &a) -> Value {
 		needWindow("Gui.draw_icon", a.line, a.col);
 		Color p4 = Color_in(a.v(4), "color", a.line, a.col);
 		::GuiDrawIcon((int)a.i(0), (int)a.i(1), (int)a.i(2), (int)a.i(3), p4);

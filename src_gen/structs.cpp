@@ -858,7 +858,7 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("NPatchInfo", "NPatchInfo, n-patch layout info. A value: fields source, left, top, right, bottom, layout; a vector <...> or list in this order is accepted wherever a NPatchInfo is asked.");
 		NPatchInfo_cls = &C;
 		addClass(&C);
-		C.ctor({{"source?", "Rectangle | vector | list"}, {"left?", "int"}, {"top?", "int"}, {"right?", "int"}, {"bottom?", "int"}, {"layout?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		C.ctor({{"source?", "Rectangle | vector | list"}, {"left?", "int"}, {"top?", "int"}, {"right?", "int"}, {"bottom?", "int"}, {"layout?", "NPatchLayout"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			NPatchInfo x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.source = Rectangle_in(a.v(0), "NPatchInfo", a.line, a.col);
@@ -875,7 +875,7 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("Camera3D", "Camera, defines position/orientation in 3d space. A value: fields position, target, up, fovy, projection; a vector <...> or list in this order is accepted wherever a Camera3D is asked.");
 		Camera3D_cls = &C;
 		addClass(&C);
-		C.ctor({{"position?", "Vector3 | vector | list"}, {"target?", "Vector3 | vector | list"}, {"up?", "Vector3 | vector | list"}, {"fovy?", "float"}, {"projection?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		C.ctor({{"position?", "Vector3 | vector | list"}, {"target?", "Vector3 | vector | list"}, {"up?", "Vector3 | vector | list"}, {"fovy?", "float"}, {"projection?", "CameraProjection"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			Camera3D x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.position = Vector3_in(a.v(0), "Camera3D", a.line, a.col);

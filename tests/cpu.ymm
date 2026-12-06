@@ -98,4 +98,8 @@ define function main(): {
     try: { Raylib.AudioDevice.set_master_volume(0.5) } catch Error as e do: { println(e.message) }
     let zero = Raylib.get_random_value(0, 0)
     try: { println(a / zero) } catch Error as e do: { println(e.message) }
+    ~ enum parameters take only members; key_pressed() gives a Key
+    println(Raylib.Keyboard.is_down(Raylib.Key.A), Raylib.Keyboard.is_down(65))
+    try: { Raylib.Keyboard.is_down(12345) } catch Error as e do: { println(e.message) }
+    try: { Raylib.Mouse.is_button_down(Raylib.Key.A) } catch Error as e do: { println(e.message) }
 }

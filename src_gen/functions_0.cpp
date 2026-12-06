@@ -328,7 +328,7 @@ void registerGenerated0(Module &m) {
 		::EndShaderMode();
 		return Value::None();
 	});
-	bindAs(m, "BeginBlendMode", {{"mode", "int"}}, "None", "Begin blending mode (alpha, additive, multiplied, subtract, custom)", [](Args &a) -> Value {
+	bindAs(m, "BeginBlendMode", {{"mode", "BlendMode"}}, "None", "Begin blending mode (alpha, additive, multiplied, subtract, custom)", [](Args &a) -> Value {
 		needWindow("Window.begin_blend_mode", a.line, a.col);
 		::BeginBlendMode((int)a.i(0));
 		return Value::None();
@@ -518,7 +518,7 @@ void registerGenerated0(Module &m) {
 		::OpenURL(s0.c_str());
 		return Value::None();
 	});
-	bindAs(m, "SetTraceLogLevel", {{"logLevel", "int"}}, "None", "Set the current threshold (minimum) log level", [](Args &a) -> Value {
+	bindAs(m, "SetTraceLogLevel", {{"logLevel", "LogLevel"}}, "None", "Set the current threshold (minimum) log level", [](Args &a) -> Value {
 		::SetTraceLogLevel((int)a.i(0));
 		return Value::None();
 	});
@@ -719,27 +719,27 @@ void registerGenerated0(Module &m) {
 		::PlayAutomationEvent(p0);
 		return Value::None();
 	});
-	bindAs(m, "IsKeyPressed", {{"key", "int"}}, "bool", "Check if key has been pressed once", [](Args &a) -> Value {
+	bindAs(m, "IsKeyPressed", {{"key", "Key"}}, "bool", "Check if key has been pressed once", [](Args &a) -> Value {
 		bool r = ::IsKeyPressed((int)a.i(0));
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsKeyPressedRepeat", {{"key", "int"}}, "bool", "Check if key has been pressed again", [](Args &a) -> Value {
+	bindAs(m, "IsKeyPressedRepeat", {{"key", "Key"}}, "bool", "Check if key has been pressed again", [](Args &a) -> Value {
 		bool r = ::IsKeyPressedRepeat((int)a.i(0));
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsKeyDown", {{"key", "int"}}, "bool", "Check if key is being pressed", [](Args &a) -> Value {
+	bindAs(m, "IsKeyDown", {{"key", "Key"}}, "bool", "Check if key is being pressed", [](Args &a) -> Value {
 		bool r = ::IsKeyDown((int)a.i(0));
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsKeyReleased", {{"key", "int"}}, "bool", "Check if key has been released once", [](Args &a) -> Value {
+	bindAs(m, "IsKeyReleased", {{"key", "Key"}}, "bool", "Check if key has been released once", [](Args &a) -> Value {
 		bool r = ::IsKeyReleased((int)a.i(0));
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsKeyUp", {{"key", "int"}}, "bool", "Check if key is NOT being pressed", [](Args &a) -> Value {
+	bindAs(m, "IsKeyUp", {{"key", "Key"}}, "bool", "Check if key is NOT being pressed", [](Args &a) -> Value {
 		bool r = ::IsKeyUp((int)a.i(0));
 		return Value::Bool(r);
 	});
-	bindAs(m, "GetKeyPressed", {}, "int", "Get key pressed (keycode), call it multiple times for keys queued, returns 0 when the queue is empty", [](Args &a) -> Value {
+	bindAs(m, "GetKeyPressed", {}, "Key", "Get key pressed (keycode), call it multiple times for keys queued, returns 0 when the queue is empty", [](Args &a) -> Value {
 		long long r = (long long)::GetKeyPressed();
 		return Value::Int(r);
 	});
@@ -747,12 +747,12 @@ void registerGenerated0(Module &m) {
 		long long r = (long long)::GetCharPressed();
 		return Value::Int(r);
 	});
-	bindAs(m, "GetKeyName", {{"key", "int"}}, "str", "Get name of a QWERTY key on the current keyboard layout (eg returns string 'q' for KEY_A on an AZERTY keyboard)", [](Args &a) -> Value {
+	bindAs(m, "GetKeyName", {{"key", "Key"}}, "str", "Get name of a QWERTY key on the current keyboard layout (eg returns string 'q' for KEY_A on an AZERTY keyboard)", [](Args &a) -> Value {
 		const char *r = ::GetKeyName((int)a.i(0));
 		std::string s = r ? r : "";
 		return Value::String(s);
 	});
-	bindAs(m, "SetExitKey", {{"key", "int"}}, "None", "Set a custom key to exit program (default is ESC)", [](Args &a) -> Value {
+	bindAs(m, "SetExitKey", {{"key", "Key"}}, "None", "Set a custom key to exit program (default is ESC)", [](Args &a) -> Value {
 		::SetExitKey((int)a.i(0));
 		return Value::None();
 	});
@@ -765,23 +765,23 @@ void registerGenerated0(Module &m) {
 		std::string s = r ? r : "";
 		return Value::String(s);
 	});
-	bindAs(m, "IsGamepadButtonPressed", {{"gamepad", "int"}, {"button", "int"}}, "bool", "Check if gamepad button has been pressed once", [](Args &a) -> Value {
+	bindAs(m, "IsGamepadButtonPressed", {{"gamepad", "int"}, {"button", "GamepadButton"}}, "bool", "Check if gamepad button has been pressed once", [](Args &a) -> Value {
 		bool r = ::IsGamepadButtonPressed((int)a.i(0), (int)a.i(1));
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsGamepadButtonDown", {{"gamepad", "int"}, {"button", "int"}}, "bool", "Check if gamepad button is being pressed", [](Args &a) -> Value {
+	bindAs(m, "IsGamepadButtonDown", {{"gamepad", "int"}, {"button", "GamepadButton"}}, "bool", "Check if gamepad button is being pressed", [](Args &a) -> Value {
 		bool r = ::IsGamepadButtonDown((int)a.i(0), (int)a.i(1));
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsGamepadButtonReleased", {{"gamepad", "int"}, {"button", "int"}}, "bool", "Check if gamepad button has been released once", [](Args &a) -> Value {
+	bindAs(m, "IsGamepadButtonReleased", {{"gamepad", "int"}, {"button", "GamepadButton"}}, "bool", "Check if gamepad button has been released once", [](Args &a) -> Value {
 		bool r = ::IsGamepadButtonReleased((int)a.i(0), (int)a.i(1));
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsGamepadButtonUp", {{"gamepad", "int"}, {"button", "int"}}, "bool", "Check if gamepad button is NOT being pressed", [](Args &a) -> Value {
+	bindAs(m, "IsGamepadButtonUp", {{"gamepad", "int"}, {"button", "GamepadButton"}}, "bool", "Check if gamepad button is NOT being pressed", [](Args &a) -> Value {
 		bool r = ::IsGamepadButtonUp((int)a.i(0), (int)a.i(1));
 		return Value::Bool(r);
 	});
-	bindAs(m, "GetGamepadButtonPressed", {}, "int", "Get the last gamepad button pressed", [](Args &a) -> Value {
+	bindAs(m, "GetGamepadButtonPressed", {}, "GamepadButton", "Get the last gamepad button pressed", [](Args &a) -> Value {
 		long long r = (long long)::GetGamepadButtonPressed();
 		return Value::Int(r);
 	});
@@ -789,7 +789,7 @@ void registerGenerated0(Module &m) {
 		long long r = (long long)::GetGamepadAxisCount((int)a.i(0));
 		return Value::Int(r);
 	});
-	bindAs(m, "GetGamepadAxisMovement", {{"gamepad", "int"}, {"axis", "int"}}, "float", "Get movement value for a gamepad axis", [](Args &a) -> Value {
+	bindAs(m, "GetGamepadAxisMovement", {{"gamepad", "int"}, {"axis", "GamepadAxis"}}, "float", "Get movement value for a gamepad axis", [](Args &a) -> Value {
 		double r = ::GetGamepadAxisMovement((int)a.i(0), (int)a.i(1));
 		return Value::Float(r);
 	});
@@ -803,19 +803,19 @@ void registerGenerated0(Module &m) {
 		::SetGamepadVibration((int)a.i(0), (float)a.f(1), (float)a.f(2), (float)a.f(3));
 		return Value::None();
 	});
-	bindAs(m, "IsMouseButtonPressed", {{"button", "int"}}, "bool", "Check if mouse button has been pressed once", [](Args &a) -> Value {
+	bindAs(m, "IsMouseButtonPressed", {{"button", "MouseButton"}}, "bool", "Check if mouse button has been pressed once", [](Args &a) -> Value {
 		bool r = ::IsMouseButtonPressed((int)a.i(0));
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsMouseButtonDown", {{"button", "int"}}, "bool", "Check if mouse button is being pressed", [](Args &a) -> Value {
+	bindAs(m, "IsMouseButtonDown", {{"button", "MouseButton"}}, "bool", "Check if mouse button is being pressed", [](Args &a) -> Value {
 		bool r = ::IsMouseButtonDown((int)a.i(0));
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsMouseButtonReleased", {{"button", "int"}}, "bool", "Check if mouse button has been released once", [](Args &a) -> Value {
+	bindAs(m, "IsMouseButtonReleased", {{"button", "MouseButton"}}, "bool", "Check if mouse button has been released once", [](Args &a) -> Value {
 		bool r = ::IsMouseButtonReleased((int)a.i(0));
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsMouseButtonUp", {{"button", "int"}}, "bool", "Check if mouse button is NOT being pressed", [](Args &a) -> Value {
+	bindAs(m, "IsMouseButtonUp", {{"button", "MouseButton"}}, "bool", "Check if mouse button is NOT being pressed", [](Args &a) -> Value {
 		bool r = ::IsMouseButtonUp((int)a.i(0));
 		return Value::Bool(r);
 	});
@@ -859,7 +859,7 @@ void registerGenerated0(Module &m) {
 		Vector2 r = ::GetMouseWheelMoveV();
 		return Vector2_out(r);
 	});
-	bindAs(m, "SetMouseCursor", {{"cursor", "int"}}, "None", "Set mouse cursor", [](Args &a) -> Value {
+	bindAs(m, "SetMouseCursor", {{"cursor", "MouseCursor"}}, "None", "Set mouse cursor", [](Args &a) -> Value {
 		needWindow("Mouse.set_cursor", a.line, a.col);
 		::SetMouseCursor((int)a.i(0));
 		return Value::None();
@@ -898,7 +898,7 @@ void registerGenerated0(Module &m) {
 		bool r = ::IsGestureDetected((unsigned int)a.i(0));
 		return Value::Bool(r);
 	});
-	bindAs(m, "GetGestureDetected", {}, "int", "Get latest detected gesture", [](Args &a) -> Value {
+	bindAs(m, "GetGestureDetected", {}, "GestureType", "Get latest detected gesture", [](Args &a) -> Value {
 		long long r = (long long)::GetGestureDetected();
 		return Value::Int(r);
 	});
@@ -922,7 +922,7 @@ void registerGenerated0(Module &m) {
 		double r = ::GetGesturePinchAngle();
 		return Value::Float(r);
 	});
-	bindAs(m, "UpdateCamera", {{"camera", "Camera3D"}, {"mode", "int"}}, "None", "Update camera position for selected mode", [](Args &a) -> Value {
+	bindAs(m, "UpdateCamera", {{"camera", "Camera3D"}, {"mode", "CameraMode"}}, "None", "Update camera position for selected mode", [](Args &a) -> Value {
 		needWindow("Camera3D.update", a.line, a.col);
 		Camera3D p0 = Camera3D_in(a.v(0), "camera", a.line, a.col);
 		::UpdateCamera(&p0, (int)a.i(1));

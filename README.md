@@ -55,6 +55,11 @@ point and circle collisions, splines, logging, `Raylib.set_config_flags`.
 C enums are y-- enums without their prefix: `Raylib.Key.SPACE`, `Raylib.MouseButton.LEFT`, `Raylib.Flag.WINDOW_HIDDEN`,
 `Raylib.PixelFormat.UNCOMPRESSED_R8G8B8A8`, `Raylib.ShaderUniform.VEC4`, `Raylib.CameraProjection.PERSPECTIVE`, with
 `Key.names()`, `Key.name(65)` and the other Enum methods. Colors are `Raylib.Color.RED` and the like.
+Where raylib's C API takes or gives an `int` that is one of these enums, the y-- signature names the enum: `Keyboard.is_down(key: Key)`,
+`Keyboard.key_pressed() -> Key`, `Mouse.is_button_down(button: MouseButton)`, `begin_blend_mode(mode: BlendMode)`,
+`set_trace_log_level(log_level: LogLevel)`, `Gamepad.button_pressed() -> GamepadButton`, `Gesture.detected() -> GestureType`,
+`Camera3D(..., projection: CameraProjection)` and so on (`gen/generate.py`, `ENUM_PARAMS` / `ENUM_RETURNS` / `ENUM_FIELDS`).
+A member is its int value, so `65` works for `Key.A`; an int that is no member is refused.
 
 ## No init, no unload
 

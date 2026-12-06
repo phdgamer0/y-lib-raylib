@@ -197,7 +197,7 @@ def gen_structs():
         s = STRUCTS[v]
         fs = s['fields']
         desc = s.get('description', '')
-        params = ', '.join('{"%s?", "%s"}' % (yfield(f['name']), ytype_field(field_kind(f['type']))) for f in fs)
+        params = ', '.join('{"%s?", "%s"}' % (yfield(f['name']), ENUM_FIELDS.get((v, f['name']), ytype_field(field_kind(f['type'])))) for f in fs)
         o.append(f'\t{{\n\t\tClass &C = m.cls("{v}", {json.dumps(desc + ". A value: fields " + ", ".join(yfield(f["name"]) for f in fs) + "; a vector <...> or list in this order is accepted wherever a " + v + " is asked.")});')
         o.append(f'\t\t{v}_cls = &C;\n\t\taddClass(&C);')
         o.append(f'\t\tC.ctor({{{params}}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {{')
@@ -346,6 +346,42 @@ FLAG_PARAMS = {('SetWindowState', 'flags'): 'Flag', ('ClearWindowState', 'flags'
                ('IsWindowState', 'flag'): 'Flag', ('SetGesturesEnabled', 'flags'): 'GestureType'}
 
 
+# int parameters and results that hold one value of an enum: (function, parameter) -> y-- enum, function -> y-- enum.
+# The kit refuses an int that is not a member. Ints that are not enum values (shader locations, characters, GL
+# constants, raygui property ids that depend on the control) stay int.
+ENUM_PARAMS = {}
+for _f in ('GetKeyName', 'IsKeyDown', 'IsKeyPressed', 'IsKeyPressedRepeat', 'IsKeyReleased', 'IsKeyUp', 'SetExitKey'):
+    ENUM_PARAMS[(_f, 'key')] = 'Key'
+for _f in ('IsGamepadButtonDown', 'IsGamepadButtonPressed', 'IsGamepadButtonReleased', 'IsGamepadButtonUp'):
+    ENUM_PARAMS[(_f, 'button')] = 'GamepadButton'
+for _f in ('IsMouseButtonDown', 'IsMouseButtonPressed', 'IsMouseButtonReleased', 'IsMouseButtonUp'):
+    ENUM_PARAMS[(_f, 'button')] = 'MouseButton'
+for _f in ('GetPixelColor', 'GetPixelDataSize', 'LoadImageRaw', 'LoadRenderTextureEx', 'SetPixelColor'):
+    ENUM_PARAMS[(_f, 'format')] = 'PixelFormat'
+for _f in ('rlLoadTexture', 'rlLoadTextureCubemap', 'rlUpdateTexture', 'rlReadTexturePixels', 'rlGenTextureMipmaps',
+           'rlGetGlTextureFormats', 'rlGetPixelFormatName', 'rlBindImageTexture', 'rlCopyFramebuffer'):
+    ENUM_PARAMS[(_f, 'format')] = 'rlPixelFormat'
+ENUM_PARAMS.update({
+    ('GetGamepadAxisMovement', 'axis'): 'GamepadAxis', ('SetMouseCursor', 'cursor'): 'MouseCursor',
+    ('SetTextureFilter', 'filter'): 'TextureFilter', ('SetTextureWrap', 'wrap'): 'TextureWrap',
+    ('ImageFormat', 'newFormat'): 'PixelFormat', ('IsGestureDetected', 'gesture'): 'GestureType',
+    ('GuiDrawIcon', 'iconId'): 'GuiIconName', ('GuiIconText', 'iconId'): 'GuiIconName',
+    ('LoadTextureCubemap', 'layout'): 'CubemapLayout', ('SetTraceLogLevel', 'logLevel'): 'LogLevel',
+    ('TraceLog', 'logLevel'): 'LogLevel', ('SetMaterialTexture', 'mapType'): 'MaterialMapIndex',
+    ('BeginBlendMode', 'mode'): 'BlendMode', ('UpdateCamera', 'mode'): 'CameraMode',
+    ('rlSetBlendMode', 'mode'): 'rlBlendMode', ('rlSetCullFace', 'mode'): 'rlCullMode',
+    ('GuiGetStyle', 'control'): 'GuiControl', ('GuiSetStyle', 'control'): 'GuiControl', ('GuiSetState', 'state'): 'GuiState',
+    ('SetShaderValue', 'uniformType'): 'ShaderUniform', ('SetShaderValueV', 'uniformType'): 'ShaderUniform',
+    ('rlSetUniform', 'uniformType'): 'rlShaderUniformDataType', ('rlFramebufferAttach', 'attachType'): 'rlFramebufferAttachType',
+    ('rlFramebufferAttach', 'texType'): 'rlFramebufferAttachTextureType',
+    ('rlSetVertexAttributeDefault', 'attribType'): 'rlShaderAttributeDataType', ('LoadFontData', 'type'): 'FontType',
+})
+ENUM_RETURNS = {'GetKeyPressed': 'Key', 'GetGamepadButtonPressed': 'GamepadButton', 'GetGestureDetected': 'GestureType',
+                'GuiGetState': 'GuiState'}
+# fields of value classes that hold an enum member
+ENUM_FIELDS = {('Camera3D', 'projection'): 'CameraProjection', ('NPatchInfo', 'layout'): 'NPatchLayout'}
+
+
 def bind(f, mod):
     name = f['name']
     disp = objects.display(name, f.get('params', []), f['returnType'], mod)
@@ -389,7 +425,7 @@ def bind(f, mod):
                 ps.append((pn, f'{en} | list | int'))
                 call.append(f'({ct})flagsOf(a.v({ai}), "{pn}", {loc})')
         elif ct == 'int':
-            ps.append((pn, 'int')); call.append(f'(int)a.i({ai})')
+            ps.append((pn, ENUM_PARAMS.get((name, pn), 'int'))); call.append(f'(int)a.i({ai})')
         elif ct in ('unsigned int', 'unsigned char'):
             mx = '255' if ct == 'unsigned char' else '4294967295LL'
             ps.append((pn, 'int'))
@@ -447,7 +483,7 @@ def bind(f, mod):
     if rt == 'void':
         ret, body = 'None', [c + ';', *post, 'return Value::None();']
     elif rt in ('int', 'unsigned int', 'long'):
-        ret, body = 'int', [f'long long r = (long long){c};', *post, 'return Value::Int(r);']
+        ret, body = ENUM_RETURNS.get(name, 'int'), [f'long long r = (long long){c};', *post, 'return Value::Int(r);']
     elif rt in ('float', 'double'):
         ret, body = 'float', [f'double r = {c};', *post, 'return Value::Float(r);']
     elif rt == 'bool':

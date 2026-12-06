@@ -347,7 +347,7 @@ void registerGenerated1(Module &m) {
 		Image r = ::LoadImage(s0.c_str());
 		return Image_new(r, "Raylib.Image", a.line, a.col);
 	});
-	bindAs(m, "LoadImageRaw", {{"fileName", "str"}, {"width", "int"}, {"height", "int"}, {"format", "int"}, {"headerSize", "int"}}, "Image", "Load image from RAW file data", [](Args &a) -> Value {
+	bindAs(m, "LoadImageRaw", {{"fileName", "str"}, {"width", "int"}, {"height", "int"}, {"format", "PixelFormat"}, {"headerSize", "int"}}, "Image", "Load image from RAW file data", [](Args &a) -> Value {
 		fileMustExist("Image.raw", a.s(0), a.line, a.col);
 		std::string s0 = a.s(0);
 		Image r = ::LoadImageRaw(s0.c_str(), (int)a.i(1), (int)a.i(2), (int)a.i(3), (int)a.i(4));
@@ -464,7 +464,7 @@ void registerGenerated1(Module &m) {
 		Image r = ::ImageTextEx(p0, s1.c_str(), (float)a.f(2), (float)a.f(3), p4);
 		return Image_new(r, "Font.image_text", a.line, a.col);
 	});
-	bindAs(m, "ImageFormat", {{"image", "Image"}, {"newFormat", "int"}}, "None", "Convert image data to desired format", [](Args &a) -> Value {
+	bindAs(m, "ImageFormat", {{"image", "Image"}, {"newFormat", "PixelFormat"}}, "None", "Convert image data to desired format", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		::ImageFormat(p0, (int)a.i(1));
 		Image_out(a.v(0));
@@ -916,7 +916,7 @@ void registerGenerated1(Module &m) {
 		Texture r = ::LoadTextureFromImage(p0);
 		return Texture_new(r, "Image.to_texture", a.line, a.col);
 	});
-	bindAs(m, "LoadTextureCubemap", {{"image", "Image"}, {"layout", "int"}}, "Texture", "Load cubemap from image, multiple image cubemap layouts supported", [](Args &a) -> Value {
+	bindAs(m, "LoadTextureCubemap", {{"image", "Image"}, {"layout", "CubemapLayout"}}, "Texture", "Load cubemap from image, multiple image cubemap layouts supported", [](Args &a) -> Value {
 		needWindow("Image.to_cubemap", a.line, a.col);
 		Image p0 = *Image_ptr(a.v(0), a.line, a.col);
 		Texture r = ::LoadTextureCubemap(p0, (int)a.i(1));
@@ -927,7 +927,7 @@ void registerGenerated1(Module &m) {
 		RenderTexture r = ::LoadRenderTexture((int)a.i(0), (int)a.i(1));
 		return RenderTexture_new(r, "Raylib.RenderTexture", a.line, a.col);
 	});
-	bindAs(m, "LoadRenderTextureEx", {{"width", "int"}, {"height", "int"}, {"format", "int"}}, "RenderTexture", "Load texture for rendering (framebuffer), with specific format", [](Args &a) -> Value {
+	bindAs(m, "LoadRenderTextureEx", {{"width", "int"}, {"height", "int"}, {"format", "PixelFormat"}}, "RenderTexture", "Load texture for rendering (framebuffer), with specific format", [](Args &a) -> Value {
 		needWindow("RenderTexture.with_depth", a.line, a.col);
 		RenderTexture r = ::LoadRenderTextureEx((int)a.i(0), (int)a.i(1), (int)a.i(2));
 		return RenderTexture_new(r, "RenderTexture.with_depth", a.line, a.col);
@@ -949,13 +949,13 @@ void registerGenerated1(Module &m) {
 		Texture_out(a.v(0));
 		return Value::None();
 	});
-	bindAs(m, "SetTextureFilter", {{"texture", "Texture"}, {"filter", "int"}}, "None", "Set texture scaling filter mode", [](Args &a) -> Value {
+	bindAs(m, "SetTextureFilter", {{"texture", "Texture"}, {"filter", "TextureFilter"}}, "None", "Set texture scaling filter mode", [](Args &a) -> Value {
 		needWindow("Texture.set_filter", a.line, a.col);
 		Texture p0 = *Texture_ptr(a.v(0), a.line, a.col);
 		::SetTextureFilter(p0, (int)a.i(1));
 		return Value::None();
 	});
-	bindAs(m, "SetTextureWrap", {{"texture", "Texture"}, {"wrap", "int"}}, "None", "Set texture wrapping mode", [](Args &a) -> Value {
+	bindAs(m, "SetTextureWrap", {{"texture", "Texture"}, {"wrap", "TextureWrap"}}, "None", "Set texture wrapping mode", [](Args &a) -> Value {
 		needWindow("Texture.set_wrap", a.line, a.col);
 		Texture p0 = *Texture_ptr(a.v(0), a.line, a.col);
 		::SetTextureWrap(p0, (int)a.i(1));
@@ -1087,7 +1087,7 @@ void registerGenerated1(Module &m) {
 		Color r = ::GetColor((unsigned int)a.i(0));
 		return Color_out(r);
 	});
-	bindAs(m, "GetPixelDataSize", {{"width", "int"}, {"height", "int"}, {"format", "int"}}, "int", "Get pixel data size in bytes for certain format", [](Args &a) -> Value {
+	bindAs(m, "GetPixelDataSize", {{"width", "int"}, {"height", "int"}, {"format", "PixelFormat"}}, "int", "Get pixel data size in bytes for certain format", [](Args &a) -> Value {
 		long long r = (long long)::GetPixelDataSize((int)a.i(0), (int)a.i(1), (int)a.i(2));
 		return Value::Int(r);
 	});
