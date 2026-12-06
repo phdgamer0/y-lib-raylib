@@ -1,0 +1,95 @@
+import Raylib
+
+define function main(): {
+    Raylib.SetTraceLogLevel(Raylib.LOG_WARNING)
+
+    ~ value structs: fields, lists accepted, operators, printing
+    let a = Raylib.Vector2(3, 4)
+    let b = Raylib.Vector2(1.5)
+    println(a, b, a.x, b.y)
+    println(a + b, a - b, a * 2, a * b, a / 2, -a)
+    println(Raylib.Vector2Length(a), Raylib.Vector2Length([6, 8]), Raylib.Vector2Normalize(a))
+    let v = Raylib.Vector3(1, 2, 3)
+    println(Raylib.Vector3CrossProduct(v, [0, 0, 1]), Raylib.Vector3DotProduct(v, v), v * 0.5)
+    let q = Raylib.QuaternionFromEuler(0.0, Raylib.PI / 2, 0.0)
+    let axis = Raylib.Vector3()
+    let angle = 0.0
+    Raylib.QuaternionToAxisAngle(q, axis, @angle)
+    println(axis, angle > 1.57 and angle < 1.571)
+    let m = Raylib.MatrixTranslate(1, 2, 3)
+    println(Raylib.Vector3Transform(v, m), Raylib.MatrixToFloatV(m)[12:15])
+    println((Raylib.MatrixIdentity() * m).m12)
+    let t = Raylib.Vector3()
+    let r = Raylib.Vector4()
+    let s = Raylib.Vector3()
+    Raylib.MatrixDecompose(Raylib.MatrixMultiply(Raylib.MatrixScale(2, 2, 2), m), t, r, s)
+    println(t, s)
+    println(Raylib.RED, Raylib.Fade(Raylib.RED, 0.5), Raylib.ColorToInt(Raylib.WHITE), Raylib.GetColor(0xFF0000FF))
+    println(Raylib.ColorLerp([0, 0, 0, 255], [255, 255, 255, 255], 0.5), Raylib.ColorIsEqual(Raylib.RED, [230, 41, 55, 255]))
+    let p1 = Raylib.Vector2(0, 0)
+    let hit = Raylib.CheckCollisionLines([0, 0], [10, 10], [0, 10], [10, 0], p1)
+    println(hit, p1)
+    println(Raylib.CheckCollisionRecs([0, 0, 10, 10], Raylib.Rectangle(5, 5, 10, 10)), Raylib.GetCollisionRec([0, 0, 10, 10], [5, 5, 10, 10]))
+    println(Raylib.CheckCollisionPointPoly([1, 1], [[0, 0], [4, 0], [4, 4], [0, 4]]), Raylib.CheckCollisionPointPoly([5, 5], [[0, 0], [4, 0], [4, 4], [0, 4]]))
+    let cam = Raylib.Camera3D([0, 2, 4], [0, 0, 0], [0, 1, 0], 45, Raylib.CAMERA_PERSPECTIVE)
+    println(cam.position, cam.fovy, Raylib.KEY_A, Raylib.MOUSE_LEFT_BUTTON, Raylib.DEG2RAD > 0.0174, Raylib.RAYLIB_VERSION)
+
+    ~ images in CPU memory
+    let img = Raylib.GenImageColor(4, 3, Raylib.BLUE)
+    println(img.width, img.height, img.format === Raylib.PIXELFORMAT_UNCOMPRESSED_R8G8B8A8)
+    Raylib.ImageDrawPixel(img, 1, 1, Raylib.RED)
+    println(Raylib.GetImageColor(img, 1, 1), Raylib.GetImageColor(img, 0, 0))
+    Raylib.ImageResizeNN(img, 8, 6)
+    println(img.width, img.height, length(Raylib.LoadImageColors(img)), Raylib.GetImageColor(img, 2, 2))
+    let cp = Raylib.ImageCopy(img)
+    Raylib.ImageFlipHorizontal(cp)
+    Raylib.ImageFormat(cp, Raylib.PIXELFORMAT_UNCOMPRESSED_GRAYSCALE)
+    println(cp.format === Raylib.PIXELFORMAT_UNCOMPRESSED_GRAYSCALE, img.format === Raylib.PIXELFORMAT_UNCOMPRESSED_R8G8B8A8)
+    let png = Raylib.ExportImageToMemory(img, ".png")
+    println(png[1:4], Raylib.LoadImageFromMemory(".png", png).width)
+    println(Raylib.ExportImage(img, "rl_test_tmp.png"), Raylib.FileExists("rl_test_tmp.png"), Raylib.LoadImage("rl_test_tmp.png").height)
+    println(length(Raylib.LoadImagePalette(img, 8)), Raylib.GetPixelColor([1, 2, 3, 4], Raylib.PIXELFORMAT_UNCOMPRESSED_R8G8B8A8), Raylib.SetPixelColor(Raylib.RED, Raylib.PIXELFORMAT_UNCOMPRESSED_R8G8B8))
+    let grad = Raylib.GenImageGradientLinear(16, 16, 0, Raylib.BLACK, Raylib.WHITE)
+    println(Raylib.GetImageColor(grad, 0, 0).r < Raylib.GetImageColor(grad, 0, 15).r)
+    Raylib.ImageKernelConvolution(grad, [0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0])
+    println(grad.width)
+
+    ~ a mesh in CPU memory (no window): freed without OpenGL
+    let quad = Raylib.Mesh({"vertices": [0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 2.0, 3.0, 0.0, 0.0, 3.0, 0.0], "indices": [0, 1, 2, 0, 2, 3]})
+    println(quad.vertexCount, quad.triangleCount, Raylib.GetMeshBoundingBox(quad).max, quad.get_array("indices"))
+    quad = None
+
+    ~ text, data and files
+    println(Raylib.TextToUpper("abc"), Raylib.TextReplace("a-b-c", "-", "+"), Raylib.TextSplit("a,b,,c", ","), Raylib.TextJoin(["x", "y"], "/"))
+    println(Raylib.TextFormat("%d %5.2f %s %x %%", [42, 3.14159, "hi", 255]), Raylib.TextLength("héllo"), Raylib.TextFindIndex("hello", "ll"))
+    let n = 0
+    println(Raylib.GetCodepoint("é!", @n), n, Raylib.LoadCodepoints("aé"), Raylib.LoadUTF8([97, 233]), Raylib.CodepointToUTF8(233))
+    println(Raylib.TextInsert("held", "llo wor", 3), Raylib.GetTextBetween("<a>", "<", ">"), Raylib.TextToSnake("helloWorld"), Raylib.LoadTextLines("a\nb"))
+    let data = Raylib.CompressData("hello hello hello hello")
+    println(Raylib.DecompressData(data) === Raylib.LoadCodepoints("hello hello hello hello"), Raylib.EncodeDataBase64("hi"), Raylib.DecodeDataBase64("aGk="))
+    println(Raylib.ComputeCRC32("abc"), Raylib.ComputeMD5("abc")[0], length(Raylib.ComputeSHA256("abc")))
+    println(Raylib.SaveFileText("rl_test_tmp.txt", "one\ntwo"), Raylib.LoadFileText("rl_test_tmp.txt"), length(Raylib.LoadFileData("rl_test_tmp.txt")))
+    println(Raylib.GetFileExtension("a/b.txt"), Raylib.GetFileName("a/b.txt"), Raylib.GetFileNameWithoutExt("a/b.txt"), Raylib.IsFileExtension("x.png", ".png;.jpg"))
+    let seq = Raylib.LoadRandomSequence(5, 1, 5)
+    println(length(seq), Raylib.TextFormat("%d", [seq[0]]) !== "")
+
+    ~ waves
+    let w = Raylib.LoadWaveFromMemory(".wav", Raylib.LoadFileData("tone.wav"))
+    println(w.frameCount, w.sampleRate, w.sampleSize, w.channels)
+    let w2 = Raylib.WaveCopy(w)
+    Raylib.WaveFormat(w2, 22050, 32, 1)
+    Raylib.WaveCrop(w2, 0, 100)
+    let samples = Raylib.LoadWaveSamples(w2)
+    println(w2.sampleRate, w2.sampleSize, w2.frameCount, length(samples))
+
+    ~ errors
+    try: { Raylib.LoadTexture("x.png") } catch Error as e do: { println(e.message) }
+    try: { Raylib.LoadImage("no_such.png") } catch Error as e do: { println(e.message) }
+    try: { Raylib.Vector2Length([1, 2, 3]) } catch Error as e do: { println(e.message) }
+    try: { Raylib.Color(300, 0, 0, 0) } catch Error as e do: { println(e.message) }
+    try: { Raylib.TextFormat("%d %d", [1]) } catch Error as e do: { println(e.message) }
+    try: { Raylib.GenImageColor(0, 0, Raylib.RED) } catch Error as e do: { println(e.message) }
+    try: { Raylib.SetMasterVolume(0.5) } catch Error as e do: { println(e.message) }
+    let zero = Raylib.GetRandomValue(0, 0)
+    try: { println(a / zero) } catch Error as e do: { println(e.message) }
+}

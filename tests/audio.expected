@@ -1,0 +1,13 @@
+false
+true 4800 2 true
+0.0
+true
+4800 true
+800 true 8000
+true true false
+8000 16 true
+true
+false 800
+LoadSound: no file 'missing.wav'
+UpdateAudioStream: the number of samples is not a multiple of the channels (2)
+false

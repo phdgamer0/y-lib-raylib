@@ -1,0 +1,38 @@
+import Raylib
+
+define function main(): {
+    Raylib.SetTraceLogLevel(Raylib.LOG_ERROR)
+    println(Raylib.IsAudioDeviceReady())
+    let w = Raylib.LoadWave("tone.wav")
+    let s = Raylib.LoadSoundFromWave(w)
+    println(Raylib.IsAudioDeviceReady(), s.frameCount, s.stream.channels, Raylib.IsSoundValid(s))
+    Raylib.SetMasterVolume(0.0)
+    println(Raylib.GetMasterVolume())
+    Raylib.SetSoundVolume(s, 0.0)
+    Raylib.PlaySound(s)
+    println(Raylib.IsSoundPlaying(s))
+    Raylib.StopSound(s)
+    let alias = Raylib.LoadSoundAlias(s)
+    s = None
+    println(alias.frameCount, Raylib.IsSoundValid(alias))
+    Raylib.UpdateSound(alias, [0.0, 0.5, -0.5, 0.25])
+    let m = Raylib.LoadMusicStreamFromMemory(".wav", Raylib.LoadFileData("tone.wav"))
+    println(m.frameCount, m.looping, m.stream.sampleRate)
+    m.looping = false
+    Raylib.PlayMusicStream(m)
+    Raylib.UpdateMusicStream(m)
+    println(Raylib.IsMusicStreamPlaying(m), Raylib.GetMusicTimeLength(m) > 0.09, m.looping)
+    let st = Raylib.LoadAudioStream(8000, 16, 1)
+    println(st.sampleRate, st.sampleSize, Raylib.IsAudioStreamProcessed(st))
+    Raylib.UpdateAudioStream(st, [0.0, 0.1, 0.2, 0.3])
+    let _dev = Raylib.AudioDevice()
+    alias = None
+    m = None
+    st = None
+    println(Raylib.IsAudioDeviceReady())
+    _dev = None
+    println(Raylib.IsAudioDeviceReady(), w.frameCount)
+    try: { Raylib.LoadSound("missing.wav") } catch Error as e do: { println(e.message) }
+    try: { Raylib.UpdateAudioStream(Raylib.LoadAudioStream(8000, 16, 2), [0.1]) } catch Error as e do: { println(e.message) }
+    println(Raylib.IsAudioDeviceReady())
+}

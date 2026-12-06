@@ -1,0 +1,990 @@
+# 989 functions: 836 generated, 100 hand-written, 53 left out on purpose, 0 not bound
+raylib	InitWindow	left out: a Window object opens the window
+raylib	CloseWindow	left out: the window closes when the last Window and GPU object go
+raylib	WindowShouldClose	generated
+raylib	IsWindowReady	generated
+raylib	IsWindowFullscreen	generated
+raylib	IsWindowHidden	generated
+raylib	IsWindowMinimized	generated
+raylib	IsWindowMaximized	generated
+raylib	IsWindowFocused	generated
+raylib	IsWindowResized	generated
+raylib	IsWindowState	generated
+raylib	SetWindowState	generated
+raylib	ClearWindowState	generated
+raylib	ToggleFullscreen	generated
+raylib	ToggleBorderlessWindowed	generated
+raylib	MaximizeWindow	generated
+raylib	MinimizeWindow	generated
+raylib	RestoreWindow	generated
+raylib	SetWindowIcon	generated
+raylib	SetWindowIcons	generated
+raylib	SetWindowTitle	generated
+raylib	SetWindowPosition	generated
+raylib	SetWindowMonitor	generated
+raylib	SetWindowMinSize	generated
+raylib	SetWindowMaxSize	generated
+raylib	SetWindowSize	generated
+raylib	SetWindowOpacity	generated
+raylib	SetWindowFocused	generated
+raylib	GetWindowHandle	left out: a native pointer
+raylib	GetScreenWidth	generated
+raylib	GetScreenHeight	generated
+raylib	GetRenderWidth	generated
+raylib	GetRenderHeight	generated
+raylib	GetMonitorCount	generated
+raylib	GetCurrentMonitor	generated
+raylib	GetMonitorPosition	generated
+raylib	GetMonitorWidth	generated
+raylib	GetMonitorHeight	generated
+raylib	GetMonitorPhysicalWidth	generated
+raylib	GetMonitorPhysicalHeight	generated
+raylib	GetMonitorRefreshRate	generated
+raylib	GetWindowPosition	generated
+raylib	GetWindowScaleDPI	generated
+raylib	GetMonitorName	generated
+raylib	SetClipboardText	generated
+raylib	GetClipboardText	generated
+raylib	GetClipboardImage	generated
+raylib	EnableEventWaiting	generated
+raylib	DisableEventWaiting	generated
+raylib	ShowCursor	generated
+raylib	HideCursor	generated
+raylib	IsCursorHidden	generated
+raylib	EnableCursor	generated
+raylib	DisableCursor	generated
+raylib	IsCursorOnScreen	generated
+raylib	ClearBackground	generated
+raylib	BeginDrawing	generated
+raylib	EndDrawing	generated
+raylib	BeginMode2D	generated
+raylib	EndMode2D	generated
+raylib	BeginMode3D	generated
+raylib	EndMode3D	generated
+raylib	BeginTextureMode	generated
+raylib	EndTextureMode	generated
+raylib	BeginShaderMode	generated
+raylib	EndShaderMode	generated
+raylib	BeginBlendMode	generated
+raylib	EndBlendMode	generated
+raylib	BeginScissorMode	generated
+raylib	EndScissorMode	generated
+raylib	BeginVrStereoMode	generated
+raylib	EndVrStereoMode	generated
+raylib	LoadVrStereoConfig	generated
+raylib	UnloadVrStereoConfig	left out: VrStereoConfig is a value
+raylib	LoadShader	generated
+raylib	LoadShaderFromMemory	generated
+raylib	IsShaderValid	generated
+raylib	GetShaderLocation	generated
+raylib	GetShaderLocationAttrib	generated
+raylib	SetShaderValue	hand-written (src/special.cpp)
+raylib	SetShaderValueV	hand-written (src/special.cpp)
+raylib	SetShaderValueMatrix	generated
+raylib	SetShaderValueTexture	generated
+raylib	UnloadShader	left out: the object unloads itself when it goes
+raylib	GetScreenToWorldRay	generated
+raylib	GetScreenToWorldRayEx	generated
+raylib	GetWorldToScreen	generated
+raylib	GetWorldToScreenEx	generated
+raylib	GetWorldToScreen2D	generated
+raylib	GetScreenToWorld2D	generated
+raylib	GetCameraMatrix	generated
+raylib	GetCameraMatrix2D	generated
+raylib	SetTargetFPS	generated
+raylib	GetFrameTime	generated
+raylib	GetTime	generated
+raylib	GetFPS	generated
+raylib	SwapScreenBuffer	generated
+raylib	PollInputEvents	generated
+raylib	WaitTime	generated
+raylib	SetRandomSeed	generated
+raylib	GetRandomValue	generated
+raylib	LoadRandomSequence	hand-written (src/special.cpp)
+raylib	UnloadRandomSequence	left out: the list is a y-- list
+raylib	TakeScreenshot	generated
+raylib	SetConfigFlags	generated
+raylib	OpenURL	generated
+raylib	SetTraceLogLevel	generated
+raylib	TraceLog	hand-written (src/special.cpp)
+raylib	SetTraceLogCallback	hand-written (src/special.cpp)
+raylib	MemAlloc	left out: memory is managed by the objects
+raylib	MemRealloc	left out: memory is managed by the objects
+raylib	MemFree	left out: memory is managed by the objects
+raylib	LoadFileData	hand-written (src/special.cpp)
+raylib	UnloadFileData	left out: bytes are a y-- list
+raylib	SaveFileData	hand-written (src/special.cpp)
+raylib	ExportDataAsCode	generated
+raylib	LoadFileText	hand-written (src/special.cpp)
+raylib	UnloadFileText	left out: text is a y-- str
+raylib	SaveFileText	generated
+raylib	SetLoadFileDataCallback	hand-written (src/special.cpp)
+raylib	SetSaveFileDataCallback	hand-written (src/special.cpp)
+raylib	SetLoadFileTextCallback	hand-written (src/special.cpp)
+raylib	SetSaveFileTextCallback	hand-written (src/special.cpp)
+raylib	FileRename	generated
+raylib	FileRemove	generated
+raylib	FileCopy	generated
+raylib	FileMove	generated
+raylib	FileTextReplace	generated
+raylib	FileTextFindIndex	generated
+raylib	FileExists	generated
+raylib	DirectoryExists	generated
+raylib	IsFileExtension	generated
+raylib	IsFileHidden	generated
+raylib	GetFileLength	generated
+raylib	GetFileModTime	generated
+raylib	GetFileExtension	generated
+raylib	GetFileName	generated
+raylib	GetFileNameWithoutExt	generated
+raylib	GetDirectoryPath	generated
+raylib	GetPrevDirectoryPath	generated
+raylib	GetWorkingDirectory	generated
+raylib	GetApplicationDirectory	generated
+raylib	MakeDirectory	generated
+raylib	ChangeDirectory	generated
+raylib	IsPathFile	generated
+raylib	IsPathDirectory	generated
+raylib	IsPathAbsolute	generated
+raylib	IsFileNameValid	generated
+raylib	LoadDirectoryFiles	hand-written (src/special.cpp)
+raylib	LoadDirectoryFilesEx	hand-written (src/special.cpp)
+raylib	UnloadDirectoryFiles	left out: paths are a y-- list
+raylib	IsFileDropped	generated
+raylib	LoadDroppedFiles	hand-written (src/special.cpp)
+raylib	UnloadDroppedFiles	left out: paths are a y-- list
+raylib	GetDirectoryFileCount	generated
+raylib	GetDirectoryFileCountEx	generated
+raylib	CompressData	hand-written (src/special.cpp)
+raylib	DecompressData	hand-written (src/special.cpp)
+raylib	EncodeDataBase64	hand-written (src/special.cpp)
+raylib	DecodeDataBase64	hand-written (src/special.cpp)
+raylib	ComputeCRC32	generated
+raylib	ComputeMD5	hand-written (src/special.cpp)
+raylib	ComputeSHA1	hand-written (src/special.cpp)
+raylib	ComputeSHA256	hand-written (src/special.cpp)
+raylib	LoadAutomationEventList	generated
+raylib	UnloadAutomationEventList	left out: goes with its object
+raylib	ExportAutomationEventList	generated
+raylib	SetAutomationEventList	hand-written (src/special.cpp)
+raylib	SetAutomationEventBaseFrame	generated
+raylib	StartAutomationEventRecording	generated
+raylib	StopAutomationEventRecording	hand-written (src/special.cpp)
+raylib	PlayAutomationEvent	generated
+raylib	IsKeyPressed	generated
+raylib	IsKeyPressedRepeat	generated
+raylib	IsKeyDown	generated
+raylib	IsKeyReleased	generated
+raylib	IsKeyUp	generated
+raylib	GetKeyPressed	generated
+raylib	GetCharPressed	generated
+raylib	GetKeyName	generated
+raylib	SetExitKey	generated
+raylib	IsGamepadAvailable	generated
+raylib	GetGamepadName	generated
+raylib	IsGamepadButtonPressed	generated
+raylib	IsGamepadButtonDown	generated
+raylib	IsGamepadButtonReleased	generated
+raylib	IsGamepadButtonUp	generated
+raylib	GetGamepadButtonPressed	generated
+raylib	GetGamepadAxisCount	generated
+raylib	GetGamepadAxisMovement	generated
+raylib	SetGamepadMappings	generated
+raylib	SetGamepadVibration	generated
+raylib	IsMouseButtonPressed	generated
+raylib	IsMouseButtonDown	generated
+raylib	IsMouseButtonReleased	generated
+raylib	IsMouseButtonUp	generated
+raylib	GetMouseX	generated
+raylib	GetMouseY	generated
+raylib	GetMousePosition	generated
+raylib	GetMouseDelta	generated
+raylib	SetMousePosition	generated
+raylib	SetMouseOffset	generated
+raylib	SetMouseScale	generated
+raylib	GetMouseWheelMove	generated
+raylib	GetMouseWheelMoveV	generated
+raylib	SetMouseCursor	generated
+raylib	GetTouchX	generated
+raylib	GetTouchY	generated
+raylib	GetTouchPosition	generated
+raylib	GetTouchPointId	generated
+raylib	GetTouchPointCount	generated
+raylib	SetGesturesEnabled	generated
+raylib	IsGestureDetected	generated
+raylib	GetGestureDetected	generated
+raylib	GetGestureHoldDuration	generated
+raylib	GetGestureDragVector	generated
+raylib	GetGestureDragAngle	generated
+raylib	GetGesturePinchVector	generated
+raylib	GetGesturePinchAngle	generated
+raylib	UpdateCamera	generated
+raylib	UpdateCameraPro	generated
+raylib	SetShapesTexture	hand-written (src/special.cpp)
+raylib	GetShapesTexture	hand-written (src/special.cpp)
+raylib	GetShapesTextureRectangle	generated
+raylib	DrawPixel	generated
+raylib	DrawPixelV	generated
+raylib	DrawLine	generated
+raylib	DrawLineV	generated
+raylib	DrawLineEx	generated
+raylib	DrawLineStrip	generated
+raylib	DrawLineBezier	generated
+raylib	DrawLineDashed	generated
+raylib	DrawTriangle	generated
+raylib	DrawTriangleGradient	generated
+raylib	DrawTriangleLines	generated
+raylib	DrawTriangleLinesEx	generated
+raylib	DrawTriangleFan	generated
+raylib	DrawTriangleStrip	generated
+raylib	DrawRectangle	generated
+raylib	DrawRectangleV	generated
+raylib	DrawRectangleRec	generated
+raylib	DrawRectanglePro	generated
+raylib	DrawRectangleGradientV	generated
+raylib	DrawRectangleGradientH	generated
+raylib	DrawRectangleGradientEx	generated
+raylib	DrawRectangleLines	generated
+raylib	DrawRectangleLinesEx	generated
+raylib	DrawRectangleRounded	generated
+raylib	DrawRectangleRoundedLines	generated
+raylib	DrawRectangleRoundedLinesEx	generated
+raylib	DrawPoly	generated
+raylib	DrawPolyLines	generated
+raylib	DrawPolyLinesEx	generated
+raylib	DrawCircle	generated
+raylib	DrawCircleV	generated
+raylib	DrawCircleGradient	generated
+raylib	DrawCircleSector	generated
+raylib	DrawCircleSectorLines	generated
+raylib	DrawCircleSectorLinesEx	generated
+raylib	DrawCircleLines	generated
+raylib	DrawCircleLinesV	generated
+raylib	DrawCircleLinesEx	generated
+raylib	DrawEllipse	generated
+raylib	DrawEllipseV	generated
+raylib	DrawEllipseLines	generated
+raylib	DrawEllipseLinesV	generated
+raylib	DrawEllipseLinesEx	generated
+raylib	DrawRing	generated
+raylib	DrawRingLines	generated
+raylib	DrawRingLinesEx	generated
+raylib	DrawSplineLinear	generated
+raylib	DrawSplineBasis	generated
+raylib	DrawSplineCatmullRom	generated
+raylib	DrawSplineBezierQuadratic	generated
+raylib	DrawSplineBezierCubic	generated
+raylib	DrawSplineSegmentLinear	generated
+raylib	DrawSplineSegmentBasis	generated
+raylib	DrawSplineSegmentCatmullRom	generated
+raylib	DrawSplineSegmentBezierQuadratic	generated
+raylib	DrawSplineSegmentBezierCubic	generated
+raylib	GetSplinePointLinear	generated
+raylib	GetSplinePointBasis	generated
+raylib	GetSplinePointCatmullRom	generated
+raylib	GetSplinePointBezierQuadratic	generated
+raylib	GetSplinePointBezierCubic	generated
+raylib	CheckCollisionRecs	generated
+raylib	CheckCollisionCircles	generated
+raylib	CheckCollisionCircleRec	generated
+raylib	CheckCollisionCircleLine	generated
+raylib	CheckCollisionPointRec	generated
+raylib	CheckCollisionPointCircle	generated
+raylib	CheckCollisionPointTriangle	generated
+raylib	CheckCollisionPointLine	generated
+raylib	CheckCollisionPointPoly	generated
+raylib	CheckCollisionLines	generated
+raylib	GetCollisionRec	generated
+raylib	LoadImage	generated
+raylib	LoadImageRaw	generated
+raylib	LoadImageAnim	hand-written (src/special.cpp)
+raylib	LoadImageAnimFromMemory	hand-written (src/special.cpp)
+raylib	LoadImageFromMemory	generated
+raylib	LoadImageFromTexture	generated
+raylib	LoadImageFromScreen	generated
+raylib	IsImageValid	generated
+raylib	UnloadImage	left out: the object unloads itself when it goes
+raylib	ExportImage	generated
+raylib	ExportImageToMemory	hand-written (src/special.cpp)
+raylib	ExportImageAsCode	generated
+raylib	GenImageColor	generated
+raylib	GenImageGradientLinear	generated
+raylib	GenImageGradientRadial	generated
+raylib	GenImageGradientSquare	generated
+raylib	GenImageChecked	generated
+raylib	GenImageWhiteNoise	generated
+raylib	GenImagePerlinNoise	generated
+raylib	GenImageCellular	generated
+raylib	GenImageText	generated
+raylib	ImageCopy	generated
+raylib	ImageFromImage	generated
+raylib	ImageFromChannel	generated
+raylib	ImageText	generated
+raylib	ImageTextEx	generated
+raylib	ImageFormat	generated
+raylib	ImageToPOT	generated
+raylib	ImageCrop	generated
+raylib	ImageAlphaCrop	generated
+raylib	ImageAlphaClear	generated
+raylib	ImageAlphaMask	generated
+raylib	ImageAlphaPremultiply	generated
+raylib	ImageBlurGaussian	generated
+raylib	ImageKernelConvolution	generated
+raylib	ImageResize	generated
+raylib	ImageResizeNN	generated
+raylib	ImageResizeCanvas	generated
+raylib	ImageMipmaps	generated
+raylib	ImageDither	generated
+raylib	ImageFlipVertical	generated
+raylib	ImageFlipHorizontal	generated
+raylib	ImageRotate	generated
+raylib	ImageRotateCW	generated
+raylib	ImageRotateCCW	generated
+raylib	ImageColorTint	generated
+raylib	ImageColorInvert	generated
+raylib	ImageColorGrayscale	generated
+raylib	ImageColorContrast	generated
+raylib	ImageColorBrightness	generated
+raylib	ImageColorReplace	generated
+raylib	LoadImageColors	hand-written (src/special.cpp)
+raylib	LoadImagePalette	hand-written (src/special.cpp)
+raylib	UnloadImageColors	left out: colors are a y-- list
+raylib	UnloadImagePalette	left out: colors are a y-- list
+raylib	GetImageAlphaBorder	generated
+raylib	GetImageColor	generated
+raylib	ImageClearBackground	generated
+raylib	ImageDrawPixel	generated
+raylib	ImageDrawPixelV	generated
+raylib	ImageDrawLine	generated
+raylib	ImageDrawLineV	generated
+raylib	ImageDrawLineEx	generated
+raylib	ImageDrawLineStrip	generated
+raylib	ImageDrawTriangle	generated
+raylib	ImageDrawTriangleGradient	generated
+raylib	ImageDrawTriangleLines	generated
+raylib	ImageDrawTriangleFan	generated
+raylib	ImageDrawTriangleStrip	generated
+raylib	ImageDrawRectangle	generated
+raylib	ImageDrawRectangleV	generated
+raylib	ImageDrawRectangleRec	generated
+raylib	ImageDrawRectanglePro	generated
+raylib	ImageDrawRectangleLines	generated
+raylib	ImageDrawRectangleLinesEx	generated
+raylib	ImageDrawRectangleGradientEx	generated
+raylib	ImageDrawCircle	generated
+raylib	ImageDrawCircleV	generated
+raylib	ImageDrawCircleLines	generated
+raylib	ImageDrawCircleLinesV	generated
+raylib	ImageDrawCircleGradient	generated
+raylib	ImageDrawImage	generated
+raylib	ImageDrawImageEx	generated
+raylib	ImageDrawImageRec	generated
+raylib	ImageDrawImagePro	generated
+raylib	ImageDrawText	generated
+raylib	ImageDrawTextEx	generated
+raylib	ImageDrawTextPro	generated
+raylib	LoadTexture	generated
+raylib	LoadTextureFromImage	generated
+raylib	LoadTextureCubemap	generated
+raylib	LoadRenderTexture	generated
+raylib	LoadRenderTextureEx	generated
+raylib	IsTextureValid	generated
+raylib	UnloadTexture	left out: the object unloads itself when it goes
+raylib	IsRenderTextureValid	generated
+raylib	UnloadRenderTexture	left out: the object unloads itself when it goes
+raylib	UpdateTexture	hand-written (src/special.cpp)
+raylib	UpdateTextureRec	hand-written (src/special.cpp)
+raylib	GenTextureMipmaps	generated
+raylib	SetTextureFilter	generated
+raylib	SetTextureWrap	generated
+raylib	DrawTexture	generated
+raylib	DrawTextureV	generated
+raylib	DrawTextureEx	generated
+raylib	DrawTextureRec	generated
+raylib	DrawTexturePro	generated
+raylib	DrawTextureNPatch	generated
+raylib	ColorIsEqual	generated
+raylib	Fade	generated
+raylib	ColorToInt	generated
+raylib	ColorNormalize	generated
+raylib	ColorFromNormalized	generated
+raylib	ColorToHSV	generated
+raylib	ColorFromHSV	generated
+raylib	ColorTint	generated
+raylib	ColorBrightness	generated
+raylib	ColorContrast	generated
+raylib	ColorAlpha	generated
+raylib	ColorAlphaBlend	generated
+raylib	ColorLerp	generated
+raylib	GetColor	generated
+raylib	GetPixelColor	hand-written (src/special.cpp)
+raylib	SetPixelColor	hand-written (src/special.cpp)
+raylib	GetPixelDataSize	generated
+raylib	GetFontDefault	hand-written (src/special.cpp)
+raylib	LoadFont	generated
+raylib	LoadFontEx	hand-written (src/special.cpp)
+raylib	LoadFontFromImage	generated
+raylib	LoadFontFromMemory	hand-written (src/special.cpp)
+raylib	IsFontValid	generated
+raylib	LoadFontData	hand-written (src/special.cpp)
+raylib	GenImageFontAtlas	hand-written (src/special.cpp)
+raylib	UnloadFontData	left out: glyphs are y-- objects
+raylib	UnloadFont	left out: the object unloads itself when it goes
+raylib	ExportFontAsCode	generated
+raylib	DrawFPS	generated
+raylib	DrawText	generated
+raylib	DrawTextEx	generated
+raylib	DrawTextPro	generated
+raylib	DrawTextCodepoint	generated
+raylib	DrawTextCodepoints	generated
+raylib	SetTextLineSpacing	generated
+raylib	MeasureText	generated
+raylib	MeasureTextEx	generated
+raylib	MeasureTextCodepoints	generated
+raylib	GetGlyphIndex	generated
+raylib	GetGlyphInfo	hand-written (src/special.cpp)
+raylib	GetGlyphAtlasRec	generated
+raylib	LoadUTF8	hand-written (src/special.cpp)
+raylib	UnloadUTF8	left out: text is a y-- str
+raylib	LoadCodepoints	hand-written (src/special.cpp)
+raylib	UnloadCodepoints	left out: codepoints are a y-- list
+raylib	GetCodepointCount	generated
+raylib	GetCodepoint	hand-written (src/special.cpp)
+raylib	GetCodepointNext	hand-written (src/special.cpp)
+raylib	GetCodepointPrevious	hand-written (src/special.cpp)
+raylib	CodepointToUTF8	hand-written (src/special.cpp)
+raylib	LoadTextLines	hand-written (src/special.cpp)
+raylib	UnloadTextLines	left out: lines are a y-- list
+raylib	TextCopy	left out: C buffer helper: y-- strings are copied by assignment
+raylib	TextIsEqual	left out: use === on strings
+raylib	TextLength	generated
+raylib	TextFormat	hand-written (src/special.cpp)
+raylib	TextSubtext	generated
+raylib	TextRemoveSpaces	generated
+raylib	GetTextBetween	generated
+raylib	TextReplace	generated
+raylib	TextReplaceAlloc	left out: TextReplace returns a new str already
+raylib	TextReplaceBetween	generated
+raylib	TextReplaceBetweenAlloc	left out: TextReplaceBetween returns a new str already
+raylib	TextInsert	generated
+raylib	TextInsertAlloc	left out: TextInsert returns a new str already
+raylib	TextJoin	hand-written (src/special.cpp)
+raylib	TextSplit	hand-written (src/special.cpp)
+raylib	TextAppend	left out: C buffer helper: use + on strings
+raylib	TextFindIndex	generated
+raylib	TextToUpper	generated
+raylib	TextToLower	generated
+raylib	TextToPascal	generated
+raylib	TextToSnake	generated
+raylib	TextToCamel	generated
+raylib	TextToInteger	generated
+raylib	TextToFloat	generated
+raylib	DrawLine3D	generated
+raylib	DrawPoint3D	generated
+raylib	DrawCircle3D	generated
+raylib	DrawTriangle3D	generated
+raylib	DrawTriangleStrip3D	generated
+raylib	DrawCube	generated
+raylib	DrawCubeV	generated
+raylib	DrawCubeWires	generated
+raylib	DrawCubeWiresV	generated
+raylib	DrawSphere	generated
+raylib	DrawSphereEx	generated
+raylib	DrawSphereWires	generated
+raylib	DrawCylinder	generated
+raylib	DrawCylinderEx	generated
+raylib	DrawCylinderWires	generated
+raylib	DrawCylinderWiresEx	generated
+raylib	DrawCapsule	generated
+raylib	DrawCapsuleWires	generated
+raylib	DrawPlane	generated
+raylib	DrawRay	generated
+raylib	DrawGrid	generated
+raylib	LoadModel	generated
+raylib	LoadModelFromMesh	hand-written (src/special.cpp)
+raylib	IsModelValid	generated
+raylib	UnloadModel	left out: the object unloads itself when it goes
+raylib	GetModelBoundingBox	generated
+raylib	DrawModel	generated
+raylib	DrawModelEx	generated
+raylib	DrawModelWires	generated
+raylib	DrawModelWiresEx	generated
+raylib	DrawBoundingBox	generated
+raylib	DrawBillboard	generated
+raylib	DrawBillboardRec	generated
+raylib	DrawBillboardPro	generated
+raylib	UploadMesh	generated
+raylib	UpdateMeshBuffer	hand-written (src/special.cpp)
+raylib	UnloadMesh	left out: the object unloads itself when it goes
+raylib	DrawMesh	generated
+raylib	DrawMeshInstanced	generated
+raylib	GetMeshBoundingBox	generated
+raylib	GenMeshTangents	generated
+raylib	ExportMesh	generated
+raylib	ExportMeshAsCode	generated
+raylib	GenMeshPoly	generated
+raylib	GenMeshPlane	generated
+raylib	GenMeshCube	generated
+raylib	GenMeshSphere	generated
+raylib	GenMeshHemiSphere	generated
+raylib	GenMeshCylinder	generated
+raylib	GenMeshCone	generated
+raylib	GenMeshTorus	generated
+raylib	GenMeshKnot	generated
+raylib	GenMeshHeightmap	generated
+raylib	GenMeshCubicmap	generated
+raylib	LoadMaterials	hand-written (src/special.cpp)
+raylib	LoadMaterialDefault	hand-written (src/special.cpp)
+raylib	IsMaterialValid	generated
+raylib	UnloadMaterial	left out: the object unloads itself when it goes
+raylib	SetMaterialTexture	hand-written (src/special.cpp)
+raylib	SetModelMeshMaterial	generated
+raylib	LoadModelAnimations	hand-written (src/special.cpp)
+raylib	UpdateModelAnimation	generated
+raylib	UpdateModelAnimationEx	generated
+raylib	UnloadModelAnimations	left out: each animation goes with its object
+raylib	IsModelAnimationValid	generated
+raylib	CheckCollisionSpheres	generated
+raylib	CheckCollisionBoxes	generated
+raylib	CheckCollisionBoxSphere	generated
+raylib	GetRayCollisionSphere	generated
+raylib	GetRayCollisionBox	generated
+raylib	GetRayCollisionMesh	generated
+raylib	GetRayCollisionTriangle	generated
+raylib	GetRayCollisionQuad	generated
+raylib	InitAudioDevice	left out: the audio device opens with the first audio object
+raylib	CloseAudioDevice	left out: the device closes after the last audio object
+raylib	IsAudioDeviceReady	generated
+raylib	SetMasterVolume	generated
+raylib	GetMasterVolume	generated
+raylib	LoadWave	generated
+raylib	LoadWaveFromMemory	generated
+raylib	IsWaveValid	generated
+raylib	LoadSound	generated
+raylib	LoadSoundFromWave	generated
+raylib	LoadSoundAlias	hand-written (src/special.cpp)
+raylib	IsSoundValid	generated
+raylib	UpdateSound	hand-written (src/special.cpp)
+raylib	UnloadWave	left out: the object unloads itself when it goes
+raylib	UnloadSound	left out: the object unloads itself when it goes
+raylib	UnloadSoundAlias	left out: the object unloads itself when it goes
+raylib	ExportWave	generated
+raylib	ExportWaveAsCode	generated
+raylib	PlaySound	generated
+raylib	StopSound	generated
+raylib	PauseSound	generated
+raylib	ResumeSound	generated
+raylib	IsSoundPlaying	generated
+raylib	SetSoundVolume	generated
+raylib	SetSoundPitch	generated
+raylib	SetSoundPan	generated
+raylib	WaveCopy	generated
+raylib	WaveCrop	generated
+raylib	WaveFormat	generated
+raylib	LoadWaveSamples	hand-written (src/special.cpp)
+raylib	UnloadWaveSamples	left out: samples are a y-- list
+raylib	LoadMusicStream	generated
+raylib	LoadMusicStreamFromMemory	hand-written (src/special.cpp)
+raylib	IsMusicValid	generated
+raylib	UnloadMusicStream	left out: the object unloads itself when it goes
+raylib	PlayMusicStream	generated
+raylib	IsMusicStreamPlaying	generated
+raylib	UpdateMusicStream	generated
+raylib	StopMusicStream	generated
+raylib	PauseMusicStream	generated
+raylib	ResumeMusicStream	generated
+raylib	SeekMusicStream	generated
+raylib	SetMusicVolume	generated
+raylib	SetMusicPitch	generated
+raylib	SetMusicPan	generated
+raylib	GetMusicTimeLength	generated
+raylib	GetMusicTimePlayed	generated
+raylib	LoadAudioStream	generated
+raylib	IsAudioStreamValid	generated
+raylib	UnloadAudioStream	left out: the object unloads itself when it goes
+raylib	UpdateAudioStream	hand-written (src/special.cpp)
+raylib	IsAudioStreamProcessed	generated
+raylib	PlayAudioStream	generated
+raylib	PauseAudioStream	generated
+raylib	ResumeAudioStream	generated
+raylib	IsAudioStreamPlaying	generated
+raylib	StopAudioStream	generated
+raylib	SetAudioStreamVolume	generated
+raylib	SetAudioStreamPitch	generated
+raylib	SetAudioStreamPan	generated
+raylib	SetAudioStreamBufferSizeDefault	generated
+raylib	SetAudioStreamCallback	left out: runs on the audio thread; y-- code never runs there (feed the stream with UpdateAudioStream)
+raylib	AttachAudioStreamProcessor	left out: runs on the audio thread
+raylib	DetachAudioStreamProcessor	left out: runs on the audio thread
+raylib	AttachAudioMixedProcessor	left out: runs on the audio thread
+raylib	DetachAudioMixedProcessor	left out: runs on the audio thread
+raymath	Clamp	generated
+raymath	Lerp	generated
+raymath	Normalize	generated
+raymath	Remap	generated
+raymath	Wrap	generated
+raymath	FloatEquals	generated
+raymath	Vector2Zero	generated
+raymath	Vector2One	generated
+raymath	Vector2Add	generated
+raymath	Vector2AddValue	generated
+raymath	Vector2Subtract	generated
+raymath	Vector2SubtractValue	generated
+raymath	Vector2Length	generated
+raymath	Vector2LengthSqr	generated
+raymath	Vector2DotProduct	generated
+raymath	Vector2CrossProduct	generated
+raymath	Vector2Distance	generated
+raymath	Vector2DistanceSqr	generated
+raymath	Vector2Angle	generated
+raymath	Vector2LineAngle	generated
+raymath	Vector2Scale	generated
+raymath	Vector2Multiply	generated
+raymath	Vector2Negate	generated
+raymath	Vector2Divide	generated
+raymath	Vector2Normalize	generated
+raymath	Vector2Transform	generated
+raymath	Vector2Lerp	generated
+raymath	Vector2Reflect	generated
+raymath	Vector2Min	generated
+raymath	Vector2Max	generated
+raymath	Vector2Rotate	generated
+raymath	Vector2MoveTowards	generated
+raymath	Vector2Invert	generated
+raymath	Vector2Clamp	generated
+raymath	Vector2ClampValue	generated
+raymath	Vector2Equals	generated
+raymath	Vector2Refract	generated
+raymath	Vector3Zero	generated
+raymath	Vector3One	generated
+raymath	Vector3Add	generated
+raymath	Vector3AddValue	generated
+raymath	Vector3Subtract	generated
+raymath	Vector3SubtractValue	generated
+raymath	Vector3Scale	generated
+raymath	Vector3Multiply	generated
+raymath	Vector3CrossProduct	generated
+raymath	Vector3Perpendicular	generated
+raymath	Vector3Length	generated
+raymath	Vector3LengthSqr	generated
+raymath	Vector3DotProduct	generated
+raymath	Vector3Distance	generated
+raymath	Vector3DistanceSqr	generated
+raymath	Vector3Angle	generated
+raymath	Vector3Negate	generated
+raymath	Vector3Divide	generated
+raymath	Vector3Normalize	generated
+raymath	Vector3Project	generated
+raymath	Vector3Reject	generated
+raymath	Vector3OrthoNormalize	generated
+raymath	Vector3Transform	generated
+raymath	Vector3RotateByQuaternion	generated
+raymath	Vector3RotateByAxisAngle	generated
+raymath	Vector3MoveTowards	generated
+raymath	Vector3Lerp	generated
+raymath	Vector3CubicHermite	generated
+raymath	Vector3Reflect	generated
+raymath	Vector3Min	generated
+raymath	Vector3Max	generated
+raymath	Vector3Barycenter	generated
+raymath	Vector3Unproject	generated
+raymath	Vector3ToFloatV	hand-written (src/special.cpp)
+raymath	Vector3Invert	generated
+raymath	Vector3Clamp	generated
+raymath	Vector3ClampValue	generated
+raymath	Vector3Equals	generated
+raymath	Vector3Refract	generated
+raymath	Vector4Zero	generated
+raymath	Vector4One	generated
+raymath	Vector4Add	generated
+raymath	Vector4AddValue	generated
+raymath	Vector4Subtract	generated
+raymath	Vector4SubtractValue	generated
+raymath	Vector4Length	generated
+raymath	Vector4LengthSqr	generated
+raymath	Vector4DotProduct	generated
+raymath	Vector4Distance	generated
+raymath	Vector4DistanceSqr	generated
+raymath	Vector4Scale	generated
+raymath	Vector4Multiply	generated
+raymath	Vector4Negate	generated
+raymath	Vector4Divide	generated
+raymath	Vector4Normalize	generated
+raymath	Vector4Min	generated
+raymath	Vector4Max	generated
+raymath	Vector4Lerp	generated
+raymath	Vector4MoveTowards	generated
+raymath	Vector4Invert	generated
+raymath	Vector4Equals	generated
+raymath	MatrixDeterminant	generated
+raymath	MatrixTrace	generated
+raymath	MatrixTranspose	generated
+raymath	MatrixInvert	generated
+raymath	MatrixIdentity	generated
+raymath	MatrixAdd	generated
+raymath	MatrixSubtract	generated
+raymath	MatrixMultiply	generated
+raymath	MatrixMultiplyValue	generated
+raymath	MatrixTranslate	generated
+raymath	MatrixRotate	generated
+raymath	MatrixRotateX	generated
+raymath	MatrixRotateY	generated
+raymath	MatrixRotateZ	generated
+raymath	MatrixRotateXYZ	generated
+raymath	MatrixRotateZYX	generated
+raymath	MatrixScale	generated
+raymath	MatrixFrustum	generated
+raymath	MatrixPerspective	generated
+raymath	MatrixOrtho	generated
+raymath	MatrixLookAt	generated
+raymath	MatrixToFloatV	hand-written (src/special.cpp)
+raymath	QuaternionAdd	generated
+raymath	QuaternionAddValue	generated
+raymath	QuaternionSubtract	generated
+raymath	QuaternionSubtractValue	generated
+raymath	QuaternionIdentity	generated
+raymath	QuaternionLength	generated
+raymath	QuaternionNormalize	generated
+raymath	QuaternionInvert	generated
+raymath	QuaternionMultiply	generated
+raymath	QuaternionScale	generated
+raymath	QuaternionDivide	generated
+raymath	QuaternionLerp	generated
+raymath	QuaternionNlerp	generated
+raymath	QuaternionSlerp	generated
+raymath	QuaternionCubicHermiteSpline	generated
+raymath	QuaternionFromVector3ToVector3	generated
+raymath	QuaternionFromMatrix	generated
+raymath	QuaternionToMatrix	generated
+raymath	QuaternionFromAxisAngle	generated
+raymath	QuaternionToAxisAngle	hand-written (src/special.cpp)
+raymath	QuaternionFromEuler	generated
+raymath	QuaternionToEuler	generated
+raymath	QuaternionTransform	generated
+raymath	QuaternionEquals	generated
+raymath	MatrixCompose	generated
+raymath	MatrixDecompose	generated
+rlgl	rlMatrixMode	generated
+rlgl	rlPushMatrix	generated
+rlgl	rlPopMatrix	generated
+rlgl	rlLoadIdentity	generated
+rlgl	rlTranslatef	generated
+rlgl	rlRotatef	generated
+rlgl	rlScalef	generated
+rlgl	rlMultMatrixf	hand-written (src/special.cpp)
+rlgl	rlFrustum	generated
+rlgl	rlOrtho	generated
+rlgl	rlViewport	generated
+rlgl	rlSetClipPlanes	generated
+rlgl	rlGetCullDistanceNear	generated
+rlgl	rlGetCullDistanceFar	generated
+rlgl	rlBegin	generated
+rlgl	rlEnd	generated
+rlgl	rlVertex2i	generated
+rlgl	rlVertex2f	generated
+rlgl	rlVertex3f	generated
+rlgl	rlTexCoord2f	generated
+rlgl	rlNormal3f	generated
+rlgl	rlColor4ub	generated
+rlgl	rlColor3f	generated
+rlgl	rlColor4f	generated
+rlgl	rlEnableVertexArray	generated
+rlgl	rlDisableVertexArray	generated
+rlgl	rlEnableVertexBuffer	generated
+rlgl	rlDisableVertexBuffer	generated
+rlgl	rlEnableVertexBufferElement	generated
+rlgl	rlDisableVertexBufferElement	generated
+rlgl	rlEnableVertexAttribute	generated
+rlgl	rlDisableVertexAttribute	generated
+rlgl	rlEnableStatePointer	left out: a native pointer (OpenGL 1.1 only)
+rlgl	rlDisableStatePointer	generated
+rlgl	rlActiveTextureSlot	generated
+rlgl	rlEnableTexture	generated
+rlgl	rlDisableTexture	generated
+rlgl	rlEnableTextureCubemap	generated
+rlgl	rlDisableTextureCubemap	generated
+rlgl	rlTextureParameters	generated
+rlgl	rlCubemapParameters	generated
+rlgl	rlEnableShader	generated
+rlgl	rlDisableShader	generated
+rlgl	rlEnableFramebuffer	generated
+rlgl	rlDisableFramebuffer	generated
+rlgl	rlGetActiveFramebuffer	generated
+rlgl	rlActiveDrawBuffers	generated
+rlgl	rlBlitFramebuffer	generated
+rlgl	rlBindFramebuffer	generated
+rlgl	rlEnableColorBlend	generated
+rlgl	rlDisableColorBlend	generated
+rlgl	rlEnableDepthTest	generated
+rlgl	rlDisableDepthTest	generated
+rlgl	rlEnableDepthMask	generated
+rlgl	rlDisableDepthMask	generated
+rlgl	rlEnableBackfaceCulling	generated
+rlgl	rlDisableBackfaceCulling	generated
+rlgl	rlColorMask	generated
+rlgl	rlSetCullFace	generated
+rlgl	rlEnableScissorTest	generated
+rlgl	rlDisableScissorTest	generated
+rlgl	rlScissor	generated
+rlgl	rlEnablePointMode	generated
+rlgl	rlDisablePointMode	generated
+rlgl	rlSetPointSize	generated
+rlgl	rlGetPointSize	generated
+rlgl	rlEnableWireMode	generated
+rlgl	rlDisableWireMode	generated
+rlgl	rlSetLineWidth	generated
+rlgl	rlGetLineWidth	generated
+rlgl	rlEnableSmoothLines	generated
+rlgl	rlDisableSmoothLines	generated
+rlgl	rlEnableStereoRender	generated
+rlgl	rlDisableStereoRender	generated
+rlgl	rlIsStereoRenderEnabled	generated
+rlgl	rlClearColor	generated
+rlgl	rlClearScreenBuffers	generated
+rlgl	rlCheckErrors	generated
+rlgl	rlSetBlendMode	generated
+rlgl	rlSetBlendFactors	generated
+rlgl	rlSetBlendFactorsSeparate	generated
+rlgl	rlglInit	left out: the Window opens rlgl
+rlgl	rlglClose	left out: the Window closes rlgl
+rlgl	rlLoadExtensions	left out: a native loader pointer
+rlgl	rlGetProcAddress	left out: a native pointer
+rlgl	rlGetVersion	generated
+rlgl	rlSetFramebufferWidth	generated
+rlgl	rlGetFramebufferWidth	generated
+rlgl	rlSetFramebufferHeight	generated
+rlgl	rlGetFramebufferHeight	generated
+rlgl	rlGetTextureIdDefault	generated
+rlgl	rlGetShaderIdDefault	generated
+rlgl	rlGetShaderLocsDefault	hand-written (src/special.cpp)
+rlgl	rlLoadRenderBatch	hand-written (src/special.cpp)
+rlgl	rlUnloadRenderBatch	left out: a RenderBatch goes with its object
+rlgl	rlDrawRenderBatch	hand-written (src/special.cpp)
+rlgl	rlSetRenderBatchActive	hand-written (src/special.cpp)
+rlgl	rlDrawRenderBatchActive	generated
+rlgl	rlCheckRenderBatchLimit	generated
+rlgl	rlSetTexture	generated
+rlgl	rlLoadVertexArray	generated
+rlgl	rlLoadVertexBuffer	hand-written (src/special.cpp)
+rlgl	rlLoadVertexBufferElement	hand-written (src/special.cpp)
+rlgl	rlUpdateVertexBuffer	hand-written (src/special.cpp)
+rlgl	rlUpdateVertexBufferElements	hand-written (src/special.cpp)
+rlgl	rlUnloadVertexArray	generated
+rlgl	rlUnloadVertexBuffer	generated
+rlgl	rlSetVertexAttribute	generated
+rlgl	rlSetVertexAttributeDivisor	generated
+rlgl	rlSetVertexAttributeDefault	hand-written (src/special.cpp)
+rlgl	rlDrawVertexArray	generated
+rlgl	rlDrawVertexArrayElements	hand-written (src/special.cpp)
+rlgl	rlDrawVertexArrayInstanced	generated
+rlgl	rlDrawVertexArrayElementsInstanced	hand-written (src/special.cpp)
+rlgl	rlLoadTexture	hand-written (src/special.cpp)
+rlgl	rlLoadTextureDepth	generated
+rlgl	rlLoadTextureCubemap	hand-written (src/special.cpp)
+rlgl	rlUpdateTexture	hand-written (src/special.cpp)
+rlgl	rlGetGlTextureFormats	hand-written (src/special.cpp)
+rlgl	rlGetPixelFormatName	generated
+rlgl	rlUnloadTexture	generated
+rlgl	rlGenTextureMipmaps	hand-written (src/special.cpp)
+rlgl	rlReadTexturePixels	hand-written (src/special.cpp)
+rlgl	rlReadScreenPixels	hand-written (src/special.cpp)
+rlgl	rlLoadFramebuffer	generated
+rlgl	rlFramebufferAttach	generated
+rlgl	rlFramebufferComplete	generated
+rlgl	rlUnloadFramebuffer	generated
+rlgl	rlCopyFramebuffer	hand-written (src/special.cpp)
+rlgl	rlResizeFramebuffer	generated
+rlgl	rlLoadShader	generated
+rlgl	rlLoadShaderProgram	generated
+rlgl	rlLoadShaderProgramEx	generated
+rlgl	rlLoadShaderProgramCompute	generated
+rlgl	rlUnloadShader	generated
+rlgl	rlUnloadShaderProgram	generated
+rlgl	rlGetLocationUniform	generated
+rlgl	rlGetLocationAttrib	generated
+rlgl	rlSetUniform	hand-written (src/special.cpp)
+rlgl	rlSetUniformMatrix	generated
+rlgl	rlSetUniformMatrices	generated
+rlgl	rlSetUniformSampler	generated
+rlgl	rlSetShader	hand-written (src/special.cpp)
+rlgl	rlComputeShaderDispatch	generated
+rlgl	rlLoadShaderBuffer	hand-written (src/special.cpp)
+rlgl	rlUnloadShaderBuffer	generated
+rlgl	rlUpdateShaderBuffer	hand-written (src/special.cpp)
+rlgl	rlBindShaderBuffer	generated
+rlgl	rlReadShaderBuffer	hand-written (src/special.cpp)
+rlgl	rlCopyShaderBuffer	generated
+rlgl	rlGetShaderBufferSize	generated
+rlgl	rlBindImageTexture	generated
+rlgl	rlGetMatrixModelview	generated
+rlgl	rlGetMatrixProjection	generated
+rlgl	rlGetMatrixTransform	generated
+rlgl	rlGetMatrixProjectionStereo	generated
+rlgl	rlGetMatrixViewOffsetStereo	generated
+rlgl	rlSetMatrixProjection	generated
+rlgl	rlSetMatrixModelview	generated
+rlgl	rlSetMatrixProjectionStereo	generated
+rlgl	rlSetMatrixViewOffsetStereo	generated
+rlgl	rlLoadDrawCube	generated
+rlgl	rlLoadDrawQuad	generated
+raygui	GuiEnable	generated
+raygui	GuiDisable	generated
+raygui	GuiLock	generated
+raygui	GuiUnlock	generated
+raygui	GuiIsLocked	generated
+raygui	GuiSetAlpha	generated
+raygui	GuiSetState	generated
+raygui	GuiGetState	generated
+raygui	GuiSetFont	hand-written (src/special.cpp)
+raygui	GuiGetFont	hand-written (src/special.cpp)
+raygui	GuiSetStyle	generated
+raygui	GuiGetStyle	generated
+raygui	GuiLoadStyle	generated
+raygui	GuiLoadStyleFromMemory	generated
+raygui	GuiLoadStyleDefault	generated
+raygui	GuiEnableTooltip	generated
+raygui	GuiDisableTooltip	generated
+raygui	GuiSetTooltip	generated
+raygui	GuiIconText	generated
+raygui	GuiSetIconScale	generated
+raygui	GuiGetIcons	hand-written (src/special.cpp)
+raygui	GuiLoadIcons	hand-written (src/special.cpp)
+raygui	GuiLoadIconsFromMemory	hand-written (src/special.cpp)
+raygui	GuiDrawIcon	generated
+raygui	GuiGetTextWidth	generated
+raygui	GuiWindowBox	generated
+raygui	GuiGroupBox	generated
+raygui	GuiLine	generated
+raygui	GuiPanel	generated
+raygui	GuiScrollPanel	generated
+raygui	GuiLabel	generated
+raygui	GuiButton	generated
+raygui	GuiLabelButton	generated
+raygui	GuiToggle	generated
+raygui	GuiToggleGroup	generated
+raygui	GuiToggleSlider	generated
+raygui	GuiCheckBox	generated
+raygui	GuiComboBox	generated
+raygui	GuiDropdownBox	generated
+raygui	GuiSpinner	generated
+raygui	GuiValueBox	generated
+raygui	GuiValueBoxFloat	hand-written (src/special.cpp)
+raygui	GuiTextBox	hand-written (src/special.cpp)
+raygui	GuiSlider	generated
+raygui	GuiSliderBar	generated
+raygui	GuiProgressBar	generated
+raygui	GuiStatusBar	generated
+raygui	GuiDummyRec	generated
+raygui	GuiGrid	generated
+raygui	GuiListView	generated
+raygui	GuiListViewEx	hand-written (src/special.cpp)
+raygui	GuiTabBar	generated
+raygui	GuiTabBarEx	hand-written (src/special.cpp)
+raygui	GuiMessageBox	generated
+raygui	GuiTextInputBox	hand-written (src/special.cpp)
+raygui	GuiColorPicker	generated
+raygui	GuiColorPanel	generated
+raygui	GuiColorBarAlpha	generated
+raygui	GuiColorBarHue	generated
+raygui	GuiColorPickerHSV	generated
+raygui	GuiColorPanelHSV	generated

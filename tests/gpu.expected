@@ -1,0 +1,29 @@
+true 320 240
+Raylib.Window: a window is open already
+64 64 true
+Color(230, 41, 55, 255) Color(0, 255, 0, 255) Color(0, 0, 0, 255) 64
+8 true true
+Color(253, 249, 0, 255)
+224 10 true 20.0
+65 true
+true true 32
+Color(255, 0, 0, 255)
+24 12
+1 1 24 24
+LoadModelFromMesh: this Mesh belongs to a Model already
+Color(0, 0, 255, 255) Color(0, 0, 0, 255)
+Color(0, 0, 0, 255)
+true
+Vector3(101, 1, 1) Vector3(-1, -1, -1)
+3 1 1.0 []
+true
+Color(0, 255, 0, 255)
+Mesh: "vertices" needs 3 floats per vertex (at most 65535 vertices)
+Mesh.indices: an index is not a vertex
+0 0 true
+0 0.25
+abc true 4096
+true
+false
+DrawText: no window is open; create a Raylib.Window first
+true 100
