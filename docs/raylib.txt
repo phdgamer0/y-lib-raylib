@@ -30,83 +30,83 @@ FUNCTION: Raylib.open_url(url: str) -> None
     Open URL with default system browser (if available) [raylib: OpenURL]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.set_trace_log_level(logLevel: int) -> None
+FUNCTION: Raylib.set_trace_log_level(log_level: int) -> None
     Set the current threshold (minimum) log level [raylib: SetTraceLogLevel]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.export_data_as_code(data: list[int] | str, fileName: str) -> bool
+FUNCTION: Raylib.export_data_as_code(data: list[int] | str, file_name: str) -> bool
     Export data to code (.h), returns true on success [raylib: ExportDataAsCode]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.save_file_text(fileName: str, text: str) -> bool
+FUNCTION: Raylib.save_file_text(file_name: str, text: str) -> bool
     Save text data to file (write), string must be '\0' terminated, returns true on success [raylib: SaveFileText]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.file_rename(fileName: str, fileRename: str) -> int
+FUNCTION: Raylib.file_rename(file_name: str, file_rename: str) -> int
     Rename file (if exists), returns 0 on success [raylib: FileRename]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.file_remove(fileName: str) -> int
+FUNCTION: Raylib.file_remove(file_name: str) -> int
     Remove file (if exists), returns 0 on success [raylib: FileRemove]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.file_copy(srcPath: str, dstPath: str) -> int
+FUNCTION: Raylib.file_copy(src_path: str, dst_path: str) -> int
     Copy file from one path to another, dstPath created if it doesn't exist, returns 0 on success [raylib: FileCopy]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.file_move(srcPath: str, dstPath: str) -> int
+FUNCTION: Raylib.file_move(src_path: str, dst_path: str) -> int
     Move file from one directory to another, dstPath created if it doesn't exist, returns 0 on success [raylib: FileMove]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.file_text_replace(fileName: str, search: str, replacement: str) -> int
+FUNCTION: Raylib.file_text_replace(file_name: str, search: str, replacement: str) -> int
     Replace text in an existing file, returns 0 on success [raylib: FileTextReplace]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.file_text_find_index(fileName: str, search: str) -> int
+FUNCTION: Raylib.file_text_find_index(file_name: str, search: str) -> int
     Find text in existing file, returns -1 if index not found or index otherwise [raylib: FileTextFindIndex]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.file_exists(fileName: str) -> bool
+FUNCTION: Raylib.file_exists(file_name: str) -> bool
     Check if file exists [raylib: FileExists]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.directory_exists(dirPath: str) -> bool
+FUNCTION: Raylib.directory_exists(dir_path: str) -> bool
     Check if directory path exists [raylib: DirectoryExists]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.is_file_extension(fileName: str, ext: str) -> bool
+FUNCTION: Raylib.is_file_extension(file_name: str, ext: str) -> bool
     Check file extension (recommended include point: .png, .wav) [raylib: IsFileExtension]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.is_file_hidden(filePath: str) -> bool
+FUNCTION: Raylib.is_file_hidden(file_path: str) -> bool
     Check if file path (file or directory) is hidden by OS [raylib: IsFileHidden]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.get_file_length(fileName: str) -> int
+FUNCTION: Raylib.get_file_length(file_name: str) -> int
     Get file length in bytes (NOTE: GetFileSize() conflicts with windows.h) [raylib: GetFileLength]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.get_file_mod_time(fileName: str) -> int
+FUNCTION: Raylib.get_file_mod_time(file_name: str) -> int
     Get file modification time (last write time) [raylib: GetFileModTime]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.get_file_extension(fileName: str) -> str
+FUNCTION: Raylib.get_file_extension(file_name: str) -> str
     Get pointer to extension for a filename string (includes dot: '.png') [raylib: GetFileExtension]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.get_file_name(filePath: str) -> str
+FUNCTION: Raylib.get_file_name(file_path: str) -> str
     Get pointer to filename for a path string [raylib: GetFileName]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.get_file_name_without_ext(filePath: str) -> str
+FUNCTION: Raylib.get_file_name_without_ext(file_path: str) -> str
     Get filename string without extension (uses static string) [raylib: GetFileNameWithoutExt]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.get_directory_path(filePath: str) -> str
+FUNCTION: Raylib.get_directory_path(file_path: str) -> str
     Get full path for a provided fileName with path (uses static string) [raylib: GetDirectoryPath]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.get_prev_directory_path(dirPath: str) -> str
+FUNCTION: Raylib.get_prev_directory_path(dir_path: str) -> str
     Get previous directory path for a provided path (uses static string) [raylib: GetPrevDirectoryPath]
 
 ----------------------------------------------------------------------------
@@ -118,11 +118,11 @@ FUNCTION: Raylib.get_application_directory() -> str
     Get the directory of the running application (uses static string) [raylib: GetApplicationDirectory]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.make_directory(dirPath: str) -> int
+FUNCTION: Raylib.make_directory(dir_path: str) -> int
     Create directories (including full path requested), returns 0 on success [raylib: MakeDirectory]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.change_directory(dirPath: str) -> int
+FUNCTION: Raylib.change_directory(dir_path: str) -> int
     Change working directory, returns 0 on success [raylib: ChangeDirectory]
 
 ----------------------------------------------------------------------------
@@ -138,15 +138,15 @@ FUNCTION: Raylib.is_path_absolute(path: str) -> bool
     Check if provided path is an absolute path [raylib: IsPathAbsolute]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.is_file_name_valid(fileName: str) -> bool
+FUNCTION: Raylib.is_file_name_valid(file_name: str) -> bool
     Check if fileName is valid for the platform/OS [raylib: IsFileNameValid]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.get_directory_file_count(dirPath: str) -> int
+FUNCTION: Raylib.get_directory_file_count(dir_path: str) -> int
     Get the file count in a directory [raylib: GetDirectoryFileCount]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.get_directory_file_count_ex(basePath: str, filter: str, scanSubdirs: bool) -> int
+FUNCTION: Raylib.get_directory_file_count_ex(base_path: str, filter: str, scan_subdirs: bool) -> int
     Get the file count in a directory with extension filtering and recursive directory scan. Use 'DIR' in the filter string to include directories in the result [raylib: GetDirectoryFileCountEx]
 
 ----------------------------------------------------------------------------
@@ -154,7 +154,7 @@ FUNCTION: Raylib.compute_crc32(data: list[int] | str) -> int
     Compute CRC32 hash code [raylib: ComputeCRC32]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.get_spline_point_linear(startPos: Vector2 | vector | list, endPos: Vector2 | vector | list, t: float) -> Vector2
+FUNCTION: Raylib.get_spline_point_linear(start_pos: Vector2 | vector | list, end_pos: Vector2 | vector | list, t: float) -> Vector2
     Get (evaluate) spline point: Linear [raylib: GetSplinePointLinear]
 
 ----------------------------------------------------------------------------
@@ -198,7 +198,7 @@ FUNCTION: Raylib.check_collision_point_poly(point: Vector2 | vector | list, poin
     Check if point is within a polygon described by array of vertices [raylib: CheckCollisionPointPoly]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.check_collision_lines(startPos1: Vector2 | vector | list, endPos1: Vector2 | vector | list, startPos2: Vector2 | vector | list, endPos2: Vector2 | vector | list, collisionPoint: Vector2) -> bool
+FUNCTION: Raylib.check_collision_lines(start_pos1: Vector2 | vector | list, end_pos1: Vector2 | vector | list, start_pos2: Vector2 | vector | list, end_pos2: Vector2 | vector | list, collision_point: Vector2) -> bool
     Check the collision between two lines defined by two points each, returns collision point by reference [raylib: CheckCollisionLines]
 
 ----------------------------------------------------------------------------
@@ -210,7 +210,7 @@ FUNCTION: Raylib.set_text_line_spacing(spacing: int) -> None
     Set vertical line spacing when drawing with line-breaks [raylib: SetTextLineSpacing]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.measure_text(text: str, fontSize: int) -> int
+FUNCTION: Raylib.measure_text(text: str, font_size: int) -> int
     Measure string width for default font [raylib: MeasureText]
 
 ----------------------------------------------------------------------------
@@ -294,7 +294,7 @@ FUNCTION: Raylib.normalize(value: float, start: float, end: float) -> float
      [raylib: Normalize]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.remap(value: float, inputStart: float, inputEnd: float, outputStart: float, outputEnd: float) -> float
+FUNCTION: Raylib.remap(value: float, input_start: float, input_end: float, output_start: float, output_end: float) -> float
      [raylib: Remap]
 
 ----------------------------------------------------------------------------
@@ -310,7 +310,7 @@ FUNCTION: Raylib.load_random_sequence(count: int, min: int, max: int) -> list[in
     Load random values sequence, no values repeated. [raylib: LoadRandomSequence]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.trace_log(logLevel: int, text: str) -> None
+FUNCTION: Raylib.trace_log(log_level: int, text: str) -> None
     Show trace log messages (LOG_DEBUG, LOG_INFO, LOG_WARNING, LOG_ERROR...). Format the text in y--. [raylib: TraceLog]
 
 ----------------------------------------------------------------------------
@@ -318,15 +318,15 @@ FUNCTION: Raylib.set_trace_log_callback(callback: function | None) -> None
     Set custom trace log: callback(logLevel, text). None restores raylib's printing. Messages from the audio thread are printed, not passed. [raylib: SetTraceLogCallback]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.load_file_data(fileName: str) -> list[int]
+FUNCTION: Raylib.load_file_data(file_name: str) -> list[int]
     Load file data as bytes. [raylib: LoadFileData]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.save_file_data(fileName: str, data: list[int] | str) -> bool
+FUNCTION: Raylib.save_file_data(file_name: str, data: list[int] | str) -> bool
     Save bytes to file, returns true on success. [raylib: SaveFileData]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.load_file_text(fileName: str) -> str
+FUNCTION: Raylib.load_file_text(file_name: str) -> str
     Load text data from file. [raylib: LoadFileText]
 
 ----------------------------------------------------------------------------
@@ -346,11 +346,11 @@ FUNCTION: Raylib.set_save_file_text_callback(callback: function | None) -> None
     Set custom file text data saver: callback(fileName, text) returns a bool. [raylib: SetSaveFileTextCallback]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.load_directory_files(dirPath: str) -> list[str]
+FUNCTION: Raylib.load_directory_files(dir_path: str) -> list[str]
     Load directory filepaths. [raylib: LoadDirectoryFiles]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.load_directory_files_ex(basePath: str, filter: str | None, scanSubdirs: bool) -> list[str]
+FUNCTION: Raylib.load_directory_files_ex(base_path: str, filter: str | None, scan_subdirs: bool) -> list[str]
     Load directory filepaths with extension filtering (".png;.wav", or "DIR" for directories) and recursive directory scan. [raylib: LoadDirectoryFilesEx]
 
 ----------------------------------------------------------------------------
@@ -362,7 +362,7 @@ FUNCTION: Raylib.compress_data(data: list[int] | str) -> list[int]
     Compress data (DEFLATE algorithm). [raylib: CompressData]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.decompress_data(compData: list[int] | str) -> list[int]
+FUNCTION: Raylib.decompress_data(comp_data: list[int] | str) -> list[int]
     Decompress data (DEFLATE algorithm). [raylib: DecompressData]
 
 ----------------------------------------------------------------------------
@@ -394,19 +394,19 @@ FUNCTION: Raylib.load_codepoints(text: str) -> list[int]
     Load all codepoints from a UTF-8 text string. [raylib: LoadCodepoints]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.get_codepoint(text: str, codepointSize?: any) -> int
+FUNCTION: Raylib.get_codepoint(text: str, codepoint_size?: any) -> int
     Get next codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure; its size in bytes goes to the reference @codepointSize. [raylib: GetCodepoint]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.get_codepoint_next(text: str, codepointSize?: any) -> int
+FUNCTION: Raylib.get_codepoint_next(text: str, codepoint_size?: any) -> int
     Get next codepoint in a UTF-8 encoded string; its size goes to @codepointSize. [raylib: GetCodepointNext]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.get_codepoint_previous(text: str, codepointSize?: any) -> int
+FUNCTION: Raylib.get_codepoint_previous(text: str, codepoint_size?: any) -> int
     Get the codepoint before the end of a UTF-8 string; its size goes to @codepointSize. [raylib: GetCodepointPrevious]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.codepoint_to_utf8(codepoint: int, utf8Size?: any) -> str
+FUNCTION: Raylib.codepoint_to_utf8(codepoint: int, utf8_size?: any) -> str
     Encode one codepoint into UTF-8 text; the number of bytes goes to @utf8Size. [raylib: CodepointToUTF8]
 
 ----------------------------------------------------------------------------
@@ -418,7 +418,7 @@ FUNCTION: Raylib.text_format(text: str, args?: list) -> str
     Text formatting with printf-style specifiers (%d %i %u %x %X %o %c %s %f %e %g %%, flags, width, precision); the values come in a list. [raylib: TextFormat]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.text_join(textList: list[str], delimiter: str) -> str
+FUNCTION: Raylib.text_join(text_list: list[str], delimiter: str) -> str
     Join text strings with delimiter. [raylib: TextJoin]
 
 ----------------------------------------------------------------------------
@@ -810,7 +810,7 @@ METHOD: Vector2.rotate(angle: float) -> Vector2
      [raylib: Vector2Rotate]
 
 
-METHOD: Vector2.move_towards(target: Vector2 | vector | list, maxDistance: float) -> Vector2
+METHOD: Vector2.move_towards(target: Vector2 | vector | list, max_distance: float) -> Vector2
      [raylib: Vector2MoveTowards]
 
 
@@ -970,7 +970,7 @@ METHOD: Vector3.rotate_by_axis_angle(axis: Vector3 | vector | list, angle: float
      [raylib: Vector3RotateByAxisAngle]
 
 
-METHOD: Vector3.move_towards(target: Vector3 | vector | list, maxDistance: float) -> Vector3
+METHOD: Vector3.move_towards(target: Vector3 | vector | list, max_distance: float) -> Vector3
      [raylib: Vector3MoveTowards]
 
 
@@ -1138,7 +1138,7 @@ METHOD: Vector4.lerp(v2: Vector4 | vector | list, amount: float) -> Vector4
      [raylib: Vector4Lerp]
 
 
-METHOD: Vector4.move_towards(target: Vector4 | vector | list, maxDistance: float) -> Vector4
+METHOD: Vector4.move_towards(target: Vector4 | vector | list, max_distance: float) -> Vector4
      [raylib: Vector4MoveTowards]
 
 
@@ -1258,7 +1258,7 @@ METHOD: Quaternion.slerp(q2: Quaternion | vector | list, amount: float) -> Quate
      [raylib: QuaternionSlerp]
 
 
-METHOD: Quaternion.cubic_hermite_spline(outTangent1: Quaternion | vector | list, q2: Quaternion | vector | list, inTangent2: Quaternion | vector | list, t: float) -> Quaternion
+METHOD: Quaternion.cubic_hermite_spline(out_tangent1: Quaternion | vector | list, q2: Quaternion | vector | list, in_tangent2: Quaternion | vector | list, t: float) -> Quaternion
      [raylib: QuaternionCubicHermiteSpline]
 
 
@@ -1278,7 +1278,7 @@ METHOD: Quaternion.equals(q: Quaternion | vector | list) -> int
      [raylib: QuaternionEquals]
 
 
-METHOD: Quaternion.to_axis_angle(outAxis: Vector3, outAngle?: any) -> None
+METHOD: Quaternion.to_axis_angle(out_axis: Vector3, out_angle?: any) -> None
     Get the rotation angle and axis for a given quaternion: the axis is written into outAxis, the angle to the reference @outAngle. [raylib: QuaternionToAxisAngle]
 
 
@@ -1350,15 +1350,15 @@ STATIC: Matrix.scale(x: float, y: float, z: float) -> Matrix
      [raylib: MatrixScale]
 
 
-STATIC: Matrix.frustum(left: float, right: float, bottom: float, top: float, nearPlane: float, farPlane: float) -> Matrix
+STATIC: Matrix.frustum(left: float, right: float, bottom: float, top: float, near_plane: float, far_plane: float) -> Matrix
      [raylib: MatrixFrustum]
 
 
-STATIC: Matrix.perspective(fovY: float, aspect: float, nearPlane: float, farPlane: float) -> Matrix
+STATIC: Matrix.perspective(fov_y: float, aspect: float, near_plane: float, far_plane: float) -> Matrix
      [raylib: MatrixPerspective]
 
 
-STATIC: Matrix.ortho(left: float, right: float, bottom: float, top: float, nearPlane: float, farPlane: float) -> Matrix
+STATIC: Matrix.ortho(left: float, right: float, bottom: float, top: float, near_plane: float, far_plane: float) -> Matrix
      [raylib: MatrixOrtho]
 
 
@@ -1542,7 +1542,7 @@ STATIC: Color.from_hsv(hue: float, saturation: float, value: float) -> Color
     Get a Color from HSV values, hue [0..360], saturation/value [0..1] [raylib: ColorFromHSV]
 
 
-STATIC: Color.from_int(hexValue: int) -> Color
+STATIC: Color.from_int(hex_value: int) -> Color
     Get Color structure from hexadecimal value [raylib: GetColor]
 
 
@@ -1846,15 +1846,15 @@ CLASS: Raylib.Image
     An image in CPU memory (fields width, height, mipmaps, format). Made by LoadImage, GenImage*, ImageCopy and the like; freed when the last reference goes. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: Raylib.Image(fileName: str) -> Image
+CONSTRUCTOR: Raylib.Image(file_name: str) -> Image
     Load image from file into CPU memory (RAM) [raylib: LoadImage]
 
 
-STATIC: Image.raw(fileName: str, width: int, height: int, format: int, headerSize: int) -> Image
+STATIC: Image.raw(file_name: str, width: int, height: int, format: int, header_size: int) -> Image
     Load image from RAW file data [raylib: LoadImageRaw]
 
 
-STATIC: Image.from_memory(fileType: str, fileData: list[int] | str) -> Image
+STATIC: Image.from_memory(file_type: str, file_data: list[int] | str) -> Image
     Load image from memory buffer, fileType refers to extension: i.e. '.png' [raylib: LoadImageFromMemory]
 
 
@@ -1874,7 +1874,7 @@ STATIC: Image.gen_gradient_square(width: int, height: int, density: float, inner
     Generate image: square gradient [raylib: GenImageGradientSquare]
 
 
-STATIC: Image.gen_checked(width: int, height: int, checksX: int, checksY: int, col1: Color | vector | list, col2: Color | vector | list) -> Image
+STATIC: Image.gen_checked(width: int, height: int, checks_x: int, checks_y: int, col1: Color | vector | list, col2: Color | vector | list) -> Image
     Generate image: checked [raylib: GenImageChecked]
 
 
@@ -1882,11 +1882,11 @@ STATIC: Image.gen_white_noise(width: int, height: int, factor: float) -> Image
     Generate image: white noise [raylib: GenImageWhiteNoise]
 
 
-STATIC: Image.gen_perlin_noise(width: int, height: int, offsetX: int, offsetY: int, scale: float) -> Image
+STATIC: Image.gen_perlin_noise(width: int, height: int, offset_x: int, offset_y: int, scale: float) -> Image
     Generate image: perlin noise [raylib: GenImagePerlinNoise]
 
 
-STATIC: Image.gen_cellular(width: int, height: int, tileSize: int) -> Image
+STATIC: Image.gen_cellular(width: int, height: int, tile_size: int) -> Image
     Generate image: cellular algorithm, bigger tileSize means bigger cells [raylib: GenImageCellular]
 
 
@@ -1894,19 +1894,19 @@ STATIC: Image.gen_text(width: int, height: int, text: str) -> Image
     Generate image: grayscale image from text data [raylib: GenImageText]
 
 
-STATIC: Image.text(text: str, fontSize: int, color: Color | vector | list) -> Image
+STATIC: Image.text(text: str, font_size: int, color: Color | vector | list) -> Image
     Create an image from text (default font) [raylib: ImageText]
 
 
-STATIC: Image.anim(fileName: str, frames?: any) -> Image
+STATIC: Image.anim(file_name: str, frames?: any) -> Image
     Load image sequence from file (frames appended to image.data); the number of frames goes to the reference @frames. [raylib: LoadImageAnim]
 
 
-STATIC: Image.anim_from_memory(fileType: str, fileData: list[int] | str, frames?: any) -> Image
+STATIC: Image.anim_from_memory(file_type: str, file_data: list[int] | str, frames?: any) -> Image
     Load image sequence from memory buffer; the number of frames goes to the reference @frames. [raylib: LoadImageAnimFromMemory]
 
 
-STATIC: Image.font_atlas(glyphs: list[GlyphInfo], glyphRecs: any, fontSize: int, padding: int, packMethod: int) -> Image
+STATIC: Image.font_atlas(glyphs: list[GlyphInfo], glyph_recs: any, font_size: int, padding: int, pack_method: int) -> Image
     Generate image font atlas using glyphs info; the rectangles of the glyphs go to the reference @glyphRecs (a list of Rectangle). [raylib: GenImageFontAtlas]
 
 
@@ -1922,11 +1922,11 @@ METHOD: Image.is_valid() -> bool
     Check if an image is valid (data and parameters) [raylib: IsImageValid]
 
 
-METHOD: Image.export(fileName: str) -> bool
+METHOD: Image.export(file_name: str) -> bool
     Export image data to file, returns true on success [raylib: ExportImage]
 
 
-METHOD: Image.export_as_code(fileName: str) -> bool
+METHOD: Image.export_as_code(file_name: str) -> bool
     Export image as code file defining an array of bytes, returns true on success [raylib: ExportImageAsCode]
 
 
@@ -1938,11 +1938,11 @@ METHOD: Image.sub_image(rec: Rectangle | vector | list) -> Image
     Create an image from another image piece [raylib: ImageFromImage]
 
 
-METHOD: Image.channel(selectedChannel: int) -> Image
+METHOD: Image.channel(selected_channel: int) -> Image
     Create an image from a selected channel of another image (GRAYSCALE) [raylib: ImageFromChannel]
 
 
-METHOD: Image.to_format(newFormat: int) -> None
+METHOD: Image.to_format(new_format: int) -> None
     Convert image data to desired format [raylib: ImageFormat]
 
 
@@ -1962,7 +1962,7 @@ METHOD: Image.alpha_clear(color: Color | vector | list, threshold: float) -> Non
     Clear alpha channel to desired color [raylib: ImageAlphaClear]
 
 
-METHOD: Image.alpha_mask(alphaMask: Image) -> None
+METHOD: Image.alpha_mask(alpha_mask: Image) -> None
     Apply alpha mask to image [raylib: ImageAlphaMask]
 
 
@@ -1970,7 +1970,7 @@ METHOD: Image.alpha_premultiply() -> None
     Premultiply alpha channel [raylib: ImageAlphaPremultiply]
 
 
-METHOD: Image.blur_gaussian(blurSize: int) -> None
+METHOD: Image.blur_gaussian(blur_size: int) -> None
     Apply Gaussian blur using a box blur approximation [raylib: ImageBlurGaussian]
 
 
@@ -1978,15 +1978,15 @@ METHOD: Image.kernel_convolution(kernel: list[float]) -> None
     Apply custom square convolution kernel to image [raylib: ImageKernelConvolution]
 
 
-METHOD: Image.resize(newWidth: int, newHeight: int) -> None
+METHOD: Image.resize(new_width: int, new_height: int) -> None
     Resize image (Bicubic scaling algorithm) [raylib: ImageResize]
 
 
-METHOD: Image.resize_nn(newWidth: int, newHeight: int) -> None
+METHOD: Image.resize_nn(new_width: int, new_height: int) -> None
     Resize image (Nearest-Neighbor scaling algorithm) [raylib: ImageResizeNN]
 
 
-METHOD: Image.resize_canvas(newWidth: int, newHeight: int, offsetX: int, offsetY: int, fill: Color | vector | list) -> None
+METHOD: Image.resize_canvas(new_width: int, new_height: int, offset_x: int, offset_y: int, fill: Color | vector | list) -> None
     Resize canvas and fill with color [raylib: ImageResizeCanvas]
 
 
@@ -1994,7 +1994,7 @@ METHOD: Image.gen_mipmaps() -> None
     Compute all mipmap levels for a provided image [raylib: ImageMipmaps]
 
 
-METHOD: Image.dither(rBpp: int, gBpp: int, bBpp: int, aBpp: int) -> None
+METHOD: Image.dither(r_bpp: int, g_bpp: int, b_bpp: int, a_bpp: int) -> None
     Dither image data to 16bpp or lower (Floyd-Steinberg dithering) [raylib: ImageDither]
 
 
@@ -2054,7 +2054,7 @@ METHOD: Image.clear_background(color: Color | vector | list) -> None
     Clear image background with provided color [raylib: ImageClearBackground]
 
 
-METHOD: Image.draw_pixel(posX: int, posY: int, color: Color | vector | list) -> None
+METHOD: Image.draw_pixel(pos_x: int, pos_y: int, color: Color | vector | list) -> None
     Draw pixel within an image [raylib: ImageDrawPixel]
 
 
@@ -2062,7 +2062,7 @@ METHOD: Image.draw_pixel_v(position: Vector2 | vector | list, color: Color | vec
     Draw pixel within an image (Vector version) [raylib: ImageDrawPixelV]
 
 
-METHOD: Image.draw_line(startPosX: int, startPosY: int, endPosX: int, endPosY: int, color: Color | vector | list) -> None
+METHOD: Image.draw_line(start_pos_x: int, start_pos_y: int, end_pos_x: int, end_pos_y: int, color: Color | vector | list) -> None
     Draw line within an image [raylib: ImageDrawLine]
 
 
@@ -2098,7 +2098,7 @@ METHOD: Image.draw_triangle_strip(points: list, color: Color | vector | list) ->
     Draw a triangle strip defined by points within an image [raylib: ImageDrawTriangleStrip]
 
 
-METHOD: Image.draw_rectangle(posX: int, posY: int, width: int, height: int, color: Color | vector | list) -> None
+METHOD: Image.draw_rectangle(pos_x: int, pos_y: int, width: int, height: int, color: Color | vector | list) -> None
     Draw rectangle within an image [raylib: ImageDrawRectangle]
 
 
@@ -2114,7 +2114,7 @@ METHOD: Image.draw_rectangle_pro(rec: Rectangle | vector | list, origin: Vector2
     Draw a color-filled rectangle with pro parameters within and image [raylib: ImageDrawRectanglePro]
 
 
-METHOD: Image.draw_rectangle_lines(posX: int, posY: int, width: int, height: int, color: Color | vector | list) -> None
+METHOD: Image.draw_rectangle_lines(pos_x: int, pos_y: int, width: int, height: int, color: Color | vector | list) -> None
     Draw rectangle lines within an image [raylib: ImageDrawRectangleLines]
 
 
@@ -2126,7 +2126,7 @@ METHOD: Image.draw_rectangle_gradient_ex(rec: Rectangle | vector | list, col1: C
     Draw rectangle with gradient colors within an image, counter-clockwise color order [raylib: ImageDrawRectangleGradientEx]
 
 
-METHOD: Image.draw_circle(centerX: int, centerY: int, radius: int, color: Color | vector | list) -> None
+METHOD: Image.draw_circle(center_x: int, center_y: int, radius: int, color: Color | vector | list) -> None
     Draw a filled circle within an image [raylib: ImageDrawCircle]
 
 
@@ -2134,7 +2134,7 @@ METHOD: Image.draw_circle_v(center: Vector2 | vector | list, radius: int, color:
     Draw a filled circle within an image (Vector version) [raylib: ImageDrawCircleV]
 
 
-METHOD: Image.draw_circle_lines(centerX: int, centerY: int, radius: int, color: Color | vector | list) -> None
+METHOD: Image.draw_circle_lines(center_x: int, center_y: int, radius: int, color: Color | vector | list) -> None
     Draw circle outline within an image [raylib: ImageDrawCircleLines]
 
 
@@ -2146,7 +2146,7 @@ METHOD: Image.draw_circle_gradient(center: Vector2 | vector | list, radius: floa
     Draw a gradient-filled circle within an image [raylib: ImageDrawCircleGradient]
 
 
-METHOD: Image.draw_image(src: Image, posX: int, posY: int, tint: Color | vector | list) -> None
+METHOD: Image.draw_image(src: Image, pos_x: int, pos_y: int, tint: Color | vector | list) -> None
     Draw an image within an image [raylib: ImageDrawImage]
 
 
@@ -2154,23 +2154,23 @@ METHOD: Image.draw_image_ex(src: Image, position: Vector2 | vector | list, rotat
     Draw an image with scaling and rotation within an image [raylib: ImageDrawImageEx]
 
 
-METHOD: Image.draw_image_rec(src: Image, srcRec: Rectangle | vector | list, position: Vector2 | vector | list, tint: Color | vector | list) -> None
+METHOD: Image.draw_image_rec(src: Image, src_rec: Rectangle | vector | list, position: Vector2 | vector | list, tint: Color | vector | list) -> None
     Draw a part of an image defined by a rectangle within an image [raylib: ImageDrawImageRec]
 
 
-METHOD: Image.draw_image_pro(src: Image, srcRec: Rectangle | vector | list, dstRec: Rectangle | vector | list, origin: Vector2 | vector | list, rotation: float, tint: Color | vector | list) -> None
+METHOD: Image.draw_image_pro(src: Image, src_rec: Rectangle | vector | list, dst_rec: Rectangle | vector | list, origin: Vector2 | vector | list, rotation: float, tint: Color | vector | list) -> None
     Draw a part of an image defined by a rectangle into destination rectangle, with scaling and rotation, within an image [raylib: ImageDrawImagePro]
 
 
-METHOD: Image.draw_text(text: str, posX: int, posY: int, fontSize: int, color: Color | vector | list) -> None
+METHOD: Image.draw_text(text: str, pos_x: int, pos_y: int, font_size: int, color: Color | vector | list) -> None
     Draw text (using default font) within an image (destination) [raylib: ImageDrawText]
 
 
-METHOD: Image.draw_text_ex(font: Font, text: str, position: Vector2 | vector | list, fontSize: float, spacing: float, tint: Color | vector | list) -> None
+METHOD: Image.draw_text_ex(font: Font, text: str, position: Vector2 | vector | list, font_size: float, spacing: float, tint: Color | vector | list) -> None
     Draw text (custom sprite font) within an image (destination) [raylib: ImageDrawTextEx]
 
 
-METHOD: Image.draw_text_pro(font: Font, text: str, position: Vector2 | vector | list, origin: Vector2 | vector | list, rotation: float, fontSize: float, spacing: float, tint: Color | vector | list) -> None
+METHOD: Image.draw_text_pro(font: Font, text: str, position: Vector2 | vector | list, origin: Vector2 | vector | list, rotation: float, font_size: float, spacing: float, tint: Color | vector | list) -> None
     Draw text using Font and pro parameters (rotation) [raylib: ImageDrawTextPro]
 
 
@@ -2182,7 +2182,7 @@ METHOD: Image.to_cubemap(layout: int) -> Texture
     Load cubemap from image, multiple image cubemap layouts supported [raylib: LoadTextureCubemap]
 
 
-METHOD: Image.to_font(key: Color | vector | list, firstChar: int) -> Font
+METHOD: Image.to_font(key: Color | vector | list, first_char: int) -> Font
     Load font from Image (XNA style) [raylib: LoadFontFromImage]
 
 
@@ -2190,11 +2190,11 @@ METHOD: Image.gen_mesh_heightmap(size: Vector3 | vector | list) -> Mesh
     Generate heightmap mesh from image data [raylib: GenMeshHeightmap]
 
 
-METHOD: Image.gen_mesh_cubicmap(cubeSize: Vector3 | vector | list) -> Mesh
+METHOD: Image.gen_mesh_cubicmap(cube_size: Vector3 | vector | list) -> Mesh
     Generate cubes-based map mesh from image data [raylib: GenMeshCubicmap]
 
 
-METHOD: Image.export_to_memory(fileType: str) -> list[int]
+METHOD: Image.export_to_memory(file_type: str) -> list[int]
     Export image to memory buffer (fileType ".png", ...). [raylib: ExportImageToMemory]
 
 
@@ -2202,7 +2202,7 @@ METHOD: Image.colors() -> list[Color]
     Load color data from image as a Color list (RGBA - 32bit). [raylib: LoadImageColors]
 
 
-METHOD: Image.palette(maxPaletteSize: int) -> list[Color]
+METHOD: Image.palette(max_palette_size: int) -> list[Color]
     Load colors palette from image as a Color list (RGBA - 32bit). [raylib: LoadImagePalette]
 
 ----------------------------------------------------------------------------
@@ -2210,7 +2210,7 @@ CLASS: Raylib.Texture
     An image in GPU memory (fields id, width, height, mipmaps, format). Needs a Window and keeps it open; unloaded when the last reference goes. Texture2D and TextureCubemap are the same class. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: Raylib.Texture(fileName: str) -> Texture
+CONSTRUCTOR: Raylib.Texture(file_name: str) -> Texture
     Load texture from file into GPU memory (VRAM) [raylib: LoadTexture]
 
 
@@ -2250,7 +2250,7 @@ METHOD: Texture.set_wrap(wrap: int) -> None
     Set texture wrapping mode [raylib: SetTextureWrap]
 
 
-METHOD: Texture.draw(posX: int, posY: int, tint: Color | vector | list) -> None
+METHOD: Texture.draw(pos_x: int, pos_y: int, tint: Color | vector | list) -> None
     Draw a Texture2D [raylib: DrawTexture]
 
 
@@ -2270,7 +2270,7 @@ METHOD: Texture.draw_pro(srcrec: Rectangle | vector | list, dstrec: Rectangle | 
     Draw a part of a texture defined by a source rectangle to destination rectangle, with scaling and rotation [raylib: DrawTexturePro]
 
 
-METHOD: Texture.draw_npatch(nPatchInfo: NPatchInfo | vector | list, dstrec: Rectangle | vector | list, origin: Vector2 | vector | list, rotation: float, tint: Color | vector | list) -> None
+METHOD: Texture.draw_npatch(n_patch_info: NPatchInfo | vector | list, dstrec: Rectangle | vector | list, origin: Vector2 | vector | list, rotation: float, tint: Color | vector | list) -> None
     Draw a texture (or part of it) that stretches or shrinks nicely [raylib: DrawTextureNPatch]
 
 
@@ -2334,7 +2334,7 @@ METHOD: RenderTexture.end_scissor_mode() -> None
     End scissor mode [raylib: EndScissorMode] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_pixel(posX: int, posY: int, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_pixel(pos_x: int, pos_y: int, color: Color | vector | list) -> None
     Draw a pixel using geometry [Can be slow, use with care] [raylib: DrawPixel] Draws into this render texture (between begin() and end()).
 
 
@@ -2342,15 +2342,15 @@ METHOD: RenderTexture.draw_pixel_v(position: Vector2 | vector | list, color: Col
     Draw a pixel using geometry (Vector version) [Can be slow, use with care] [raylib: DrawPixelV] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_line(startPosX: int, startPosY: int, endPosX: int, endPosY: int, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_line(start_pos_x: int, start_pos_y: int, end_pos_x: int, end_pos_y: int, color: Color | vector | list) -> None
     Draw a line [raylib: DrawLine] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_line_v(startPos: Vector2 | vector | list, endPos: Vector2 | vector | list, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_line_v(start_pos: Vector2 | vector | list, end_pos: Vector2 | vector | list, color: Color | vector | list) -> None
     Draw a line (using gl lines) [raylib: DrawLineV] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_line_ex(startPos: Vector2 | vector | list, endPos: Vector2 | vector | list, thick: float, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_line_ex(start_pos: Vector2 | vector | list, end_pos: Vector2 | vector | list, thick: float, color: Color | vector | list) -> None
     Draw a line (using triangles/quads) [raylib: DrawLineEx] Draws into this render texture (between begin() and end()).
 
 
@@ -2358,11 +2358,11 @@ METHOD: RenderTexture.draw_line_strip(points: list, color: Color | vector | list
     Draw lines sequence (using gl lines) [raylib: DrawLineStrip] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_line_bezier(startPos: Vector2 | vector | list, endPos: Vector2 | vector | list, thick: float, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_line_bezier(start_pos: Vector2 | vector | list, end_pos: Vector2 | vector | list, thick: float, color: Color | vector | list) -> None
     Draw line segment cubic-bezier in-out interpolation [raylib: DrawLineBezier] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_line_dashed(startPos: Vector2 | vector | list, endPos: Vector2 | vector | list, dashSize: int, spaceSize: int, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_line_dashed(start_pos: Vector2 | vector | list, end_pos: Vector2 | vector | list, dash_size: int, space_size: int, color: Color | vector | list) -> None
     Draw a dashed line [raylib: DrawLineDashed] Draws into this render texture (between begin() and end()).
 
 
@@ -2390,7 +2390,7 @@ METHOD: RenderTexture.draw_triangle_strip(points: list, color: Color | vector | 
     Draw a triangle strip defined by points [raylib: DrawTriangleStrip] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_rectangle(posX: int, posY: int, width: int, height: int, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_rectangle(pos_x: int, pos_y: int, width: int, height: int, color: Color | vector | list) -> None
     Draw a color-filled rectangle [raylib: DrawRectangle] Draws into this render texture (between begin() and end()).
 
 
@@ -2406,11 +2406,11 @@ METHOD: RenderTexture.draw_rectangle_pro(rec: Rectangle | vector | list, origin:
     Draw a color-filled rectangle with pro parameters [raylib: DrawRectanglePro] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_rectangle_gradient_v(posX: int, posY: int, width: int, height: int, top: Color | vector | list, bottom: Color | vector | list) -> None
+METHOD: RenderTexture.draw_rectangle_gradient_v(pos_x: int, pos_y: int, width: int, height: int, top: Color | vector | list, bottom: Color | vector | list) -> None
     Draw a vertical-gradient-filled rectangle [raylib: DrawRectangleGradientV] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_rectangle_gradient_h(posX: int, posY: int, width: int, height: int, left: Color | vector | list, right: Color | vector | list) -> None
+METHOD: RenderTexture.draw_rectangle_gradient_h(pos_x: int, pos_y: int, width: int, height: int, left: Color | vector | list, right: Color | vector | list) -> None
     Draw a horizontal-gradient-filled rectangle [raylib: DrawRectangleGradientH] Draws into this render texture (between begin() and end()).
 
 
@@ -2418,7 +2418,7 @@ METHOD: RenderTexture.draw_rectangle_gradient_ex(rec: Rectangle | vector | list,
     Draw a gradient-filled rectangle with custom vertex colors, counter-clockwise color order [raylib: DrawRectangleGradientEx] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_rectangle_lines(posX: int, posY: int, width: int, height: int, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_rectangle_lines(pos_x: int, pos_y: int, width: int, height: int, color: Color | vector | list) -> None
     Draw rectangle outline [raylib: DrawRectangleLines] Draws into this render texture (between begin() and end()).
 
 
@@ -2450,7 +2450,7 @@ METHOD: RenderTexture.draw_poly_lines_ex(center: Vector2 | vector | list, sides:
     Draw a polygon outline of n sides with line thickness [raylib: DrawPolyLinesEx] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_circle(centerX: int, centerY: int, radius: float, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_circle(center_x: int, center_y: int, radius: float, color: Color | vector | list) -> None
     Draw a color-filled circle [raylib: DrawCircle] Draws into this render texture (between begin() and end()).
 
 
@@ -2462,19 +2462,19 @@ METHOD: RenderTexture.draw_circle_gradient(center: Vector2 | vector | list, radi
     Draw a gradient-filled circle [raylib: DrawCircleGradient] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_circle_sector(center: Vector2 | vector | list, radius: float, startAngle: float, endAngle: float, segments: int, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_circle_sector(center: Vector2 | vector | list, radius: float, start_angle: float, end_angle: float, segments: int, color: Color | vector | list) -> None
     Draw a piece of a circle [raylib: DrawCircleSector] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_circle_sector_lines(center: Vector2 | vector | list, radius: float, startAngle: float, endAngle: float, segments: int, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_circle_sector_lines(center: Vector2 | vector | list, radius: float, start_angle: float, end_angle: float, segments: int, color: Color | vector | list) -> None
     Draw circle sector outline [raylib: DrawCircleSectorLines] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_circle_sector_lines_ex(center: Vector2 | vector | list, radius: float, startAngle: float, endAngle: float, segments: int, thick: float, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_circle_sector_lines_ex(center: Vector2 | vector | list, radius: float, start_angle: float, end_angle: float, segments: int, thick: float, color: Color | vector | list) -> None
     Draw circle sector outline with thickness [raylib: DrawCircleSectorLinesEx] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_circle_lines(centerX: int, centerY: int, radius: float, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_circle_lines(center_x: int, center_y: int, radius: float, color: Color | vector | list) -> None
     Draw circle outline [raylib: DrawCircleLines] Draws into this render texture (between begin() and end()).
 
 
@@ -2486,35 +2486,35 @@ METHOD: RenderTexture.draw_circle_lines_ex(center: Vector2 | vector | list, radi
     Draw circle outline with line thickness [raylib: DrawCircleLinesEx] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_ellipse(centerX: int, centerY: int, radiusH: float, radiusV: float, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_ellipse(center_x: int, center_y: int, radius_h: float, radius_v: float, color: Color | vector | list) -> None
     Draw ellipse [raylib: DrawEllipse] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_ellipse_v(center: Vector2 | vector | list, radiusH: float, radiusV: float, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_ellipse_v(center: Vector2 | vector | list, radius_h: float, radius_v: float, color: Color | vector | list) -> None
     Draw ellipse (Vector version) [raylib: DrawEllipseV] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_ellipse_lines(centerX: int, centerY: int, radiusH: float, radiusV: float, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_ellipse_lines(center_x: int, center_y: int, radius_h: float, radius_v: float, color: Color | vector | list) -> None
     Draw ellipse outline [raylib: DrawEllipseLines] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_ellipse_lines_v(center: Vector2 | vector | list, radiusH: float, radiusV: float, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_ellipse_lines_v(center: Vector2 | vector | list, radius_h: float, radius_v: float, color: Color | vector | list) -> None
     Draw ellipse outline (Vector version) [raylib: DrawEllipseLinesV] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_ellipse_lines_ex(center: Vector2 | vector | list, radiusH: float, radiusV: float, thick: float, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_ellipse_lines_ex(center: Vector2 | vector | list, radius_h: float, radius_v: float, thick: float, color: Color | vector | list) -> None
     Draw ellipse outline with line thickness [raylib: DrawEllipseLinesEx] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_ring(center: Vector2 | vector | list, innerRadius: float, outerRadius: float, startAngle: float, endAngle: float, segments: int, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_ring(center: Vector2 | vector | list, inner_radius: float, outer_radius: float, start_angle: float, end_angle: float, segments: int, color: Color | vector | list) -> None
     Draw ring [raylib: DrawRing] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_ring_lines(center: Vector2 | vector | list, innerRadius: float, outerRadius: float, startAngle: float, endAngle: float, segments: int, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_ring_lines(center: Vector2 | vector | list, inner_radius: float, outer_radius: float, start_angle: float, end_angle: float, segments: int, color: Color | vector | list) -> None
     Draw ring outline [raylib: DrawRingLines] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_ring_lines_ex(center: Vector2 | vector | list, innerRadius: float, outerRadius: float, startAngle: float, endAngle: float, segments: int, thick: float, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_ring_lines_ex(center: Vector2 | vector | list, inner_radius: float, outer_radius: float, start_angle: float, end_angle: float, segments: int, thick: float, color: Color | vector | list) -> None
     Draw ring outline with line thickness [raylib: DrawRingLinesEx] Draws into this render texture (between begin() and end()).
 
 
@@ -2562,15 +2562,15 @@ METHOD: RenderTexture.is_valid() -> bool
     Check if render texture is valid (loaded in GPU) [raylib: IsRenderTextureValid]
 
 
-METHOD: RenderTexture.draw_fps(posX: int, posY: int) -> None
+METHOD: RenderTexture.draw_fps(pos_x: int, pos_y: int) -> None
     Draw current FPS [raylib: DrawFPS] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_text(text: str, posX: int, posY: int, fontSize: int, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_text(text: str, pos_x: int, pos_y: int, font_size: int, color: Color | vector | list) -> None
     Draw text (using default font) [raylib: DrawText] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_line3d(startPos: Vector3 | vector | list, endPos: Vector3 | vector | list, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_line3d(start_pos: Vector3 | vector | list, end_pos: Vector3 | vector | list, color: Color | vector | list) -> None
     Draw a line in 3D world space [raylib: DrawLine3D] Draws into this render texture (between begin() and end()).
 
 
@@ -2578,7 +2578,7 @@ METHOD: RenderTexture.draw_point3d(position: Vector3 | vector | list, color: Col
     Draw a point in 3D space, actually a small line [raylib: DrawPoint3D] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_circle3d(center: Vector3 | vector | list, radius: float, rotationAxis: Vector3 | vector | list, rotationAngle: float, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_circle3d(center: Vector3 | vector | list, radius: float, rotation_axis: Vector3 | vector | list, rotation_angle: float, color: Color | vector | list) -> None
     Draw a circle in 3D world space [raylib: DrawCircle3D] Draws into this render texture (between begin() and end()).
 
 
@@ -2606,43 +2606,43 @@ METHOD: RenderTexture.draw_cube_wires_v(position: Vector3 | vector | list, size:
     Draw cube wires (Vector version) [raylib: DrawCubeWiresV] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_sphere(centerPos: Vector3 | vector | list, radius: float, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_sphere(center_pos: Vector3 | vector | list, radius: float, color: Color | vector | list) -> None
     Draw sphere [raylib: DrawSphere] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_sphere_ex(centerPos: Vector3 | vector | list, radius: float, rings: int, slices: int, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_sphere_ex(center_pos: Vector3 | vector | list, radius: float, rings: int, slices: int, color: Color | vector | list) -> None
     Draw sphere with defined rings and slices [raylib: DrawSphereEx] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_sphere_wires(centerPos: Vector3 | vector | list, radius: float, rings: int, slices: int, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_sphere_wires(center_pos: Vector3 | vector | list, radius: float, rings: int, slices: int, color: Color | vector | list) -> None
     Draw sphere wires [raylib: DrawSphereWires] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_cylinder(position: Vector3 | vector | list, radiusTop: float, radiusBottom: float, height: float, sides: int, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_cylinder(position: Vector3 | vector | list, radius_top: float, radius_bottom: float, height: float, sides: int, color: Color | vector | list) -> None
     Draw a cylinder/cone [raylib: DrawCylinder] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_cylinder_ex(startPos: Vector3 | vector | list, endPos: Vector3 | vector | list, startRadius: float, endRadius: float, sides: int, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_cylinder_ex(start_pos: Vector3 | vector | list, end_pos: Vector3 | vector | list, start_radius: float, end_radius: float, sides: int, color: Color | vector | list) -> None
     Draw a cylinder with base at startPos and top at endPos [raylib: DrawCylinderEx] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_cylinder_wires(position: Vector3 | vector | list, radiusTop: float, radiusBottom: float, height: float, sides: int, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_cylinder_wires(position: Vector3 | vector | list, radius_top: float, radius_bottom: float, height: float, sides: int, color: Color | vector | list) -> None
     Draw a cylinder/cone wires [raylib: DrawCylinderWires] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_cylinder_wires_ex(startPos: Vector3 | vector | list, endPos: Vector3 | vector | list, startRadius: float, endRadius: float, sides: int, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_cylinder_wires_ex(start_pos: Vector3 | vector | list, end_pos: Vector3 | vector | list, start_radius: float, end_radius: float, sides: int, color: Color | vector | list) -> None
     Draw a cylinder wires with base at startPos and top at endPos [raylib: DrawCylinderWiresEx] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_capsule(startPos: Vector3 | vector | list, endPos: Vector3 | vector | list, radius: float, rings: int, slices: int, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_capsule(start_pos: Vector3 | vector | list, end_pos: Vector3 | vector | list, radius: float, rings: int, slices: int, color: Color | vector | list) -> None
     Draw a capsule with the center of its sphere caps at startPos and endPos [raylib: DrawCapsule] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_capsule_wires(startPos: Vector3 | vector | list, endPos: Vector3 | vector | list, radius: float, rings: int, slices: int, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_capsule_wires(start_pos: Vector3 | vector | list, end_pos: Vector3 | vector | list, radius: float, rings: int, slices: int, color: Color | vector | list) -> None
     Draw capsule wireframe with the center of its sphere caps at startPos and endPos [raylib: DrawCapsuleWires] Draws into this render texture (between begin() and end()).
 
 
-METHOD: RenderTexture.draw_plane(centerPos: Vector3 | vector | list, size: Vector2 | vector | list, color: Color | vector | list) -> None
+METHOD: RenderTexture.draw_plane(center_pos: Vector3 | vector | list, size: Vector2 | vector | list, color: Color | vector | list) -> None
     Draw a plane XZ [raylib: DrawPlane] Draws into this render texture (between begin() and end()).
 
 
@@ -2654,7 +2654,7 @@ CLASS: Raylib.Font
     A font (fields base_size, glyph_count, glyph_padding, texture, recs). Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: Raylib.Font(fileName: str) -> Font
+CONSTRUCTOR: Raylib.Font(file_name: str) -> Font
     Load font from file into GPU memory (VRAM) [raylib: LoadFont]
 
 
@@ -2662,15 +2662,15 @@ STATIC: Font.default_font() -> Font
     Get the default Font. [raylib: GetFontDefault]
 
 
-STATIC: Font.load_ex(fileName: str, fontSize: int, codepoints?: list[int] | None) -> Font
+STATIC: Font.load_ex(file_name: str, font_size: int, codepoints?: list[int] | None) -> Font
     Load font from file with extended parameters; codepoints None (default) loads the first 95 characters. [raylib: LoadFontEx]
 
 
-STATIC: Font.from_memory(fileType: str, fileData: list[int] | str, fontSize: int, codepoints?: list[int] | None) -> Font
+STATIC: Font.from_memory(file_type: str, file_data: list[int] | str, font_size: int, codepoints?: list[int] | None) -> Font
     Load font from memory buffer, fileType refers to extension: i.e. '.ttf'. [raylib: LoadFontFromMemory]
 
 
-STATIC: Font.load_data(fileData: list[int] | str, fontSize: int, codepoints: list[int] | None, type: int) -> list[GlyphInfo]
+STATIC: Font.load_data(file_data: list[int] | str, font_size: int, codepoints: list[int] | None, type: int) -> list[GlyphInfo]
     Load font data for further use (FONT_DEFAULT, FONT_BITMAP, FONT_SDF). [raylib: LoadFontData]
 
 
@@ -2682,7 +2682,7 @@ METHOD: Font.closed() -> bool
     True once the resource was released.
 
 
-METHOD: Font.image_text(text: str, fontSize: float, spacing: float, tint: Color | vector | list) -> Image
+METHOD: Font.image_text(text: str, font_size: float, spacing: float, tint: Color | vector | list) -> Image
     Create an image from text (custom sprite font) [raylib: ImageTextEx]
 
 
@@ -2690,31 +2690,31 @@ METHOD: Font.is_valid() -> bool
     Check if font is valid (font data loaded, WARNING: GPU texture not checked) [raylib: IsFontValid]
 
 
-METHOD: Font.export_as_code(fileName: str) -> bool
+METHOD: Font.export_as_code(file_name: str) -> bool
     Export font as code file, returns true on success [raylib: ExportFontAsCode]
 
 
-METHOD: Font.draw(text: str, position: Vector2 | vector | list, fontSize: float, spacing: float, tint: Color | vector | list) -> None
+METHOD: Font.draw(text: str, position: Vector2 | vector | list, font_size: float, spacing: float, tint: Color | vector | list) -> None
     Draw text using font and additional parameters [raylib: DrawTextEx]
 
 
-METHOD: Font.draw_pro(text: str, position: Vector2 | vector | list, origin: Vector2 | vector | list, rotation: float, fontSize: float, spacing: float, tint: Color | vector | list) -> None
+METHOD: Font.draw_pro(text: str, position: Vector2 | vector | list, origin: Vector2 | vector | list, rotation: float, font_size: float, spacing: float, tint: Color | vector | list) -> None
     Draw text using Font and pro parameters (rotation) [raylib: DrawTextPro]
 
 
-METHOD: Font.draw_codepoint(codepoint: int, position: Vector2 | vector | list, fontSize: float, tint: Color | vector | list) -> None
+METHOD: Font.draw_codepoint(codepoint: int, position: Vector2 | vector | list, font_size: float, tint: Color | vector | list) -> None
     Draw one character (codepoint) [raylib: DrawTextCodepoint]
 
 
-METHOD: Font.draw_codepoints(codepoints: list[int], position: Vector2 | vector | list, fontSize: float, spacing: float, tint: Color | vector | list) -> None
+METHOD: Font.draw_codepoints(codepoints: list[int], position: Vector2 | vector | list, font_size: float, spacing: float, tint: Color | vector | list) -> None
     Draw multiple characters (codepoint) [raylib: DrawTextCodepoints]
 
 
-METHOD: Font.measure(text: str, fontSize: float, spacing: float) -> Vector2
+METHOD: Font.measure(text: str, font_size: float, spacing: float) -> Vector2
     Measure string size for Font [raylib: MeasureTextEx]
 
 
-METHOD: Font.measure_codepoints(codepoints: list[int], fontSize: float, spacing: float) -> Vector2
+METHOD: Font.measure_codepoints(codepoints: list[int], font_size: float, spacing: float) -> Vector2
     Measure string size for an existing array of codepoints for Font [raylib: MeasureTextCodepoints]
 
 
@@ -2742,7 +2742,7 @@ STATIC: Mesh.gen_poly(sides: int, radius: float) -> Mesh
     Generate polygonal mesh [raylib: GenMeshPoly]
 
 
-STATIC: Mesh.gen_plane(width: float, length: float, resX: int, resZ: int) -> Mesh
+STATIC: Mesh.gen_plane(width: float, length: float, res_x: int, res_z: int) -> Mesh
     Generate plane mesh (with subdivisions) [raylib: GenMeshPlane]
 
 
@@ -2766,11 +2766,11 @@ STATIC: Mesh.gen_cone(radius: float, height: float, slices: int) -> Mesh
     Generate cone/pyramid mesh [raylib: GenMeshCone]
 
 
-STATIC: Mesh.gen_torus(radius: float, size: float, radSeg: int, sides: int) -> Mesh
+STATIC: Mesh.gen_torus(radius: float, size: float, rad_seg: int, sides: int) -> Mesh
     Generate torus mesh [raylib: GenMeshTorus]
 
 
-STATIC: Mesh.gen_knot(radius: float, size: float, radSeg: int, sides: int) -> Mesh
+STATIC: Mesh.gen_knot(radius: float, size: float, rad_seg: int, sides: int) -> Mesh
     Generate trefoil knot mesh [raylib: GenMeshKnot]
 
 
@@ -2810,11 +2810,11 @@ METHOD: Mesh.gen_tangents() -> None
     Compute mesh tangents [raylib: GenMeshTangents]
 
 
-METHOD: Mesh.export(fileName: str) -> bool
+METHOD: Mesh.export(file_name: str) -> bool
     Export mesh data to file, returns true on success [raylib: ExportMesh]
 
 
-METHOD: Mesh.export_as_code(fileName: str) -> bool
+METHOD: Mesh.export_as_code(file_name: str) -> bool
     Export mesh as code file (.h) defining multiple arrays of vertex attributes [raylib: ExportMeshAsCode]
 
 
@@ -2830,11 +2830,11 @@ CLASS: Raylib.Shader
     A shader program (fields id, locs). Setting an element of locs takes effect at the next call that uses the shader. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: Raylib.Shader(vsFileName: str | None, fsFileName: str | None) -> Shader
+CONSTRUCTOR: Raylib.Shader(vs_file_name: str | None, fs_file_name: str | None) -> Shader
     Load shader from files and bind default locations [raylib: LoadShader]
 
 
-STATIC: Shader.from_memory(vsCode: str | None, fsCode: str | None) -> Shader
+STATIC: Shader.from_memory(vs_code: str | None, fs_code: str | None) -> Shader
     Load shader from code strings and bind default locations [raylib: LoadShaderFromMemory]
 
 
@@ -2858,27 +2858,27 @@ METHOD: Shader.is_valid() -> bool
     Check if shader is valid (loaded on GPU) [raylib: IsShaderValid]
 
 
-METHOD: Shader.location(uniformName: str) -> int
+METHOD: Shader.location(uniform_name: str) -> int
     Get shader uniform location [raylib: GetShaderLocation]
 
 
-METHOD: Shader.location_attrib(attribName: str) -> int
+METHOD: Shader.location_attrib(attrib_name: str) -> int
     Get shader attribute location [raylib: GetShaderLocationAttrib]
 
 
-METHOD: Shader.set_value_matrix(locIndex: int, mat: Matrix | vector | list) -> None
+METHOD: Shader.set_value_matrix(loc_index: int, mat: Matrix | vector | list) -> None
     Set shader uniform value (matrix 4x4) [raylib: SetShaderValueMatrix]
 
 
-METHOD: Shader.set_value_texture(locIndex: int, texture: Texture) -> None
+METHOD: Shader.set_value_texture(loc_index: int, texture: Texture) -> None
     Set shader uniform value and bind the texture (sampler2d) [raylib: SetShaderValueTexture]
 
 
-METHOD: Shader.set_value(locIndex: int, value: any, uniformType: int) -> None
+METHOD: Shader.set_value(loc_index: int, value: any, uniform_type: int) -> None
     Set shader uniform value. value: a number, a list of numbers, or a Vector2, Vector3, Vector4, Color (normalized) or Matrix, as uniformType (SHADER_UNIFORM_*) asks. [raylib: SetShaderValue]
 
 
-METHOD: Shader.set_value_v(locIndex: int, value: list, uniformType: int, count: int) -> None
+METHOD: Shader.set_value_v(loc_index: int, value: list, uniform_type: int, count: int) -> None
     Set shader uniform value vector: count elements of uniformType, as a flat list of numbers or a list of vectors. [raylib: SetShaderValueV]
 
 ----------------------------------------------------------------------------
@@ -2886,7 +2886,7 @@ CLASS: Raylib.Material
     A shader with texture maps (fields shader, maps: a list of MaterialMap, params). Changes to the fields take effect at the next call that uses the material or its model. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-STATIC: Material.load_all(fileName: str) -> list[Material]
+STATIC: Material.load_all(file_name: str) -> list[Material]
     Load materials from model file. [raylib: LoadMaterials]
 
 
@@ -2906,7 +2906,7 @@ METHOD: Material.is_valid() -> bool
     Check if material is valid (shader assigned, map textures loaded in GPU) [raylib: IsMaterialValid]
 
 
-METHOD: Material.set_texture(mapType: int, texture: Texture) -> None
+METHOD: Material.set_texture(map_type: int, texture: Texture) -> None
     Set texture for a material map type (MATERIAL_MAP_DIFFUSE, MATERIAL_MAP_SPECULAR...). The texture stays alive while the material uses it. [raylib: SetMaterialTexture]
 
 ----------------------------------------------------------------------------
@@ -2914,7 +2914,7 @@ CLASS: Raylib.Model
     Meshes with materials (fields transform, mesh_count, material_count, meshes, materials, mesh_material, bone_count, bones). Set transform, meshMaterial or a material's shader and maps directly; textures and shaders stay alive while the model uses them. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: Raylib.Model(fileName: str) -> Model
+CONSTRUCTOR: Raylib.Model(file_name: str) -> Model
     Load model from files (meshes and materials) [raylib: LoadModel]
 
 
@@ -2938,7 +2938,7 @@ METHOD: Model.draw(position: Vector3 | vector | list, scale: float, tint: Color 
     Draw a model (with texture if set) [raylib: DrawModel]
 
 
-METHOD: Model.draw_ex(position: Vector3 | vector | list, rotationAxis: Vector3 | vector | list, rotationAngle: float, scale: Vector3 | vector | list, tint: Color | vector | list) -> None
+METHOD: Model.draw_ex(position: Vector3 | vector | list, rotation_axis: Vector3 | vector | list, rotation_angle: float, scale: Vector3 | vector | list, tint: Color | vector | list) -> None
     Draw a model with custom transform [raylib: DrawModelEx]
 
 
@@ -2946,11 +2946,11 @@ METHOD: Model.draw_wires(position: Vector3 | vector | list, scale: float, tint: 
     Draw a model wires (with texture if set) [raylib: DrawModelWires]
 
 
-METHOD: Model.draw_wires_ex(position: Vector3 | vector | list, rotationAxis: Vector3 | vector | list, rotationAngle: float, scale: Vector3 | vector | list, tint: Color | vector | list) -> None
+METHOD: Model.draw_wires_ex(position: Vector3 | vector | list, rotation_axis: Vector3 | vector | list, rotation_angle: float, scale: Vector3 | vector | list, tint: Color | vector | list) -> None
     Draw a model wires with custom transform [raylib: DrawModelWiresEx]
 
 
-METHOD: Model.set_mesh_material(meshId: int, materialId: int) -> None
+METHOD: Model.set_mesh_material(mesh_id: int, material_id: int) -> None
     Set material for a mesh [raylib: SetModelMeshMaterial]
 
 
@@ -2958,7 +2958,7 @@ METHOD: Model.update_animation(anim: ModelAnimation, frame: float) -> None
     Update model animation pose (vertex buffers and bone matrices) [raylib: UpdateModelAnimation]
 
 
-METHOD: Model.update_animation_ex(animA: ModelAnimation, frameA: float, animB: ModelAnimation, frameB: float, blend: float) -> None
+METHOD: Model.update_animation_ex(anim_a: ModelAnimation, frame_a: float, anim_b: ModelAnimation, frame_b: float, blend: float) -> None
     Update model animation pose, blending two animations [raylib: UpdateModelAnimationEx]
 
 
@@ -2970,7 +2970,7 @@ CLASS: Raylib.ModelAnimation
     One animation of a model file (fields name, bone_count, keyframe_count), from LoadModelAnimations. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-STATIC: ModelAnimation.load(fileName: str) -> list[ModelAnimation]
+STATIC: ModelAnimation.load(file_name: str) -> list[ModelAnimation]
     Load model animations from file. [raylib: LoadModelAnimations]
 
 
@@ -2986,11 +2986,11 @@ CLASS: Raylib.Wave
     Audio samples in CPU memory (fields frame_count, sample_rate, sample_size, channels). Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: Raylib.Wave(fileName: str) -> Wave
+CONSTRUCTOR: Raylib.Wave(file_name: str) -> Wave
     Load wave data from file [raylib: LoadWave]
 
 
-STATIC: Wave.from_memory(fileType: str, fileData: list[int] | str) -> Wave
+STATIC: Wave.from_memory(file_type: str, file_data: list[int] | str) -> Wave
     Load wave from memory buffer, fileType refers to extension: i.e. '.wav' [raylib: LoadWaveFromMemory]
 
 
@@ -3010,11 +3010,11 @@ METHOD: Wave.to_sound() -> Sound
     Load sound from wave data [raylib: LoadSoundFromWave]
 
 
-METHOD: Wave.export(fileName: str) -> bool
+METHOD: Wave.export(file_name: str) -> bool
     Export wave data to file, returns true on success [raylib: ExportWave]
 
 
-METHOD: Wave.export_as_code(fileName: str) -> bool
+METHOD: Wave.export_as_code(file_name: str) -> bool
     Export wave sample data to code (.h), returns true on success [raylib: ExportWaveAsCode]
 
 
@@ -3022,11 +3022,11 @@ METHOD: Wave.copy() -> Wave
     Copy a wave to a new wave [raylib: WaveCopy]
 
 
-METHOD: Wave.crop(initFrame: int, finalFrame: int) -> None
+METHOD: Wave.crop(init_frame: int, final_frame: int) -> None
     Crop a wave to defined frames range [raylib: WaveCrop]
 
 
-METHOD: Wave.to_format(sampleRate: int, sampleSize: int, channels: int) -> None
+METHOD: Wave.to_format(sample_rate: int, sample_size: int, channels: int) -> None
     Convert wave data to desired format [raylib: WaveFormat]
 
 
@@ -3038,7 +3038,7 @@ CLASS: Raylib.Sound
     A sound loaded into the audio device (fields frame_count, stream). Opens the audio device and keeps it open. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: Raylib.Sound(fileName: str) -> Sound
+CONSTRUCTOR: Raylib.Sound(file_name: str) -> Sound
     Load sound from file [raylib: LoadSound]
 
 
@@ -3098,11 +3098,11 @@ CLASS: Raylib.Music
     Streamed music (fields frame_count, looping, ctx_type, stream). Set looping directly. Opens the audio device and keeps it open. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: Raylib.Music(fileName: str) -> Music
+CONSTRUCTOR: Raylib.Music(file_name: str) -> Music
     Load music stream from file [raylib: LoadMusicStream]
 
 
-STATIC: Music.from_memory(fileType: str, data: list[int] | str) -> Music
+STATIC: Music.from_memory(file_type: str, data: list[int] | str) -> Music
     Load music stream from data (fileType ".ogg", ".mp3", ...). The data is kept while the music lives. [raylib: LoadMusicStreamFromMemory]
 
 
@@ -3170,7 +3170,7 @@ CLASS: Raylib.AudioStream
     A raw stream fed with UpdateAudioStream (fields sample_rate, sample_size, channels). Opens the audio device and keeps it open. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: Raylib.AudioStream(sampleRate: int, sampleSize: int, channels: int) -> AudioStream
+CONSTRUCTOR: Raylib.AudioStream(sample_rate: int, sample_size: int, channels: int) -> AudioStream
     Load audio stream (to stream raw audio pcm data) [raylib: LoadAudioStream]
 
 
@@ -3234,7 +3234,7 @@ CLASS: Raylib.AutomationEventList
     Recorded input events (fields capacity, count, events), refreshed whenever the list is passed to a function. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: Raylib.AutomationEventList(fileName: str) -> AutomationEventList
+CONSTRUCTOR: Raylib.AutomationEventList(file_name: str) -> AutomationEventList
     Load automation events list from file, NULL for empty list, capacity = MAX_AUTOMATION_EVENTS [raylib: LoadAutomationEventList]
 
 
@@ -3262,7 +3262,7 @@ METHOD: AutomationEventList.closed() -> bool
     True once the resource was released.
 
 
-METHOD: AutomationEventList.export(fileName: str) -> bool
+METHOD: AutomationEventList.export(file_name: str) -> bool
     Export automation events list as text file [raylib: ExportAutomationEventList]
 
 
@@ -3274,7 +3274,7 @@ CLASS: Raylib.rlRenderBatch
     An rlgl render batch (fields buffer_count, current_buffer, draw_counter, current_depth). Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: Raylib.rlRenderBatch(numBuffers: int, bufferElements: int) -> rlRenderBatch
+CONSTRUCTOR: Raylib.rlRenderBatch(num_buffers: int, buffer_elements: int) -> rlRenderBatch
     Load a render batch system. [raylib: rlLoadRenderBatch]
 
 
@@ -3526,7 +3526,7 @@ METHOD: Window.poll_input_events() -> None
     Register all input events [raylib: PollInputEvents]
 
 
-METHOD: Window.take_screenshot(fileName: str) -> None
+METHOD: Window.take_screenshot(file_name: str) -> None
     Takes a screenshot of current screen (filename extension defines format) [raylib: TakeScreenshot]
 
 
@@ -3534,7 +3534,7 @@ METHOD: Window.is_file_dropped() -> bool
     Check if file has been dropped into window [raylib: IsFileDropped]
 
 
-METHOD: Window.draw_pixel(posX: int, posY: int, color: Color | vector | list) -> None
+METHOD: Window.draw_pixel(pos_x: int, pos_y: int, color: Color | vector | list) -> None
     Draw a pixel using geometry [Can be slow, use with care] [raylib: DrawPixel] Draws on the window (between begin_drawing() and end_drawing()).
 
 
@@ -3542,15 +3542,15 @@ METHOD: Window.draw_pixel_v(position: Vector2 | vector | list, color: Color | ve
     Draw a pixel using geometry (Vector version) [Can be slow, use with care] [raylib: DrawPixelV] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_line(startPosX: int, startPosY: int, endPosX: int, endPosY: int, color: Color | vector | list) -> None
+METHOD: Window.draw_line(start_pos_x: int, start_pos_y: int, end_pos_x: int, end_pos_y: int, color: Color | vector | list) -> None
     Draw a line [raylib: DrawLine] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_line_v(startPos: Vector2 | vector | list, endPos: Vector2 | vector | list, color: Color | vector | list) -> None
+METHOD: Window.draw_line_v(start_pos: Vector2 | vector | list, end_pos: Vector2 | vector | list, color: Color | vector | list) -> None
     Draw a line (using gl lines) [raylib: DrawLineV] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_line_ex(startPos: Vector2 | vector | list, endPos: Vector2 | vector | list, thick: float, color: Color | vector | list) -> None
+METHOD: Window.draw_line_ex(start_pos: Vector2 | vector | list, end_pos: Vector2 | vector | list, thick: float, color: Color | vector | list) -> None
     Draw a line (using triangles/quads) [raylib: DrawLineEx] Draws on the window (between begin_drawing() and end_drawing()).
 
 
@@ -3558,11 +3558,11 @@ METHOD: Window.draw_line_strip(points: list, color: Color | vector | list) -> No
     Draw lines sequence (using gl lines) [raylib: DrawLineStrip] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_line_bezier(startPos: Vector2 | vector | list, endPos: Vector2 | vector | list, thick: float, color: Color | vector | list) -> None
+METHOD: Window.draw_line_bezier(start_pos: Vector2 | vector | list, end_pos: Vector2 | vector | list, thick: float, color: Color | vector | list) -> None
     Draw line segment cubic-bezier in-out interpolation [raylib: DrawLineBezier] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_line_dashed(startPos: Vector2 | vector | list, endPos: Vector2 | vector | list, dashSize: int, spaceSize: int, color: Color | vector | list) -> None
+METHOD: Window.draw_line_dashed(start_pos: Vector2 | vector | list, end_pos: Vector2 | vector | list, dash_size: int, space_size: int, color: Color | vector | list) -> None
     Draw a dashed line [raylib: DrawLineDashed] Draws on the window (between begin_drawing() and end_drawing()).
 
 
@@ -3590,7 +3590,7 @@ METHOD: Window.draw_triangle_strip(points: list, color: Color | vector | list) -
     Draw a triangle strip defined by points [raylib: DrawTriangleStrip] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_rectangle(posX: int, posY: int, width: int, height: int, color: Color | vector | list) -> None
+METHOD: Window.draw_rectangle(pos_x: int, pos_y: int, width: int, height: int, color: Color | vector | list) -> None
     Draw a color-filled rectangle [raylib: DrawRectangle] Draws on the window (between begin_drawing() and end_drawing()).
 
 
@@ -3606,11 +3606,11 @@ METHOD: Window.draw_rectangle_pro(rec: Rectangle | vector | list, origin: Vector
     Draw a color-filled rectangle with pro parameters [raylib: DrawRectanglePro] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_rectangle_gradient_v(posX: int, posY: int, width: int, height: int, top: Color | vector | list, bottom: Color | vector | list) -> None
+METHOD: Window.draw_rectangle_gradient_v(pos_x: int, pos_y: int, width: int, height: int, top: Color | vector | list, bottom: Color | vector | list) -> None
     Draw a vertical-gradient-filled rectangle [raylib: DrawRectangleGradientV] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_rectangle_gradient_h(posX: int, posY: int, width: int, height: int, left: Color | vector | list, right: Color | vector | list) -> None
+METHOD: Window.draw_rectangle_gradient_h(pos_x: int, pos_y: int, width: int, height: int, left: Color | vector | list, right: Color | vector | list) -> None
     Draw a horizontal-gradient-filled rectangle [raylib: DrawRectangleGradientH] Draws on the window (between begin_drawing() and end_drawing()).
 
 
@@ -3618,7 +3618,7 @@ METHOD: Window.draw_rectangle_gradient_ex(rec: Rectangle | vector | list, col1: 
     Draw a gradient-filled rectangle with custom vertex colors, counter-clockwise color order [raylib: DrawRectangleGradientEx] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_rectangle_lines(posX: int, posY: int, width: int, height: int, color: Color | vector | list) -> None
+METHOD: Window.draw_rectangle_lines(pos_x: int, pos_y: int, width: int, height: int, color: Color | vector | list) -> None
     Draw rectangle outline [raylib: DrawRectangleLines] Draws on the window (between begin_drawing() and end_drawing()).
 
 
@@ -3650,7 +3650,7 @@ METHOD: Window.draw_poly_lines_ex(center: Vector2 | vector | list, sides: int, r
     Draw a polygon outline of n sides with line thickness [raylib: DrawPolyLinesEx] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_circle(centerX: int, centerY: int, radius: float, color: Color | vector | list) -> None
+METHOD: Window.draw_circle(center_x: int, center_y: int, radius: float, color: Color | vector | list) -> None
     Draw a color-filled circle [raylib: DrawCircle] Draws on the window (between begin_drawing() and end_drawing()).
 
 
@@ -3662,19 +3662,19 @@ METHOD: Window.draw_circle_gradient(center: Vector2 | vector | list, radius: flo
     Draw a gradient-filled circle [raylib: DrawCircleGradient] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_circle_sector(center: Vector2 | vector | list, radius: float, startAngle: float, endAngle: float, segments: int, color: Color | vector | list) -> None
+METHOD: Window.draw_circle_sector(center: Vector2 | vector | list, radius: float, start_angle: float, end_angle: float, segments: int, color: Color | vector | list) -> None
     Draw a piece of a circle [raylib: DrawCircleSector] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_circle_sector_lines(center: Vector2 | vector | list, radius: float, startAngle: float, endAngle: float, segments: int, color: Color | vector | list) -> None
+METHOD: Window.draw_circle_sector_lines(center: Vector2 | vector | list, radius: float, start_angle: float, end_angle: float, segments: int, color: Color | vector | list) -> None
     Draw circle sector outline [raylib: DrawCircleSectorLines] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_circle_sector_lines_ex(center: Vector2 | vector | list, radius: float, startAngle: float, endAngle: float, segments: int, thick: float, color: Color | vector | list) -> None
+METHOD: Window.draw_circle_sector_lines_ex(center: Vector2 | vector | list, radius: float, start_angle: float, end_angle: float, segments: int, thick: float, color: Color | vector | list) -> None
     Draw circle sector outline with thickness [raylib: DrawCircleSectorLinesEx] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_circle_lines(centerX: int, centerY: int, radius: float, color: Color | vector | list) -> None
+METHOD: Window.draw_circle_lines(center_x: int, center_y: int, radius: float, color: Color | vector | list) -> None
     Draw circle outline [raylib: DrawCircleLines] Draws on the window (between begin_drawing() and end_drawing()).
 
 
@@ -3686,35 +3686,35 @@ METHOD: Window.draw_circle_lines_ex(center: Vector2 | vector | list, radius: flo
     Draw circle outline with line thickness [raylib: DrawCircleLinesEx] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_ellipse(centerX: int, centerY: int, radiusH: float, radiusV: float, color: Color | vector | list) -> None
+METHOD: Window.draw_ellipse(center_x: int, center_y: int, radius_h: float, radius_v: float, color: Color | vector | list) -> None
     Draw ellipse [raylib: DrawEllipse] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_ellipse_v(center: Vector2 | vector | list, radiusH: float, radiusV: float, color: Color | vector | list) -> None
+METHOD: Window.draw_ellipse_v(center: Vector2 | vector | list, radius_h: float, radius_v: float, color: Color | vector | list) -> None
     Draw ellipse (Vector version) [raylib: DrawEllipseV] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_ellipse_lines(centerX: int, centerY: int, radiusH: float, radiusV: float, color: Color | vector | list) -> None
+METHOD: Window.draw_ellipse_lines(center_x: int, center_y: int, radius_h: float, radius_v: float, color: Color | vector | list) -> None
     Draw ellipse outline [raylib: DrawEllipseLines] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_ellipse_lines_v(center: Vector2 | vector | list, radiusH: float, radiusV: float, color: Color | vector | list) -> None
+METHOD: Window.draw_ellipse_lines_v(center: Vector2 | vector | list, radius_h: float, radius_v: float, color: Color | vector | list) -> None
     Draw ellipse outline (Vector version) [raylib: DrawEllipseLinesV] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_ellipse_lines_ex(center: Vector2 | vector | list, radiusH: float, radiusV: float, thick: float, color: Color | vector | list) -> None
+METHOD: Window.draw_ellipse_lines_ex(center: Vector2 | vector | list, radius_h: float, radius_v: float, thick: float, color: Color | vector | list) -> None
     Draw ellipse outline with line thickness [raylib: DrawEllipseLinesEx] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_ring(center: Vector2 | vector | list, innerRadius: float, outerRadius: float, startAngle: float, endAngle: float, segments: int, color: Color | vector | list) -> None
+METHOD: Window.draw_ring(center: Vector2 | vector | list, inner_radius: float, outer_radius: float, start_angle: float, end_angle: float, segments: int, color: Color | vector | list) -> None
     Draw ring [raylib: DrawRing] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_ring_lines(center: Vector2 | vector | list, innerRadius: float, outerRadius: float, startAngle: float, endAngle: float, segments: int, color: Color | vector | list) -> None
+METHOD: Window.draw_ring_lines(center: Vector2 | vector | list, inner_radius: float, outer_radius: float, start_angle: float, end_angle: float, segments: int, color: Color | vector | list) -> None
     Draw ring outline [raylib: DrawRingLines] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_ring_lines_ex(center: Vector2 | vector | list, innerRadius: float, outerRadius: float, startAngle: float, endAngle: float, segments: int, thick: float, color: Color | vector | list) -> None
+METHOD: Window.draw_ring_lines_ex(center: Vector2 | vector | list, inner_radius: float, outer_radius: float, start_angle: float, end_angle: float, segments: int, thick: float, color: Color | vector | list) -> None
     Draw ring outline with line thickness [raylib: DrawRingLinesEx] Draws on the window (between begin_drawing() and end_drawing()).
 
 
@@ -3762,15 +3762,15 @@ METHOD: Window.screenshot_image() -> Image
     Load image from screen buffer (screenshot) [raylib: LoadImageFromScreen]
 
 
-METHOD: Window.draw_fps(posX: int, posY: int) -> None
+METHOD: Window.draw_fps(pos_x: int, pos_y: int) -> None
     Draw current FPS [raylib: DrawFPS] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_text(text: str, posX: int, posY: int, fontSize: int, color: Color | vector | list) -> None
+METHOD: Window.draw_text(text: str, pos_x: int, pos_y: int, font_size: int, color: Color | vector | list) -> None
     Draw text (using default font) [raylib: DrawText] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_line3d(startPos: Vector3 | vector | list, endPos: Vector3 | vector | list, color: Color | vector | list) -> None
+METHOD: Window.draw_line3d(start_pos: Vector3 | vector | list, end_pos: Vector3 | vector | list, color: Color | vector | list) -> None
     Draw a line in 3D world space [raylib: DrawLine3D] Draws on the window (between begin_drawing() and end_drawing()).
 
 
@@ -3778,7 +3778,7 @@ METHOD: Window.draw_point3d(position: Vector3 | vector | list, color: Color | ve
     Draw a point in 3D space, actually a small line [raylib: DrawPoint3D] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_circle3d(center: Vector3 | vector | list, radius: float, rotationAxis: Vector3 | vector | list, rotationAngle: float, color: Color | vector | list) -> None
+METHOD: Window.draw_circle3d(center: Vector3 | vector | list, radius: float, rotation_axis: Vector3 | vector | list, rotation_angle: float, color: Color | vector | list) -> None
     Draw a circle in 3D world space [raylib: DrawCircle3D] Draws on the window (between begin_drawing() and end_drawing()).
 
 
@@ -3806,43 +3806,43 @@ METHOD: Window.draw_cube_wires_v(position: Vector3 | vector | list, size: Vector
     Draw cube wires (Vector version) [raylib: DrawCubeWiresV] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_sphere(centerPos: Vector3 | vector | list, radius: float, color: Color | vector | list) -> None
+METHOD: Window.draw_sphere(center_pos: Vector3 | vector | list, radius: float, color: Color | vector | list) -> None
     Draw sphere [raylib: DrawSphere] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_sphere_ex(centerPos: Vector3 | vector | list, radius: float, rings: int, slices: int, color: Color | vector | list) -> None
+METHOD: Window.draw_sphere_ex(center_pos: Vector3 | vector | list, radius: float, rings: int, slices: int, color: Color | vector | list) -> None
     Draw sphere with defined rings and slices [raylib: DrawSphereEx] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_sphere_wires(centerPos: Vector3 | vector | list, radius: float, rings: int, slices: int, color: Color | vector | list) -> None
+METHOD: Window.draw_sphere_wires(center_pos: Vector3 | vector | list, radius: float, rings: int, slices: int, color: Color | vector | list) -> None
     Draw sphere wires [raylib: DrawSphereWires] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_cylinder(position: Vector3 | vector | list, radiusTop: float, radiusBottom: float, height: float, sides: int, color: Color | vector | list) -> None
+METHOD: Window.draw_cylinder(position: Vector3 | vector | list, radius_top: float, radius_bottom: float, height: float, sides: int, color: Color | vector | list) -> None
     Draw a cylinder/cone [raylib: DrawCylinder] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_cylinder_ex(startPos: Vector3 | vector | list, endPos: Vector3 | vector | list, startRadius: float, endRadius: float, sides: int, color: Color | vector | list) -> None
+METHOD: Window.draw_cylinder_ex(start_pos: Vector3 | vector | list, end_pos: Vector3 | vector | list, start_radius: float, end_radius: float, sides: int, color: Color | vector | list) -> None
     Draw a cylinder with base at startPos and top at endPos [raylib: DrawCylinderEx] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_cylinder_wires(position: Vector3 | vector | list, radiusTop: float, radiusBottom: float, height: float, sides: int, color: Color | vector | list) -> None
+METHOD: Window.draw_cylinder_wires(position: Vector3 | vector | list, radius_top: float, radius_bottom: float, height: float, sides: int, color: Color | vector | list) -> None
     Draw a cylinder/cone wires [raylib: DrawCylinderWires] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_cylinder_wires_ex(startPos: Vector3 | vector | list, endPos: Vector3 | vector | list, startRadius: float, endRadius: float, sides: int, color: Color | vector | list) -> None
+METHOD: Window.draw_cylinder_wires_ex(start_pos: Vector3 | vector | list, end_pos: Vector3 | vector | list, start_radius: float, end_radius: float, sides: int, color: Color | vector | list) -> None
     Draw a cylinder wires with base at startPos and top at endPos [raylib: DrawCylinderWiresEx] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_capsule(startPos: Vector3 | vector | list, endPos: Vector3 | vector | list, radius: float, rings: int, slices: int, color: Color | vector | list) -> None
+METHOD: Window.draw_capsule(start_pos: Vector3 | vector | list, end_pos: Vector3 | vector | list, radius: float, rings: int, slices: int, color: Color | vector | list) -> None
     Draw a capsule with the center of its sphere caps at startPos and endPos [raylib: DrawCapsule] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_capsule_wires(startPos: Vector3 | vector | list, endPos: Vector3 | vector | list, radius: float, rings: int, slices: int, color: Color | vector | list) -> None
+METHOD: Window.draw_capsule_wires(start_pos: Vector3 | vector | list, end_pos: Vector3 | vector | list, radius: float, rings: int, slices: int, color: Color | vector | list) -> None
     Draw capsule wireframe with the center of its sphere caps at startPos and endPos [raylib: DrawCapsuleWires] Draws on the window (between begin_drawing() and end_drawing()).
 
 
-METHOD: Window.draw_plane(centerPos: Vector3 | vector | list, size: Vector2 | vector | list, color: Color | vector | list) -> None
+METHOD: Window.draw_plane(center_pos: Vector3 | vector | list, size: Vector2 | vector | list, color: Color | vector | list) -> None
     Draw a plane XZ [raylib: DrawPlane] Draws on the window (between begin_drawing() and end_drawing()).
 
 
@@ -3974,11 +3974,11 @@ STATIC: Mouse.set_position(x: int, y: int) -> None
     Set mouse position XY [raylib: SetMousePosition]
 
 
-STATIC: Mouse.set_offset(offsetX: int, offsetY: int) -> None
+STATIC: Mouse.set_offset(offset_x: int, offset_y: int) -> None
     Set mouse offset [raylib: SetMouseOffset]
 
 
-STATIC: Mouse.set_scale(scaleX: float, scaleY: float) -> None
+STATIC: Mouse.set_scale(scale_x: float, scale_y: float) -> None
     Set mouse scaling [raylib: SetMouseScale]
 
 
@@ -4438,7 +4438,7 @@ STATIC: Rlgl.viewport(x: int, y: int, width: int, height: int) -> None
     Set the viewport area [raylib: rlViewport]
 
 
-STATIC: Rlgl.set_clip_planes(nearPlane: float, farPlane: float) -> None
+STATIC: Rlgl.set_clip_planes(near_plane: float, far_plane: float) -> None
     Set clip planes distances [raylib: rlSetClipPlanes]
 
 
@@ -4490,7 +4490,7 @@ STATIC: Rlgl.color4f(x: float, y: float, z: float, w: float) -> None
     Define one vertex (color) - 4 float [raylib: rlColor4f]
 
 
-STATIC: Rlgl.enable_vertex_array(vaoId: int) -> bool
+STATIC: Rlgl.enable_vertex_array(vao_id: int) -> bool
     Enable vertex array (VAO, if supported) [raylib: rlEnableVertexArray]
 
 
@@ -4522,7 +4522,7 @@ STATIC: Rlgl.disable_vertex_attribute(index: int) -> None
     Disable vertex attribute index [raylib: rlDisableVertexAttribute]
 
 
-STATIC: Rlgl.disable_state_pointer(vertexAttribType: int) -> None
+STATIC: Rlgl.disable_state_pointer(vertex_attrib_type: int) -> None
     Disable attribute state pointer [raylib: rlDisableStatePointer]
 
 
@@ -4578,7 +4578,7 @@ STATIC: Rlgl.active_draw_buffers(count: int) -> None
     Activate multiple draw color buffers [raylib: rlActiveDrawBuffers]
 
 
-STATIC: Rlgl.blit_framebuffer(srcX: int, srcY: int, srcWidth: int, srcHeight: int, dstX: int, dstY: int, dstWidth: int, dstHeight: int, bufferMask: int) -> None
+STATIC: Rlgl.blit_framebuffer(src_x: int, src_y: int, src_width: int, src_height: int, dst_x: int, dst_y: int, dst_width: int, dst_height: int, buffer_mask: int) -> None
     Blit active framebuffer to main framebuffer [raylib: rlBlitFramebuffer]
 
 
@@ -4706,11 +4706,11 @@ STATIC: Rlgl.set_blend_mode(mode: int) -> None
     Set blending mode [raylib: rlSetBlendMode]
 
 
-STATIC: Rlgl.set_blend_factors(glSrcFactor: int, glDstFactor: int, glEquation: int) -> None
+STATIC: Rlgl.set_blend_factors(gl_src_factor: int, gl_dst_factor: int, gl_equation: int) -> None
     Set blending mode factor and equation (using OpenGL factors) [raylib: rlSetBlendFactors]
 
 
-STATIC: Rlgl.set_blend_factors_separate(glSrcRGB: int, glDstRGB: int, glSrcAlpha: int, glDstAlpha: int, glEqRGB: int, glEqAlpha: int) -> None
+STATIC: Rlgl.set_blend_factors_separate(gl_src_rgb: int, gl_dst_rgb: int, gl_src_alpha: int, gl_dst_alpha: int, gl_eq_rgb: int, gl_eq_alpha: int) -> None
     Set blending mode factors and equations separately (using OpenGL factors) [raylib: rlSetBlendFactorsSeparate]
 
 
@@ -4746,7 +4746,7 @@ STATIC: Rlgl.draw_render_batch_active() -> None
     Update and draw internal render batch [raylib: rlDrawRenderBatchActive]
 
 
-STATIC: Rlgl.check_render_batch_limit(vCount: int) -> bool
+STATIC: Rlgl.check_render_batch_limit(v_count: int) -> bool
     Check internal buffer overflow for a given number of vertex [raylib: rlCheckRenderBatchLimit]
 
 
@@ -4758,15 +4758,15 @@ STATIC: Rlgl.load_vertex_array() -> int
     Load vertex array (vao) if supported [raylib: rlLoadVertexArray]
 
 
-STATIC: Rlgl.unload_vertex_array(vaoId: int) -> None
+STATIC: Rlgl.unload_vertex_array(vao_id: int) -> None
     Unload vertex array (vao) [raylib: rlUnloadVertexArray]
 
 
-STATIC: Rlgl.unload_vertex_buffer(vboId: int) -> None
+STATIC: Rlgl.unload_vertex_buffer(vbo_id: int) -> None
     Unload vertex buffer object [raylib: rlUnloadVertexBuffer]
 
 
-STATIC: Rlgl.set_vertex_attribute(index: int, compSize: int, type: int, normalized: bool, stride: int, offset: int) -> None
+STATIC: Rlgl.set_vertex_attribute(index: int, comp_size: int, type: int, normalized: bool, stride: int, offset: int) -> None
     Set vertex attribute data configuration [raylib: rlSetVertexAttribute]
 
 
@@ -4782,7 +4782,7 @@ STATIC: Rlgl.draw_vertex_array_instanced(offset: int, count: int, instances: int
     Draw vertex array (currently active vao) with instancing [raylib: rlDrawVertexArrayInstanced]
 
 
-STATIC: Rlgl.load_texture_depth(width: int, height: int, useRenderBuffer: bool) -> int
+STATIC: Rlgl.load_texture_depth(width: int, height: int, use_render_buffer: bool) -> int
     Load depth texture/renderbuffer (to be attached to fbo) [raylib: rlLoadTextureDepth]
 
 
@@ -4798,7 +4798,7 @@ STATIC: Rlgl.load_framebuffer() -> int
     Load an empty framebuffer [raylib: rlLoadFramebuffer]
 
 
-STATIC: Rlgl.framebuffer_attach(id: int, texId: int, attachType: int, texType: int, mipLevel: int) -> None
+STATIC: Rlgl.framebuffer_attach(id: int, tex_id: int, attach_type: int, tex_type: int, mip_level: int) -> None
     Attach texture/renderbuffer to a framebuffer [raylib: rlFramebufferAttach]
 
 
@@ -4818,15 +4818,15 @@ STATIC: Rlgl.load_shader(code: str, type: int) -> int
     Load (compile) shader and return shader id (type: RL_VERTEX_SHADER, RL_FRAGMENT_SHADER, RL_COMPUTE_SHADER) [raylib: rlLoadShader]
 
 
-STATIC: Rlgl.load_shader_program(vsCode: str | None, fsCode: str | None) -> int
+STATIC: Rlgl.load_shader_program(vs_code: str | None, fs_code: str | None) -> int
     Load shader from code strings [raylib: rlLoadShaderProgram]
 
 
-STATIC: Rlgl.load_shader_program_ex(vsId: int, fsId: int) -> int
+STATIC: Rlgl.load_shader_program_ex(vs_id: int, fs_id: int) -> int
     Load shader program, using already loaded shader ids [raylib: rlLoadShaderProgramEx]
 
 
-STATIC: Rlgl.load_shader_program_compute(csId: int) -> int
+STATIC: Rlgl.load_shader_program_compute(cs_id: int) -> int
     Load compute shader program [raylib: rlLoadShaderProgramCompute]
 
 
@@ -4838,31 +4838,31 @@ STATIC: Rlgl.unload_shader_program(id: int) -> None
     Unload shader program [raylib: rlUnloadShaderProgram]
 
 
-STATIC: Rlgl.location_uniform(id: int, uniformName: str) -> int
+STATIC: Rlgl.location_uniform(id: int, uniform_name: str) -> int
     Get shader location uniform, requires shader program id [raylib: rlGetLocationUniform]
 
 
-STATIC: Rlgl.location_attrib(id: int, attribName: str) -> int
+STATIC: Rlgl.location_attrib(id: int, attrib_name: str) -> int
     Get shader location attribute, requires shader program id [raylib: rlGetLocationAttrib]
 
 
-STATIC: Rlgl.set_uniform_matrix(locIndex: int, mat: Matrix | vector | list) -> None
+STATIC: Rlgl.set_uniform_matrix(loc_index: int, mat: Matrix | vector | list) -> None
     Set shader value matrix [raylib: rlSetUniformMatrix]
 
 
-STATIC: Rlgl.set_uniform_matrices(locIndex: int, mat: list) -> None
+STATIC: Rlgl.set_uniform_matrices(loc_index: int, mat: list) -> None
     Set shader value matrices [raylib: rlSetUniformMatrices]
 
 
-STATIC: Rlgl.set_uniform_sampler(locIndex: int, textureId: int) -> None
+STATIC: Rlgl.set_uniform_sampler(loc_index: int, texture_id: int) -> None
     Set shader value sampler [raylib: rlSetUniformSampler]
 
 
-STATIC: Rlgl.compute_shader_dispatch(groupX: int, groupY: int, groupZ: int) -> None
+STATIC: Rlgl.compute_shader_dispatch(group_x: int, group_y: int, group_z: int) -> None
     Dispatch compute shader (equivalent to *draw* for graphics pipeline) [raylib: rlComputeShaderDispatch]
 
 
-STATIC: Rlgl.unload_shader_buffer(ssboId: int) -> None
+STATIC: Rlgl.unload_shader_buffer(ssbo_id: int) -> None
     Unload shader storage buffer object (SSBO) [raylib: rlUnloadShaderBuffer]
 
 
@@ -4870,7 +4870,7 @@ STATIC: Rlgl.bind_shader_buffer(id: int, index: int) -> None
     Bind SSBO buffer [raylib: rlBindShaderBuffer]
 
 
-STATIC: Rlgl.copy_shader_buffer(destId: int, srcId: int, destOffset: int, srcOffset: int, count: int) -> None
+STATIC: Rlgl.copy_shader_buffer(dest_id: int, src_id: int, dest_offset: int, src_offset: int, count: int) -> None
     Copy SSBO data between buffers [raylib: rlCopyShaderBuffer]
 
 
@@ -4950,7 +4950,7 @@ STATIC: Rlgl.load_vertex_buffer_element(buffer: list[int], dynamic: bool) -> int
     Load vertex buffer elements object: indices as unsigned shorts. [raylib: rlLoadVertexBufferElement]
 
 
-STATIC: Rlgl.update_vertex_buffer(bufferId: int, data: list, offset: int) -> None
+STATIC: Rlgl.update_vertex_buffer(buffer_id: int, data: list, offset: int) -> None
     Update vertex buffer object data on GPU buffer (4 bytes per number; offset in bytes). [raylib: rlUpdateVertexBuffer]
 
 
@@ -4958,7 +4958,7 @@ STATIC: Rlgl.update_vertex_buffer_elements(id: int, data: list[int], offset: int
     Update vertex buffer elements data on GPU buffer (unsigned shorts; offset in bytes). [raylib: rlUpdateVertexBufferElements]
 
 
-STATIC: Rlgl.set_vertex_attribute_default(locIndex: int, value: any, attribType: int, count: int) -> None
+STATIC: Rlgl.set_vertex_attribute_default(loc_index: int, value: any, attrib_type: int, count: int) -> None
     Set vertex attribute default value (SHADER_ATTRIB_FLOAT, VEC2, VEC3, VEC4): count floats. [raylib: rlSetVertexAttributeDefault]
 
 
@@ -4970,15 +4970,15 @@ STATIC: Rlgl.draw_vertex_array_elements_instanced(offset: int, count: int, buffe
     Draw vertex array elements with instancing. [raylib: rlDrawVertexArrayElementsInstanced]
 
 
-STATIC: Rlgl.load_texture(data: list[int] | None, width: int, height: int, format: int, mipmapCount: int) -> int
+STATIC: Rlgl.load_texture(data: list[int] | None, width: int, height: int, format: int, mipmap_count: int) -> int
     Load texture data (bytes in the format, or None for an empty texture); returns the texture id. Unload it with rlUnloadTexture. [raylib: rlLoadTexture]
 
 
-STATIC: Rlgl.load_texture_cubemap(data: list[int] | None, size: int, format: int, mipmapCount: int) -> int
+STATIC: Rlgl.load_texture_cubemap(data: list[int] | None, size: int, format: int, mipmap_count: int) -> int
     Load texture cubemap data: six faces of size x size, one after the other. [raylib: rlLoadTextureCubemap]
 
 
-STATIC: Rlgl.update_texture(id: int, offsetX: int, offsetY: int, width: int, height: int, format: int, data: list[int]) -> None
+STATIC: Rlgl.update_texture(id: int, offset_x: int, offset_y: int, width: int, height: int, format: int, data: list[int]) -> None
     Update texture with new data on GPU. [raylib: rlUpdateTexture]
 
 
@@ -5002,7 +5002,7 @@ STATIC: Rlgl.copy_framebuffer(x: int, y: int, width: int, height: int, format: i
     Copy framebuffer pixel data to memory: the bytes are returned. [raylib: rlCopyFramebuffer]
 
 
-STATIC: Rlgl.set_uniform(locIndex: int, value: any, uniformType: int, count: int) -> None
+STATIC: Rlgl.set_uniform(loc_index: int, value: any, uniform_type: int, count: int) -> None
     Set shader value uniform (RL_SHADER_UNIFORM_*): count elements, as SetShaderValueV. [raylib: rlSetUniform]
 
 
@@ -5010,7 +5010,7 @@ STATIC: Rlgl.set_shader(id: int, locs: list[int]) -> None
     Set shader currently active (id and locations). [raylib: rlSetShader]
 
 
-STATIC: Rlgl.load_shader_buffer(size: int, data: list | None, usageHint: int) -> int
+STATIC: Rlgl.load_shader_buffer(size: int, data: list | None, usage_hint: int) -> int
     Load shader storage buffer object (SSBO) of size bytes, filled from data (4 bytes per number) or zeros. [raylib: rlLoadShaderBuffer]
 
 
@@ -5066,11 +5066,11 @@ STATIC: Gui.style(control: int, property: int) -> int
     Get one style property [raylib: GuiGetStyle]
 
 
-STATIC: Gui.load_style(fileName: str | None) -> None
+STATIC: Gui.load_style(file_name: str | None) -> None
     Load style file over global style variable (.rgs) [raylib: GuiLoadStyle]
 
 
-STATIC: Gui.load_style_from_memory(fileData: list[int] | str) -> None
+STATIC: Gui.load_style_from_memory(file_data: list[int] | str) -> None
     Load style from memory (binary only) [raylib: GuiLoadStyleFromMemory]
 
 
@@ -5090,7 +5090,7 @@ STATIC: Gui.set_tooltip(tooltip: str | None) -> None
     Set tooltip string [raylib: GuiSetTooltip]
 
 
-STATIC: Gui.icon_text(iconId: int, text: str | None) -> str
+STATIC: Gui.icon_text(icon_id: int, text: str | None) -> str
     Get text with icon id prepended (if supported) [raylib: GuiIconText]
 
 
@@ -5098,7 +5098,7 @@ STATIC: Gui.set_icon_scale(scale: int) -> None
     Set default icon drawing size [raylib: GuiSetIconScale]
 
 
-STATIC: Gui.draw_icon(iconId: int, posX: int, posY: int, pixelSize: int, color: Color | vector | list) -> None
+STATIC: Gui.draw_icon(icon_id: int, pos_x: int, pos_y: int, pixel_size: int, color: Color | vector | list) -> None
     Draw icon using pixel size at specified position [raylib: GuiDrawIcon]
 
 
@@ -5158,27 +5158,27 @@ STATIC: Gui.combo_box(bounds: Rectangle | vector | list, text: str | None, activ
     Combo Box control [raylib: GuiComboBox]
 
 
-STATIC: Gui.dropdown_box(bounds: Rectangle | vector | list, text: str | None, active: any, editMode: bool) -> int
+STATIC: Gui.dropdown_box(bounds: Rectangle | vector | list, text: str | None, active: any, edit_mode: bool) -> int
     Dropdown Box control [raylib: GuiDropdownBox]
 
 
-STATIC: Gui.spinner(bounds: Rectangle | vector | list, text: str | None, value: any, minValue: int, maxValue: int, editMode: bool) -> int
+STATIC: Gui.spinner(bounds: Rectangle | vector | list, text: str | None, value: any, min_value: int, max_value: int, edit_mode: bool) -> int
     Spinner control [raylib: GuiSpinner]
 
 
-STATIC: Gui.value_box(bounds: Rectangle | vector | list, text: str | None, value: any, minValue: int, maxValue: int, editMode: bool) -> int
+STATIC: Gui.value_box(bounds: Rectangle | vector | list, text: str | None, value: any, min_value: int, max_value: int, edit_mode: bool) -> int
     Value Box control, updates input text with numbers [raylib: GuiValueBox]
 
 
-STATIC: Gui.slider(bounds: Rectangle | vector | list, textLeft: str | None, textRight: str | None, value: any, minValue: float, maxValue: float) -> int
+STATIC: Gui.slider(bounds: Rectangle | vector | list, text_left: str | None, text_right: str | None, value: any, min_value: float, max_value: float) -> int
     Slider control [raylib: GuiSlider]
 
 
-STATIC: Gui.slider_bar(bounds: Rectangle | vector | list, textLeft: str | None, textRight: str | None, value: any, minValue: float, maxValue: float) -> int
+STATIC: Gui.slider_bar(bounds: Rectangle | vector | list, text_left: str | None, text_right: str | None, value: any, min_value: float, max_value: float) -> int
     Slider Bar control [raylib: GuiSliderBar]
 
 
-STATIC: Gui.progress_bar(bounds: Rectangle | vector | list, textLeft: str | None, textRight: str | None, value: any, minValue: float, maxValue: float) -> int
+STATIC: Gui.progress_bar(bounds: Rectangle | vector | list, text_left: str | None, text_right: str | None, value: any, min_value: float, max_value: float) -> int
     Progress Bar control [raylib: GuiProgressBar]
 
 
@@ -5190,11 +5190,11 @@ STATIC: Gui.dummy_rec(bounds: Rectangle | vector | list, text: str | None) -> in
     Dummy control for placeholders [raylib: GuiDummyRec]
 
 
-STATIC: Gui.grid(bounds: Rectangle | vector | list, text: str | None, spacing: float, subdivs: int, mouseCell: Vector2) -> int
+STATIC: Gui.grid(bounds: Rectangle | vector | list, text: str | None, spacing: float, subdivs: int, mouse_cell: Vector2) -> int
     Grid control [raylib: GuiGrid]
 
 
-STATIC: Gui.list_view(bounds: Rectangle | vector | list, text: str | None, scrollIndex: any, active: any) -> int
+STATIC: Gui.list_view(bounds: Rectangle | vector | list, text: str | None, scroll_index: any, active: any) -> int
     List View control [raylib: GuiListView]
 
 
@@ -5202,7 +5202,7 @@ STATIC: Gui.tab_bar(bounds: Rectangle | vector | list, text: str | None, hscroll
     Tab Bar control [raylib: GuiTabBar]
 
 
-STATIC: Gui.message_box(bounds: Rectangle | vector | list, title: str | None, message: str | None, btnText: str | None, btnActive: any) -> int
+STATIC: Gui.message_box(bounds: Rectangle | vector | list, title: str | None, message: str | None, btn_text: str | None, btn_active: any) -> int
     Message Box control, displays a message [raylib: GuiMessageBox]
 
 
@@ -5222,11 +5222,11 @@ STATIC: Gui.color_bar_hue(bounds: Rectangle | vector | list, text: str | None, v
     Color Bar Hue control [raylib: GuiColorBarHue]
 
 
-STATIC: Gui.color_picker_hsv(bounds: Rectangle | vector | list, text: str | None, colorHsv: Vector3) -> int
+STATIC: Gui.color_picker_hsv(bounds: Rectangle | vector | list, text: str | None, color_hsv: Vector3) -> int
     Color Picker control, using Hue-Saturation-Value color data, includes Color bar controls [raylib: GuiColorPickerHSV]
 
 
-STATIC: Gui.color_panel_hsv(bounds: Rectangle | vector | list, text: str | None, colorHsv: Vector3) -> int
+STATIC: Gui.color_panel_hsv(bounds: Rectangle | vector | list, text: str | None, color_hsv: Vector3) -> int
     Color Panel control, using Hue-Saturation-Value color data [raylib: GuiColorPanelHSV]
 
 
@@ -5242,23 +5242,23 @@ STATIC: Gui.icons() -> list[int]
     Get raygui icons data: 8 ints of 32 bits per 16x16 icon. [raylib: GuiGetIcons]
 
 
-STATIC: Gui.load_icons(fileName: str, loadIconsName: bool) -> list[str]
+STATIC: Gui.load_icons(file_name: str, load_icons_name: bool) -> list[str]
     Load raygui icons file (.rgi) into internal icons data; returns the icon names when loadIconsName is true. [raylib: GuiLoadIcons]
 
 
-STATIC: Gui.load_icons_from_memory(fileData: list[int] | str, loadIconsName: bool) -> list[str]
+STATIC: Gui.load_icons_from_memory(file_data: list[int] | str, load_icons_name: bool) -> list[str]
     Load icons from memory (.rgi data); returns the icon names when loadIconsName is true. [raylib: GuiLoadIconsFromMemory]
 
 
-STATIC: Gui.text_box(bounds: Rectangle | list, text: any, textSize: int, editMode: bool) -> int
+STATIC: Gui.text_box(bounds: Rectangle | list, text: any, text_size: int, edit_mode: bool) -> int
     Text Box control, updates input text: text is a reference (@text) to a str of at most textSize - 1 bytes. [raylib: GuiTextBox]
 
 
-STATIC: Gui.value_box_float(bounds: Rectangle | list, text: str | None, textValue: any, value: any, editMode: bool) -> int
+STATIC: Gui.value_box_float(bounds: Rectangle | list, text: str | None, text_value: any, value: any, edit_mode: bool) -> int
     Value box control for float values: textValue (@str, the text being edited) and value (@float) are references. [raylib: GuiValueBoxFloat]
 
 
-STATIC: Gui.list_view_ex(bounds: Rectangle | list, text: list[str], scrollIndex: any, active: any, focus: any) -> int
+STATIC: Gui.list_view_ex(bounds: Rectangle | list, text: list[str], scroll_index: any, active: any, focus: any) -> int
     List View with extended parameters: scrollIndex, active and focus are references (@x). [raylib: GuiListViewEx]
 
 
@@ -5266,7 +5266,7 @@ STATIC: Gui.tab_bar_ex(bounds: Rectangle | list, text: list[str], hscroll: any, 
     Tab Bar control with extended parameters: hscroll, active and focus are references (@x). [raylib: GuiTabBarEx]
 
 
-STATIC: Gui.text_input_box(bounds: Rectangle | list, title: str | None, message: str | None, text: any, textSize: int, btnText: str | None, btnActive: any, secretViewActive: any) -> int
+STATIC: Gui.text_input_box(bounds: Rectangle | list, title: str | None, message: str | None, text: any, text_size: int, btn_text: str | None, btn_active: any, secret_view_active: any) -> int
     Text Input Box control, asks for text: text (@str), btnActive (@int) and secretViewActive (@bool, or None) are references. [raylib: GuiTextInputBox]
 
 ----------------------------------------------------------------------------
@@ -5318,7 +5318,7 @@ METHOD: Gamepad.axis_movement(axis: int) -> float
     Get movement value for a gamepad axis [raylib: GetGamepadAxisMovement]
 
 
-METHOD: Gamepad.set_vibration(leftMotor: float, rightMotor: float, duration: float) -> None
+METHOD: Gamepad.set_vibration(left_motor: float, right_motor: float, duration: float) -> None
     Set gamepad vibration for both motors (duration in seconds) [raylib: SetGamepadVibration]
 
 ----------------------------------------------------------------------------

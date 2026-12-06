@@ -42,7 +42,32 @@ static std::vector<Value> userArgs(Args &a) {
 	return v;
 }
 
+// C parameter names in snake_case: centerX -> center_x, aBpp -> a_bpp, HTTPServer -> http_server, Rmask -> rmask
+static std::string snakeName(const std::string &n) {
+	auto up = [](char c) { return c >= 'A' && c <= 'Z'; };
+	auto lowOrDigit = [](char c) { return (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9'); };
+	std::string o;
+	size_t i = 0;
+	while (i < n.size() && (n[i] == '*' || n[i] == '@')) o += n[i++];
+	size_t start = i;
+	for (; i < n.size(); i++) {
+		char c = n[i];
+		if (!up(c)) { o += c; continue; }
+		size_t run = 0; // capitals right before this one
+		for (size_t k = i; k > start && up(n[k - 1]); k--) run++;
+		bool nextLow = i + 1 < n.size() && n[i + 1] >= 'a' && n[i + 1] <= 'z';
+		if (i > start && (lowOrDigit(n[i - 1]) || (run >= 2 && nextLow))) o += '_';
+		o += (char)(c - 'A' + 'a');
+	}
+	return o;
+}
+static std::vector<Param> snakeParams(std::vector<Param> ps) {
+	for (auto &p : ps) p.name = snakeName(p.name);
+	return ps;
+}
+
 void bindAs(Module &m, const std::string &cname, std::vector<Param> params, const std::string &ret, const std::string &doc, Impl impl) {
+	params = snakeParams(params);
 	auto it = apiMap().find(cname);
 	if (it == apiMap().end()) {
 		m.fn(cname, params, ret, doc, impl);
