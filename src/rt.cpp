@@ -304,9 +304,9 @@ Font *Font_ptr(const Value &v, int l, int c) { return objOf<Font>(v, Font_cls, l
 void Font_out(const Value &inst) {
 	auto o = objOf<Font>(inst, Font_cls, 0, 0);
 	Font &x = *o->p;
-	setField(inst, "baseSize", I(x.baseSize));
-	setField(inst, "glyphCount", I(x.glyphCount));
-	setField(inst, "glyphPadding", I(x.glyphPadding));
+	setField(inst, "base_size", I(x.baseSize));
+	setField(inst, "glyph_count", I(x.glyphCount));
+	setField(inst, "glyph_padding", I(x.glyphPadding));
 	setField(inst, "texture", Texture_view(&x.texture, o));
 	std::vector<Value> recs;
 	for (int i = 0; x.recs && i < x.glyphCount; i++)
@@ -355,10 +355,10 @@ void Mesh_out(const Value &inst) {
 	Mesh &x = *o->p;
 	if (x.vaoId || x.vboId)
 		ensureWindow(*o); // on the GPU now: unload before the window closes
-	setField(inst, "vertexCount", I(x.vertexCount));
-	setField(inst, "triangleCount", I(x.triangleCount));
-	setField(inst, "boneCount", I(x.boneCount));
-	setField(inst, "vaoId", I(x.vaoId));
+	setField(inst, "vertex_count", I(x.vertexCount));
+	setField(inst, "triangle_count", I(x.triangleCount));
+	setField(inst, "bone_count", I(x.boneCount));
+	setField(inst, "vao_id", I(x.vaoId));
 }
 Value Mesh_new(const Mesh &x, const std::string &fn, int l, int c) {
 	if (x.vertexCount <= 0) {
@@ -546,7 +546,7 @@ Model *Model_ptr(const Value &v, int l, int c) {
 	Value t = fieldOf(v, "transform");
 	if (t.type != ValueType::NONE)
 		m.transform = Matrix_in(t, "Model.transform", l, c);
-	Value mm = fieldOf(v, "meshMaterial");
+	Value mm = fieldOf(v, "mesh_material");
 	if (mm.type == ValueType::LIST) {
 		const auto &e = listOf(mm, "Model.meshMaterial", l, c);
 		for (int i = 0; i < m.meshCount && i < (int)e.size(); i++) {
@@ -569,10 +569,10 @@ void Model_out(const Value &inst) {
 	auto o = objOf<Model>(inst, Model_cls, 0, 0);
 	Model &m = *o->p;
 	setField(inst, "transform", Matrix_out(m.transform));
-	setField(inst, "meshCount", I(m.meshCount));
-	setField(inst, "materialCount", I(m.materialCount));
-	setField(inst, "meshMaterial", m.meshMaterial ? ints(m.meshMaterial, m.meshCount) : Value::List());
-	setField(inst, "boneCount", I(m.skeleton.boneCount));
+	setField(inst, "mesh_count", I(m.meshCount));
+	setField(inst, "material_count", I(m.materialCount));
+	setField(inst, "mesh_material", m.meshMaterial ? ints(m.meshMaterial, m.meshCount) : Value::List());
+	setField(inst, "bone_count", I(m.skeleton.boneCount));
 	std::vector<Value> bones;
 	for (unsigned int i = 0; m.skeleton.bones && i < m.skeleton.boneCount; i++)
 		bones.push_back(BoneInfo_out(m.skeleton.bones[i]));
@@ -634,8 +634,8 @@ ModelAnimation *ModelAnimation_ptr(const Value &v, int l, int c) { return objOf<
 void ModelAnimation_out(const Value &inst) {
 	ModelAnimation &a = *objOf<ModelAnimation>(inst, ModelAnimation_cls, 0, 0)->p;
 	setField(inst, "name", Value::String(std::string(a.name, strnlen(a.name, sizeof a.name))));
-	setField(inst, "boneCount", I(a.boneCount));
-	setField(inst, "keyframeCount", I(a.keyframeCount));
+	setField(inst, "bone_count", I(a.boneCount));
+	setField(inst, "keyframe_count", I(a.keyframeCount));
 }
 Value ModelAnimation_new(const ModelAnimation &, const std::string &fn, int l, int c) { throw ValueError(fn + ": use LoadModelAnimations", l, c); }
 Value ModelAnimation_view(ModelAnimation *p, ResP parent) {
@@ -658,9 +658,9 @@ static void unloadWave(Wave &x) { UnloadWave(x); }
 Wave *Wave_ptr(const Value &v, int l, int c) { return objOf<Wave>(v, Wave_cls, l, c)->p; }
 void Wave_out(const Value &inst) {
 	Wave &x = *objOf<Wave>(inst, Wave_cls, 0, 0)->p;
-	setField(inst, "frameCount", I(x.frameCount));
-	setField(inst, "sampleRate", I(x.sampleRate));
-	setField(inst, "sampleSize", I(x.sampleSize));
+	setField(inst, "frame_count", I(x.frameCount));
+	setField(inst, "sample_rate", I(x.sampleRate));
+	setField(inst, "sample_size", I(x.sampleSize));
 	setField(inst, "channels", I(x.channels));
 }
 Value Wave_new(const Wave &x, const std::string &fn, int l, int c) {
@@ -681,8 +681,8 @@ static void unloadStream(AudioStream &x) { UnloadAudioStream(x); }
 AudioStream *AudioStream_ptr(const Value &v, int l, int c) { return objOf<AudioStream>(v, AudioStream_cls, l, c)->p; }
 void AudioStream_out(const Value &inst) {
 	AudioStream &x = *objOf<AudioStream>(inst, AudioStream_cls, 0, 0)->p;
-	setField(inst, "sampleRate", I(x.sampleRate));
-	setField(inst, "sampleSize", I(x.sampleSize));
+	setField(inst, "sample_rate", I(x.sampleRate));
+	setField(inst, "sample_size", I(x.sampleSize));
 	setField(inst, "channels", I(x.channels));
 }
 Value AudioStream_new(const AudioStream &x, const std::string &fn, int l, int c) {
@@ -704,7 +704,7 @@ static void unloadAlias(Sound &x) { UnloadSoundAlias(x); }
 Sound *Sound_ptr(const Value &v, int l, int c) { return objOf<Sound>(v, Sound_cls, l, c)->p; }
 void Sound_out(const Value &inst) {
 	auto o = objOf<Sound>(inst, Sound_cls, 0, 0);
-	setField(inst, "frameCount", I(o->p->frameCount));
+	setField(inst, "frame_count", I(o->p->frameCount));
 	if (fieldOf(inst, "stream").type == ValueType::NONE)
 		setField(inst, "stream", AudioStream_view(&o->p->stream, o));
 }
@@ -742,9 +742,9 @@ Music *Music_ptr(const Value &v, int l, int c) {
 }
 void Music_out(const Value &inst) {
 	auto o = objOf<Music>(inst, Music_cls, 0, 0);
-	setField(inst, "frameCount", I(o->p->frameCount));
+	setField(inst, "frame_count", I(o->p->frameCount));
 	setField(inst, "looping", Value::Bool(o->p->looping));
-	setField(inst, "ctxType", I(o->p->ctxType));
+	setField(inst, "ctx_type", I(o->p->ctxType));
 	if (fieldOf(inst, "stream").type == ValueType::NONE)
 		setField(inst, "stream", AudioStream_view(&o->p->stream, o));
 }
@@ -793,10 +793,10 @@ static void unloadBatch(rlRenderBatch &x) { rlUnloadRenderBatch(x); }
 rlRenderBatch *rlRenderBatch_ptr(const Value &v, int l, int c) { return objOf<rlRenderBatch>(v, rlRenderBatch_cls, l, c)->p; }
 void rlRenderBatch_out(const Value &inst) {
 	rlRenderBatch &x = *objOf<rlRenderBatch>(inst, rlRenderBatch_cls, 0, 0)->p;
-	setField(inst, "bufferCount", I(x.bufferCount));
-	setField(inst, "currentBuffer", I(x.currentBuffer));
-	setField(inst, "drawCounter", I(x.drawCounter));
-	setField(inst, "currentDepth", F(x.currentDepth));
+	setField(inst, "buffer_count", I(x.bufferCount));
+	setField(inst, "current_buffer", I(x.currentBuffer));
+	setField(inst, "draw_counter", I(x.drawCounter));
+	setField(inst, "current_depth", F(x.currentDepth));
 }
 Value rlRenderBatch_new(const rlRenderBatch &x, const std::string &fn, int l, int c) {
 	if (!x.vertexBuffer)
@@ -817,9 +817,9 @@ Value rlRenderBatch_view(rlRenderBatch *p, ResP parent) {
 Value GlyphInfo_out(const GlyphInfo &g) {
 	Value r = newObject(GlyphInfo_cls);
 	setField(r, "value", I(g.value));
-	setField(r, "offsetX", I(g.offsetX));
-	setField(r, "offsetY", I(g.offsetY));
-	setField(r, "advanceX", I(g.advanceX));
+	setField(r, "offset_x", I(g.offsetX));
+	setField(r, "offset_y", I(g.offsetY));
+	setField(r, "advance_x", I(g.advanceX));
 	setField(r, "image", g.image.data ? Image_new(ImageCopy(g.image), "GlyphInfo", 0, 0) : Value::None());
 	return r;
 }
@@ -829,9 +829,9 @@ GlyphInfo GlyphInfo_in(const Value &v, int l, int c) {
 	GlyphInfo g;
 	memset(&g, 0, sizeof g);
 	g.value = (int)num(fieldOf(v, "value"), "GlyphInfo", "value", l, c);
-	g.offsetX = (int)num(fieldOf(v, "offsetX"), "GlyphInfo", "offsetX", l, c);
-	g.offsetY = (int)num(fieldOf(v, "offsetY"), "GlyphInfo", "offsetY", l, c);
-	g.advanceX = (int)num(fieldOf(v, "advanceX"), "GlyphInfo", "advanceX", l, c);
+	g.offsetX = (int)num(fieldOf(v, "offset_x"), "GlyphInfo", "offset_x", l, c);
+	g.offsetY = (int)num(fieldOf(v, "offset_y"), "GlyphInfo", "offset_y", l, c);
+	g.advanceX = (int)num(fieldOf(v, "advance_x"), "GlyphInfo", "advance_x", l, c);
 	Value im = fieldOf(v, "image");
 	if (isA(im, Image_cls))
 		g.image = *Image_ptr(im, l, c);
@@ -844,13 +844,14 @@ void registerResources(Module &m) {
 		Class &C = m.cls(name, doc);
 		C.resource(releaseRes);
 		slot = &C;
+		addClass(&C);
 		return C;
 	};
 	res(Image_cls, "Image", "An image in CPU memory (fields width, height, mipmaps, format). Made by LoadImage, GenImage*, ImageCopy and the like; freed when the last reference goes.");
 	res(Texture_cls, "Texture", "An image in GPU memory (fields id, width, height, mipmaps, format). Needs a Window and keeps it open; unloaded when the last reference goes. Texture2D and TextureCubemap are the same class.");
 	res(RenderTexture_cls, "RenderTexture", "A framebuffer to draw into (fields id, texture, depth). RenderTexture2D is the same class.");
-	res(Font_cls, "Font", "A font (fields baseSize, glyphCount, glyphPadding, texture, recs).");
-	Class &ME = res(Mesh_cls, "Mesh", "Vertex data (fields vertexCount, triangleCount, boneCount, vaoId). Made by GenMesh* or Mesh({...}); read and change the arrays with get_array and set_array.");
+	res(Font_cls, "Font", "A font (fields base_size, glyph_count, glyph_padding, texture, recs).");
+	Class &ME = res(Mesh_cls, "Mesh", "Vertex data (fields vertex_count, triangle_count, bone_count, vao_id). Made by GenMesh* or Mesh({...}); read and change the arrays with get_array and set_array.");
 	// a mesh built from y-- lists: raylib's arrays, allocated the way UnloadMesh frees them
 	struct MeshArray {
 		const char *name;
@@ -858,7 +859,7 @@ void registerResources(Module &m) {
 		int kind;    // 0 float, 1 byte, 2 unsigned short
 	};
 	static const MeshArray ARRAYS[] = {{"vertices", 3, 0}, {"texcoords", 2, 0}, {"texcoords2", 2, 0}, {"normals", 3, 0}, {"tangents", 4, 0},
-	                                   {"colors", 4, 1}, {"indices", 0, 2}, {"boneIndices", 4, 1}, {"boneWeights", 4, 0}};
+	                                   {"colors", 4, 1}, {"indices", 0, 2}, {"bone_indices", 4, 1}, {"bone_weights", 4, 0}};
 	auto slot = [](Mesh &me, int i) -> void ** {
 		switch (i) {
 		case 0: return (void **)&me.vertices;
@@ -876,7 +877,7 @@ void registerResources(Module &m) {
 		for (int i = 0; i < 9; i++)
 			if (n == ARRAYS[i].name)
 				return i;
-		throw ValueError("Mesh: unknown array '" + n + "' (vertices, texcoords, texcoords2, normals, tangents, colors, indices, boneIndices, boneWeights)", l, c);
+		throw ValueError("Mesh: unknown array '" + n + "' (vertices, texcoords, texcoords2, normals, tangents, colors, indices, bone_indices, bone_weights)", l, c);
 	};
 	auto count = [](const Mesh &me, int i) -> size_t { return ARRAYS[i].per ? (size_t)me.vertexCount * ARRAYS[i].per : (size_t)me.triangleCount * 3; };
 	// writes list v into array i of me (allocating it when missing)
@@ -904,7 +905,7 @@ void registerResources(Module &m) {
 			}
 		}
 	};
-	ME.ctor({{"arrays", "dict"}}, "A mesh in CPU memory from lists: \"vertices\" (3 floats per vertex, required), \"texcoords\", \"texcoords2\" (2), \"normals\" (3), \"tangents\" (4), \"colors\" (4 bytes), \"indices\" (3 vertex numbers per triangle), \"boneIndices\" (4 bytes), \"boneWeights\" (4 floats). Call UploadMesh to draw it.", [fill, arrayIndex](Args &a) -> void * {
+	ME.ctor({{"arrays", "dict"}}, "A mesh in CPU memory from lists: \"vertices\" (3 floats per vertex, required), \"texcoords\", \"texcoords2\" (2), \"normals\" (3), \"tangents\" (4), \"colors\" (4 bytes), \"indices\" (3 vertex numbers per triangle), \"bone_indices\" (4 bytes), \"bone_weights\" (4 floats). Call UploadMesh to draw it.", [fill, arrayIndex](Args &a) -> void * {
 		std::map<std::string, Value> kv;
 		for (const auto &e : static_cast<DictObject *>(a.v(0).ref.get())->items)
 			kv[e.first.type == ValueType::STRING ? e.first.asString() : ""] = e.second;
@@ -929,13 +930,13 @@ void registerResources(Module &m) {
 		o->own = me;
 		for (auto &p : kv)
 			fill(o->own, arrayIndex(p.first, a.line, a.col), p.second, a.line, a.col); // o frees what was filled on an error
-		setField(a.all[0], "vertexCount", Value::Int(me.vertexCount));
-		setField(a.all[0], "triangleCount", Value::Int(me.triangleCount));
-		setField(a.all[0], "boneCount", Value::Int(0));
-		setField(a.all[0], "vaoId", Value::Int(0));
+		setField(a.all[0], "vertex_count", Value::Int(me.vertexCount));
+		setField(a.all[0], "triangle_count", Value::Int(me.triangleCount));
+		setField(a.all[0], "bone_count", Value::Int(0));
+		setField(a.all[0], "vao_id", Value::Int(0));
 		return new ResP(o);
 	});
-	ME.method("get_array", {{"name", "str"}}, "list", "A copy of one array of the mesh (CPU side): floats, or ints for colors, indices and boneIndices; an empty list when the mesh has none.", [slot, count, arrayIndex](Args &a) {
+	ME.method("get_array", {{"name", "str"}}, "list", "A copy of one array of the mesh (CPU side): floats, or ints for colors, indices and bone_indices; an empty list when the mesh has none.", [slot, count, arrayIndex](Args &a) {
 		Mesh &me = *Mesh_ptr(a.all[0], a.line, a.col);
 		int i = arrayIndex(a.s(0), a.line, a.col);
 		void *p = *slot(me, i);
@@ -958,14 +959,14 @@ void registerResources(Module &m) {
 	});
 	res(Shader_cls, "Shader", "A shader program (fields id, locs). Setting an element of locs takes effect at the next call that uses the shader.");
 	res(Material_cls, "Material", "A shader with texture maps (fields shader, maps: a list of MaterialMap, params). Changes to the fields take effect at the next call that uses the material or its model.");
-	res(Model_cls, "Model", "Meshes with materials (fields transform, meshCount, materialCount, meshes, materials, meshMaterial, boneCount, bones). Set transform, meshMaterial or a material's shader and maps directly; textures and shaders stay alive while the model uses them.");
-	res(ModelAnimation_cls, "ModelAnimation", "One animation of a model file (fields name, boneCount, keyframeCount), from LoadModelAnimations.");
-	res(Wave_cls, "Wave", "Audio samples in CPU memory (fields frameCount, sampleRate, sampleSize, channels).");
-	res(Sound_cls, "Sound", "A sound loaded into the audio device (fields frameCount, stream). Opens the audio device and keeps it open.");
-	res(Music_cls, "Music", "Streamed music (fields frameCount, looping, ctxType, stream). Set looping directly. Opens the audio device and keeps it open.");
-	res(AudioStream_cls, "AudioStream", "A raw stream fed with UpdateAudioStream (fields sampleRate, sampleSize, channels). Opens the audio device and keeps it open.");
+	res(Model_cls, "Model", "Meshes with materials (fields transform, mesh_count, material_count, meshes, materials, mesh_material, bone_count, bones). Set transform, meshMaterial or a material's shader and maps directly; textures and shaders stay alive while the model uses them.");
+	res(ModelAnimation_cls, "ModelAnimation", "One animation of a model file (fields name, bone_count, keyframe_count), from LoadModelAnimations.");
+	res(Wave_cls, "Wave", "Audio samples in CPU memory (fields frame_count, sample_rate, sample_size, channels).");
+	res(Sound_cls, "Sound", "A sound loaded into the audio device (fields frame_count, stream). Opens the audio device and keeps it open.");
+	res(Music_cls, "Music", "Streamed music (fields frame_count, looping, ctx_type, stream). Set looping directly. Opens the audio device and keeps it open.");
+	res(AudioStream_cls, "AudioStream", "A raw stream fed with UpdateAudioStream (fields sample_rate, sample_size, channels). Opens the audio device and keeps it open.");
 	res(AutomationEventList_cls, "AutomationEventList", "Recorded input events (fields capacity, count, events), refreshed whenever the list is passed to a function.");
-	res(rlRenderBatch_cls, "rlRenderBatch", "An rlgl render batch (fields bufferCount, currentBuffer, drawCounter, currentDepth).");
+	res(rlRenderBatch_cls, "rlRenderBatch", "An rlgl render batch (fields buffer_count, current_buffer, draw_counter, current_depth).");
 
 	Class &W = res(Window_cls, "Window", "The window and its OpenGL context. Create one before drawing or loading anything for the GPU; it closes when this object and every GPU object (texture, shader, model, ...) are gone. Set flags with SetConfigFlags before creating it.");
 	W.ctor({{"width", "int"}, {"height", "int"}, {"title", "str"}}, "Open the window (InitWindow). Only one window can be open.", [](Args &a) -> void * {
@@ -990,8 +991,9 @@ void registerResources(Module &m) {
 
 	Class &G = m.cls("GlyphInfo", "A glyph: value (codepoint), offsetX, offsetY, advanceX, image (an Image or None).");
 	GlyphInfo_cls = &G;
+	addClass(&G);
 	G.ctor({{"value?", "int"}, {"offsetX?", "int"}, {"offsetY?", "int"}, {"advanceX?", "int"}, {"image?", "Image"}}, "Every field is optional.", [](Args &a) -> void * {
-		const char *names[] = {"value", "offsetX", "offsetY", "advanceX"};
+		const char *names[] = {"value", "offset_x", "offset_y", "advance_x"};
 		for (int i = 0; i < 4; i++)
 			setField(a.all[0], names[i], Value::Int(a.has(i) ? a.i(i) : 0));
 		setField(a.all[0], "image", a.has(4) ? a.v(4) : Value::None());
@@ -999,6 +1001,7 @@ void registerResources(Module &m) {
 	});
 	Class &MM = m.cls("MaterialMap", "One map of a Material: texture (a Texture), color (a Color), value (a float).");
 	MaterialMap_cls = &MM;
+	addClass(&MM);
 	MM.ctor({{"texture?", "Texture"}, {"color?", "Color | list"}, {"value?", "float"}}, "Every field is optional.", [](Args &a) -> void * {
 		setField(a.all[0], "texture", a.has(0) ? a.v(0) : Value::None());
 		setField(a.all[0], "color", a.has(1) ? Color_out(Color_in(a.v(1), "color", a.line, a.col)) : Color_out(WHITE));

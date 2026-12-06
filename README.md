@@ -1,95 +1,104 @@
 # Raylib for y--
 
-[raylib](https://www.raylib.com) 6.2 with **raymath**, **rlgl** and **raygui** 5.0, in one module under raylib's own
-names. The build fetches both at pinned versions and links raylib statically into `liby-raylib.so`.
-
-Of the 989 functions of the four headers, 936 are bound: 836 generated from raylib's own API description and 100
-written by hand. The other 53 are left out on purpose: the Init/Close/Unload functions (objects do that), C memory
-helpers, and callbacks that would run on the audio thread. `src_gen/coverage.txt` lists every function and how it is bound.
+[raylib](https://www.raylib.com) 6.2 with **raymath**, **rlgl** and **raygui** 5.0 as y-- objects. The build fetches
+both at pinned versions and links raylib statically into `liby-raylib.so`.
 
 ```ymm
 import Raylib
 
 define function main(): {
-    let _win = Raylib.Window(800, 450, "hello")
-    Raylib.SetTargetFPS(60)
+    let win = Raylib.Window(800, 450, "hello")
+    win.set_target_fps(60)
     let ball = Raylib.Vector2(400, 225)
-    while not Raylib.WindowShouldClose() do: {
-        if Raylib.IsKeyDown(Raylib.KEY_RIGHT): { ball.x += 4 }
-        Raylib.BeginDrawing()
-        Raylib.ClearBackground(Raylib.RAYWHITE)
-        Raylib.DrawCircleV(ball, 30, Raylib.MAROON)
-        Raylib.DrawText("move the ball with the arrow key", 10, 10, 20, Raylib.DARKGRAY)
-        Raylib.EndDrawing()
+    let target = Raylib.RenderTexture(64, 64)
+    while not win.should_close() do: {
+        if Raylib.Keyboard.is_down(Raylib.Key.RIGHT): { ball.x += 4 }
+        target.begin()
+        target.clear(Raylib.Color.BLANK)
+        target.draw_circle_v(<32, 32>, 30, Raylib.Color.MAROON)
+        target.end()
+        win.begin_drawing()
+        win.clear(Raylib.Color.RAYWHITE)
+        target.texture.draw_v(ball - <32, 32>, Raylib.Color.WHITE)
+        win.draw_text("move the ball with the right arrow", 10, 10, 20, Raylib.Color.DARKGRAY)
+        win.end_drawing()
     }
 }
 ```
 
+## The objects
+
+| Object | Made with | What it does |
+|---|---|---|
+| `Window` | `Raylib.Window(w, h, title)` | the window: `should_close`, `set_target_fps`, `begin_drawing`/`end_drawing`, `fps`, `frame_time`, size, position, state, cursor, clipboard, screenshots; and every drawing method (`clear`, `draw_circle`, `draw_text`, `draw_cube`, `draw_grid`, ...) |
+| `RenderTexture` | `Raylib.RenderTexture(w, h)` | an off-screen canvas: `begin`/`end`, the same drawing methods, `texture` |
+| `Image` | `Raylib.Image(path)`, `Image.gen_color(...)`, `Image.from_memory(...)` | pixels in memory: `resize`, `crop`, `flip_*`, `draw_*`, `get_color`, `colors`, `export`, `to_texture`, ... |
+| `Texture` | `Raylib.Texture(path)`, `image.to_texture()` | pixels on the GPU: `draw`, `draw_ex`, `draw_rec`, `draw_pro`, `update`, `set_filter`, `to_image` |
+| `Font` | `Raylib.Font(path)`, `Font.load_ex(...)`, `Font.default_font()` | `draw`, `measure`, `glyph_info`, `image_text` |
+| `Shader` | `Raylib.Shader(vs, fs)`, `Shader.from_memory(vs, fs)` | `location`, `set_value`, `begin`/`end`, `locs` |
+| `Camera2D`, `Camera3D` | `Raylib.Camera3D(position, target, up, fovy, projection)` | `begin`/`end`, `update`, `matrix`, `world_to_screen`, `screen_to_world_ray`, billboards |
+| `Mesh`, `Model`, `Material`, `ModelAnimation` | `Mesh.gen_cube(...)`, `Raylib.Mesh({...})`, `Raylib.Model(path)`, `mesh.to_model()` | `draw`, `draw_ex`, `bounding_box`, `upload`, `set_texture`, `update_animation`; `model.materials[0].shader = shader` |
+| `Wave`, `Sound`, `Music`, `AudioStream` | `Raylib.Wave(path)`, `Raylib.Sound(path)`, `wave.to_sound()`, `Raylib.Music(path)` | `play`, `stop`, `pause`, `resume`, `is_playing`, `set_volume`, `set_pitch`, `set_pan`, `update`, `samples`, `crop`, `to_format` |
+| `Vector2`, `Vector3`, `Vector4`, `Quaternion`, `Matrix` | `Raylib.Vector2(x, y)`, `Vector2.zero()`, `Matrix.translate(...)`, `Quaternion.from_euler(...)` | every raymath function as a method: `length`, `normalize`, `dot_product`, `lerp`, `rotate`, `transform`, `invert`, `to_matrix`, ...; operators `+ - * /`, unary `-`, `===`, printing |
+| `Color` | `Raylib.Color(r, g, b, a)`, `Color.RED`, `Color.from_hsv(...)` | `fade`, `lerp`, `tint`, `brightness`, `to_int`, `to_hsv` |
+| `Rectangle`, `BoundingBox`, `Ray` | `Raylib.Rectangle(x, y, w, h)` | `collides`, `overlap`, `contains`, `collides_circle`; `box.collides_sphere`; `ray.collision_box`, `ray.collision_mesh` |
+| `Keyboard`, `Mouse`, `Touch`, `Gesture` | used through the class | `Keyboard.is_down(Key.A)`, `Mouse.position()`, `Mouse.is_button_pressed(MouseButton.LEFT)`, `Gesture.is_detected(...)` |
+| `Gamepad`, `Monitor` | `Raylib.Gamepad(0)`, `Raylib.Monitor(0)` | `pad.is_button_down(...)`, `pad.axis_movement(...)`; `monitor.width()`, `monitor.refresh_rate()` |
+| `Gui` | used through the class | raygui: `Gui.button(bounds, text)`, `Gui.slider(bounds, left, right, @value, min, max)`, `Gui.set_style(...)` |
+| `Rlgl` | used through the class | rlgl: `Rlgl.begin(Rlgl.QUADS)`, `Rlgl.vertex2f(x, y)`, `Rlgl.end()` |
+| `AudioDevice` | `Raylib.AudioDevice()` (optional) | keeps the audio device open; `AudioDevice.set_master_volume(v)` |
+
+Functions that belong to no object are module functions with snake_case names: files (`Raylib.load_file_data`,
+`Raylib.file_exists`), text (`Raylib.text_format`, `Raylib.text_split`), compression and hashes, random numbers,
+point and circle collisions, splines, logging, `Raylib.set_config_flags`.
+
+C enums are y-- enums without their prefix: `Raylib.Key.SPACE`, `Raylib.MouseButton.LEFT`, `Raylib.Flag.WINDOW_HIDDEN`,
+`Raylib.PixelFormat.UNCOMPRESSED_R8G8B8A8`, `Raylib.ShaderUniform.VEC4`, `Raylib.CameraProjection.PERSPECTIVE`, with
+`Key.names()`, `Key.name(65)` and the other Enum methods. Colors are `Raylib.Color.RED` and the like.
+
 ## No init, no unload
 
-- **`Raylib.Window(width, height, title)`** opens the window (InitWindow). Every GPU object (Texture,
-  RenderTexture, Font, Shader, Model, uploaded Mesh, Material) keeps the window open, so it closes after the last
-  of them, whatever order the variables go in. Set flags with `SetConfigFlags` before creating the window. Drawing or
-  loading for the GPU with no window raises a ValueError instead of crashing.
-- **The audio device** opens with the first Sound, Music or AudioStream and closes after the last.
-  `Raylib.AudioDevice()` keeps it open in between (for `SetMasterVolume` before loading anything, say).
-- **Resources unload themselves** when the last reference goes. A model keeps the textures and shaders its
-  materials use; `LoadModelFromMesh` takes the mesh, and the Mesh object then shows the model's mesh. A sound
-  alias keeps its source. Fonts, shaders and textures that raygui, `SetShapesTexture` or
-  `SetAutomationEventList` use stay alive while they are set.
+- The window opens with the Window object. Every GPU object (texture, render texture, font, shader, model, uploaded
+  mesh) keeps it open, so it closes after the last of them, whatever order the variables go in.
+  `Raylib.Window.is_open()` says whether one is open. Set flags with `Raylib.set_config_flags` before creating it.
+- The audio device opens with the first Sound, Music or AudioStream and closes after the last.
+- Every object unloads what it holds when its last reference goes, or with `close()`. A model keeps the textures
+  and shaders its materials use; `mesh.to_model()` hands the mesh to the model; a sound alias keeps its source.
+- Drawing on a RenderTexture outside its `begin()`/`end()`, or on the window while a render texture is being drawn
+  into, raises a ValueError instead of drawing in the wrong place. Loading a missing file raises FileNotFoundError.
 
-## How C things look in y--
+## Values
 
-- **Value structs** (Vector2, Vector3, Vector4/Quaternion, Matrix, Color, Rectangle, Camera3D/Camera, Camera2D,
-  Ray, RayCollision, BoundingBox, NPatchInfo, Transform, BoneInfo, VrDeviceInfo, VrStereoConfig, AutomationEvent,
-  GlyphInfo, MaterialMap) are objects with fields: `Raylib.Vector2(3, 4)`, `v.x`. Wherever one is asked, a list in
-  field order works too: `DrawCircleV([400, 225], 30, [190, 33, 55, 255])`. Vectors take `+ - * /` and unary minus,
-  matrices `*`, and all print readably.
-- **A pointer to a struct** that raylib changes (`UpdateCamera(&camera, mode)`) changes the object in place:
-  `Raylib.UpdateCamera(cam, Raylib.CAMERA_ORBITAL)`.
-- **A pointer to a number** is a reference: `GuiCheckBox(bounds, "on", @checked)`, `GetCodepoint(text, @size)`.
-  When the value is only written (`@size`, `@frames`), the reference is optional.
-- **Resource fields** are mirrored: `texture.width`, `image.format`, `font.texture`, `target.texture`,
-  `model.meshes`, `music.looping`. Fields a program may set take effect at the next call that uses the object:
-  `model.transform`, `model.meshMaterial`, `model.materials[0].shader`, `material.maps[i].texture`, `shader.locs[i]`,
-  `music.looping`.
-- **Arrays** come back as lists (`LoadImageColors`, `LoadCodepoints`, `LoadDirectoryFiles`, `LoadModelAnimations`)
-  and go in as lists (`DrawLineStrip(points, color)`; the count is the list's length).
-- **Raw data**: bytes are `list[int]` (a str is accepted as its bytes); pixels for `UpdateTexture` are bytes in the
-  texture's format or a list of Colors; samples for `UpdateSound` and `UpdateAudioStream` are floats from -1 to 1;
-  shader values for `SetShaderValue` are a number, a list of numbers or a Vector/Color/Matrix. rlgl buffers take a
-  list of numbers stored in 4 bytes each, element buffers a list of ints (unsigned shorts).
-- **Mesh from lists**: `Raylib.Mesh({"vertices": [...], "indices": [...], ...})`, then `UploadMesh(mesh, false)`;
-  `mesh.get_array("normals")` and `mesh.set_array(...)` read and change the CPU copy.
-- **Text**: `TextFormat(format, [values])` takes printf specifiers and a list. `TextReplace`, `TextInsert` and
-  `TextReplaceBetween` have no length limit; the other text functions keep raylib's 1024-byte limit.
-- **Callbacks**: `SetTraceLogCallback(fn)` and the four file callbacks take y-- functions (None restores raylib's
-  own). Errors raise y-- errors: a missing file is a FileNotFoundError, a resource raylib could not make an IOError,
-  a bad argument a ValueError or TypeError.
+- Wherever a Vector2, Vector3, Color, Rectangle or other value is asked, a built-in vector `<x, y>` or a list in field
+  order works too: `win.draw_circle_v(<400, 225>, 30, [190, 33, 55, 255])`.
+- Fields are snake_case (`wave.frame_count`, `font.base_size`, `model.mesh_count`). Fields a program may set take
+  effect at the next call: `model.transform`, `model.mesh_material`, `model.materials[i].shader` and `.maps`,
+  `shader.locs[i]`, `music.looping`.
+- A pointer to a number is a reference: `Raylib.Gui.check_box(bounds, "on", @checked)`, `q.to_axis_angle(axis, @angle)`.
+- Bytes are lists of ints (a str is accepted as its bytes); pixels for `texture.update` are bytes or Colors; samples
+  for `sound.update` and `stream.update` are floats from -1 to 1.
 
 ## Building and testing
 
 With `y---lang` and `y-lib-kit` next to this folder: `bash ../y-lib-kit/libtest.sh . ../y---lang` builds the
 library, runs `tests/` on the VM, from `.ymc` and as a native executable, and writes `docs/` (`raylib.txt`,
-`raylib.man`, `raylib.json`). The tests:
+`raylib.man`, `raylib.json`).
 
-- `cpu.ymm` needs no window: values, operators, raymath, images, a mesh, text, data, files, waves, errors.
-- `gpu.ymm` opens a hidden window (`FLAG_WINDOW_HIDDEN`; it needs a display) and reads pixels back: 2D shapes,
-  textures, fonts, a shader, a model whose material and transform are changed through fields, a mesh built from
-  lists, raygui, and the window's lifetime.
-- `audio.ymm` opens the audio device and plays at volume 0: sounds, aliases, music from memory, streams, and the
-  device's lifetime.
+- `cpu.ymm` needs no window: vectors, quaternions, matrices, colors, collisions, enums, images, a mesh, text, files, waves, errors.
+- `gpu.ymm` opens a hidden window (`Flag.WINDOW_HIDDEN`; it needs a display) and reads pixels back: drawing on a
+  render texture, textures, fonts, a shader, a model whose material and transform are changed through fields, a mesh
+  built from lists, raygui, and the window's lifetime.
+- `audio.ymm` opens the audio device and plays at volume 0.
 
-All three also pass under AddressSanitizer (the binding's code instrumented; leaks reported only in the y-- parser).
+All three pass under AddressSanitizer.
 
-The bindings are generated: `python3 gen/generate.py` reads `gen/api/*_api.json` (made by raylib's
-`tools/rlparser` from raylib.h, raymath.h, rlgl.h and raygui.h) and writes `src_gen/`. Do not edit `src_gen/`;
-change the generator, `src/special.cpp` (functions written by hand) or `src/rt.cpp` (structs, resources, lifetime).
+The bindings are generated: `gen/generate.py` reads `gen/api/*_api.json` (raylib's `tools/rlparser` output for
+raylib.h, raymath.h, rlgl.h and raygui.h) and writes `src_gen/`; `gen/objects.py` decides which object or class each
+function belongs to and its y-- name. Do not edit `src_gen/`. `src_gen/coverage.txt` lists every C function and
+`src_gen/map.cpp` where it went (raylib's name is also in each function's doc).
 
 ## Not covered
 
-- Audio callbacks and processors (`SetAudioStreamCallback`, `Attach*Processor`): they run on the audio thread,
-  where y-- code never runs. Feed a stream with `UpdateAudioStream` when `IsAudioStreamProcessed` says so.
+- Audio callbacks and processors: they run on the audio thread, where y-- code never runs.
 - Native pointers: `GetWindowHandle`, `rlGetProcAddress`, `rlLoadExtensions`, `rlEnableStatePointer`.
-- Not run here: a visible window with real input, gamepads, VR, model files with animations (no model file in the
-  tests), and sound you can hear.
+- Not run here: a visible window with real input, gamepads, VR, model files with animations, and sound you can hear.

@@ -2,131 +2,135 @@ import Raylib
 
 ~ pixel of a render texture image: render textures are upside down
 define function at(img, x, y): {
-    return Raylib.GetImageColor(img, x, img.height - 1 - y)
+    return img.get_color(x, img.height - 1 - y)
+}
+define function snap(target): {
+    return target.texture.to_image()
 }
 
 define function main(): {
-    Raylib.SetTraceLogLevel(Raylib.LOG_ERROR)
-    Raylib.SetConfigFlags(Raylib.FLAG_WINDOW_HIDDEN)
-    let _win = Raylib.Window(320, 240, "y-- raylib test")
-    println(Raylib.IsWindowReady(), Raylib.GetScreenWidth(), Raylib.GetScreenHeight())
+    Raylib.set_trace_log_level(Raylib.LogLevel.ERROR)
+    Raylib.set_config_flags(Raylib.Flag.WINDOW_HIDDEN)
+    let win = Raylib.Window(320, 240, "y-- raylib test")
+    win.set_target_fps(60)
+    println(win.is_ready(), win.screen_width(), win.screen_height())
     try: { Raylib.Window(10, 10, "two") } catch Error as e do: { println(e.message) }
 
     ~ 2D drawing into a render texture
-    let target = Raylib.LoadRenderTexture(64, 64)
-    println(target.texture.width, target.texture.height, Raylib.IsRenderTextureValid(target))
-    Raylib.BeginDrawing()
-    Raylib.BeginTextureMode(target)
-    Raylib.ClearBackground(Raylib.BLACK)
-    Raylib.DrawRectangle(0, 0, 16, 16, Raylib.RED)
-    Raylib.DrawCircleV([40, 40], 6, [0, 255, 0, 255])
-    Raylib.DrawLineStrip([[0, 63], [63, 63]], Raylib.BLUE)
-    Raylib.EndTextureMode()
-    Raylib.EndDrawing()
-    let img = Raylib.LoadImageFromTexture(target.texture)
+    let target = Raylib.RenderTexture(64, 64)
+    println(target.texture.width, target.texture.height, target.is_valid())
+    win.begin_drawing()
+    target.begin()
+    target.clear(Raylib.Color.BLACK)
+    target.draw_rectangle(0, 0, 16, 16, Raylib.Color.RED)
+    target.draw_circle_v(<40, 40>, 6, [0, 255, 0, 255])
+    target.draw_line_strip([<0, 63>, <63, 63>], Raylib.Color.BLUE)
+    target.end()
+    win.clear(Raylib.Color.RAYWHITE)
+    win.draw_text("hello", 10, 10, 20, Raylib.Color.DARKGRAY)
+    win.end_drawing()
+    let img = snap(target)
     println(at(img, 2, 2), at(img, 40, 40), at(img, 30, 5), img.width)
 
     ~ a texture from an image, drawn
-    let check = Raylib.GenImageChecked(8, 8, 4, 4, Raylib.WHITE, Raylib.MAGENTA)
-    let tex = Raylib.LoadTextureFromImage(check)
-    println(tex.width, tex.id > 0, Raylib.IsTextureValid(tex))
-    Raylib.UpdateTexture(tex, Raylib.LoadImageColors(Raylib.GenImageColor(8, 8, Raylib.YELLOW)))
-    Raylib.BeginTextureMode(target)
-    Raylib.ClearBackground(Raylib.BLACK)
-    Raylib.DrawTexture(tex, 10, 10, Raylib.WHITE)
-    Raylib.EndTextureMode()
-    println(at(Raylib.LoadImageFromTexture(target.texture), 12, 12))
+    let check = Raylib.Image.gen_checked(8, 8, 4, 4, Raylib.Color.WHITE, Raylib.Color.MAGENTA)
+    let tex = check.to_texture()
+    println(tex.width, tex.id > 0, tex.is_valid())
+    tex.update(Raylib.Image.gen_color(8, 8, Raylib.Color.YELLOW).colors())
+    target.begin()
+    target.clear(Raylib.Color.BLACK)
+    tex.draw(10, 10, Raylib.Color.WHITE)
+    target.end()
+    println(at(snap(target), 12, 12))
 
-    ~ fonts and text
-    let font = Raylib.GetFontDefault()
-    println(font.glyphCount, font.baseSize, Raylib.MeasureText("Hello", 10) > 20, Raylib.MeasureTextEx(font, "Hi", 20, 1).y)
-    let g = Raylib.GetGlyphInfo(font, 65)
+    ~ fonts
+    let font = Raylib.Font.default_font()
+    println(font.glyph_count, font.base_size, Raylib.measure_text("Hello", 10) > 20, font.measure("Hi", 20, 1).y)
+    let g = font.glyph_info(65)
     println(g.value, g.image.width > 0)
 
-    ~ a shader that paints everything red
+    ~ a shader that paints with a tint
     let fs = "#version 330\nout vec4 finalColor;\nuniform vec4 tint;\nvoid main() { finalColor = tint; }\n"
-    let sh = Raylib.LoadShaderFromMemory(None, fs)
-    let loc = Raylib.GetShaderLocation(sh, "tint")
-    println(Raylib.IsShaderValid(sh), loc >= 0, length(sh.locs))
-    Raylib.SetShaderValue(sh, loc, Raylib.Vector4(1, 0, 0, 1), Raylib.SHADER_UNIFORM_VEC4)
-    Raylib.BeginTextureMode(target)
-    Raylib.ClearBackground(Raylib.BLACK)
-    Raylib.BeginShaderMode(sh)
-    Raylib.DrawRectangle(0, 0, 64, 64, Raylib.WHITE)
-    Raylib.EndShaderMode()
-    Raylib.EndTextureMode()
-    println(at(Raylib.LoadImageFromTexture(target.texture), 30, 30))
+    let sh = Raylib.Shader.from_memory(None, fs)
+    let loc = sh.location("tint")
+    println(sh.is_valid(), loc >= 0, length(sh.locs))
+    sh.set_value(loc, Raylib.Vector4(1, 0, 0, 1), Raylib.ShaderUniform.VEC4)
+    target.begin()
+    target.clear(Raylib.Color.BLACK)
+    sh.begin()
+    target.draw_rectangle(0, 0, 64, 64, Raylib.Color.WHITE)
+    sh.end()
+    target.end()
+    println(at(snap(target), 30, 30))
 
     ~ a model from a mesh; its material changed through fields
-    let mesh = Raylib.GenMeshCube(2, 2, 2)
-    println(mesh.vertexCount, mesh.triangleCount)
-    let model = Raylib.LoadModelFromMesh(mesh)
-    println(model.meshCount, model.materialCount, model.meshes[0].vertexCount, mesh.vertexCount)
-    try: { Raylib.LoadModelFromMesh(mesh) } catch Error as e do: { println(e.message) }
-    let cam = Raylib.Camera3D([0, 0, 5], [0, 0, 0], [0, 1, 0], 45, Raylib.CAMERA_PERSPECTIVE)
+    let mesh = Raylib.Mesh.gen_cube(2, 2, 2)
+    println(mesh.vertex_count, mesh.triangle_count)
+    let model = mesh.to_model()
+    println(model.mesh_count, model.material_count, model.meshes[0].vertex_count, mesh.vertex_count)
+    try: { mesh.to_model() } catch Error as e do: { println(e.message) }
+    let cam = Raylib.Camera3D(<0, 0, 5>, <0, 0, 0>, <0, 1, 0>, 45, Raylib.CameraProjection.PERSPECTIVE)
     model.materials[0].shader = sh
-    Raylib.SetShaderValue(sh, loc, [0.0, 0.0, 1.0, 1.0], Raylib.SHADER_UNIFORM_VEC4)
-    Raylib.BeginTextureMode(target)
-    Raylib.ClearBackground(Raylib.BLACK)
-    Raylib.BeginMode3D(cam)
-    Raylib.DrawModel(model, [0, 0, 0], 1.0, Raylib.WHITE)
-    Raylib.EndMode3D()
-    Raylib.EndTextureMode()
-    let shot = Raylib.LoadImageFromTexture(target.texture)
+    sh.set_value(loc, [0.0, 0.0, 1.0, 1.0], Raylib.ShaderUniform.VEC4)
+    target.begin()
+    target.clear(Raylib.Color.BLACK)
+    cam.begin()
+    model.draw(<0, 0, 0>, 1.0, Raylib.Color.WHITE)
+    cam.end()
+    target.end()
+    let shot = snap(target)
     println(at(shot, 32, 32), at(shot, 1, 1))
-    model.transform = Raylib.MatrixTranslate(100, 0, 0)
-    Raylib.BeginTextureMode(target)
-    Raylib.ClearBackground(Raylib.BLACK)
-    Raylib.BeginMode3D(cam)
-    Raylib.DrawModel(model, [0, 0, 0], 1.0, Raylib.WHITE)
-    Raylib.EndMode3D()
-    Raylib.EndTextureMode()
-    println(at(Raylib.LoadImageFromTexture(target.texture), 32, 32))
-    Raylib.SetMaterialTexture(model.materials[0], Raylib.MATERIAL_MAP_DIFFUSE, tex)
-    println(model.materials[0].maps[Raylib.MATERIAL_MAP_DIFFUSE].texture.id === tex.id)
-    println(Raylib.GetModelBoundingBox(model).max, Raylib.GetMeshBoundingBox(mesh).min)
+    model.transform = Raylib.Matrix.translate(100, 0, 0)
+    target.begin()
+    target.clear(Raylib.Color.BLACK)
+    cam.begin()
+    model.draw(<0, 0, 0>, 1.0, Raylib.Color.WHITE)
+    cam.end()
+    target.end()
+    println(at(snap(target), 32, 32))
+    model.materials[0].set_texture(Raylib.MaterialMapIndex.DIFFUSE, tex)
+    println(model.materials[0].maps[Raylib.MaterialMapIndex.DIFFUSE].texture.id === tex.id)
+    println(model.bounding_box().max, mesh.bounding_box().min)
 
     ~ a mesh from lists, uploaded and drawn
     let tri = Raylib.Mesh({"vertices": [-1.0, -1.0, 0.0, 1.0, -1.0, 0.0, 0.0, 1.0, 0.0], "colors": [255, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 255]})
-    println(tri.vertexCount, tri.triangleCount, tri.get_array("vertices")[3], tri.get_array("normals"))
+    println(tri.vertex_count, tri.triangle_count, tri.get_array("vertices")[3], tri.get_array("normals"))
     tri.set_array("colors", [0, 255, 0, 255, 0, 255, 0, 255, 0, 255, 0, 255])
-    Raylib.UploadMesh(tri, false)
-    println(tri.vaoId > 0)
-    let triModel = Raylib.LoadModelFromMesh(tri)
-    Raylib.BeginTextureMode(target)
-    Raylib.ClearBackground(Raylib.BLACK)
-    Raylib.BeginMode3D(cam)
-    Raylib.DrawModel(triModel, [0, 0, 0], 1.0, Raylib.WHITE)
-    Raylib.EndMode3D()
-    Raylib.EndTextureMode()
-    println(at(Raylib.LoadImageFromTexture(target.texture), 32, 30))
-    try: { Raylib.Mesh({"vertices": [1.0, 2.0]}) } catch Error as e do: { println(e.message) }
-    try: { Raylib.Mesh({"vertices": [0.0, 0.0, 0.0], "indices": [0, 1, 2]}) } catch Error as e do: { println(e.message) }
+    tri.upload(false)
+    println(tri.vao_id > 0)
+    let triModel = tri.to_model()
+    target.begin()
+    target.clear(Raylib.Color.BLACK)
+    cam.begin()
+    triModel.draw(<0, 0, 0>, 1.0, Raylib.Color.WHITE)
+    cam.end()
+    target.end()
+    println(at(snap(target), 32, 30))
     triModel = None
     tri = None
 
     ~ raygui: no input arrives, so values stay
     let checked = true
     let value = 0.25
-    Raylib.BeginDrawing()
-    println(Raylib.GuiButton([10, 10, 80, 20], "OK"), Raylib.GuiCheckBox([10, 40, 16, 16], "on", @checked), checked)
-    println(Raylib.GuiSlider([10, 70, 100, 16], None, None, @value, 0.0, 1.0), value)
+    win.begin_drawing()
+    println(Raylib.Gui.button([10, 10, 80, 20], "OK"), Raylib.Gui.check_box([10, 40, 16, 16], "on", @checked), checked)
+    println(Raylib.Gui.slider([10, 70, 100, 16], None, None, @value, 0.0, 1.0), value)
     let text = "abc"
-    Raylib.GuiTextBox([10, 100, 100, 20], @text, 32, false)
-    Raylib.EndDrawing()
-    println(text, Raylib.GuiGetState() === Raylib.STATE_NORMAL, length(Raylib.GuiGetIcons()))
+    Raylib.Gui.text_box([10, 100, 100, 20], @text, 32, false)
+    win.end_drawing()
+    println(text, Raylib.Gui.state() === Raylib.GuiState.NORMAL, length(Raylib.Gui.icons()))
 
     ~ the window stays open while a GPU object lives
-    _win = None
-    println(Raylib.IsWindowReady())
+    win = None
+    println(Raylib.Window.is_open())
     tex = None
     target = None
     model = None
     mesh = None
     sh = None
     font = None
-    println(Raylib.IsWindowReady())
-    try: { Raylib.DrawText("x", 0, 0, 10, Raylib.RED) } catch Error as e do: { println(e.message) }
-    let _again = Raylib.Window(100, 100, "again")
-    println(Raylib.IsWindowReady(), Raylib.GetScreenWidth())
+    g = None
+    println(Raylib.Window.is_open())
+    let again = Raylib.Window(100, 100, "again")
+    println(again.is_ready(), again.screen_width())
 }

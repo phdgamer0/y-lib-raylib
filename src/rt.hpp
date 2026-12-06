@@ -134,6 +134,7 @@ ResP resHandle(const Value &v, Class *cls, int l, int c);
 YRAY_VALUE(Vector2)
 YRAY_VALUE(Vector3)
 YRAY_VALUE(Vector4)
+YRAY_VALUE(Quaternion)
 YRAY_VALUE(Matrix)
 YRAY_VALUE(Color)
 YRAY_VALUE(Rectangle)
@@ -153,6 +154,19 @@ YRAY_VALUE(AutomationEvent)
 extern Class *GlyphInfo_cls, *MaterialMap_cls, *Window_cls, *AudioDevice_cls;
 Value GlyphInfo_out(const GlyphInfo &g); // the image is copied into an Image object
 GlyphInfo GlyphInfo_in(const Value &v, int l, int c); // the image stays owned by its Image object
+// where each C function lives in the y-- API (generated from gen/objects.py into src_gen/map.cpp)
+struct MapEntry {
+	const char *kind;  // "method", "static", "ctor", "canvas", "module"
+	const char *owner; // class name
+	const char *name;  // y-- name
+	int self;          // method: the C parameter that is the object (-1: none)
+};
+const std::unordered_map<std::string, MapEntry> &apiMap();
+// registers a C function (parameters in C order) where the map puts it
+void bindAs(Module &m, const std::string &cname, std::vector<Param> params, const std::string &ret, const std::string &doc, Impl impl);
+void addClass(Class *c);
+Class *classNamed(const std::string &name);
+void registerObjects(Module &m); // Window, Keyboard, Mouse, Gamepad, Touch, Gesture, Monitor, Rlgl, Gui, AudioDevice
 void registerStructs(Module &m);
 void registerResources(Module &m);
 void registerGenerated(Module &m);

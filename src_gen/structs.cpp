@@ -5,6 +5,7 @@ namespace yray {
 Class *Vector2_cls = nullptr;
 Class *Vector3_cls = nullptr;
 Class *Vector4_cls = nullptr;
+Class *Quaternion_cls = nullptr;
 Class *Matrix_cls = nullptr;
 Class *Color_cls = nullptr;
 Class *Rectangle_cls = nullptr;
@@ -38,7 +39,7 @@ Vector2 Vector2_in(const Value &v, const char *what, int l, int c) {
 		x.y = (float)num(fieldOf(v, "y"), what, "y", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 2)
 			throw ValueError(std::string(what) + ": a Vector2 as a list has 2 elements (x, y)", l, c);
@@ -46,7 +47,7 @@ Vector2 Vector2_in(const Value &v, const char *what, int l, int c) {
 		x.y = (float)num(e[1], what, "y", l, c);
 		return x;
 	}
-	throw TypeError(std::string(what) + ": expected a Vector2 (or a list of x, y)", l, c);
+	throw TypeError(std::string(what) + ": expected a Vector2 (or a vector or list of x, y)", l, c);
 }
 
 Value Vector3_out(const Vector3 &x) {
@@ -70,7 +71,7 @@ Vector3 Vector3_in(const Value &v, const char *what, int l, int c) {
 		x.z = (float)num(fieldOf(v, "z"), what, "z", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 3)
 			throw ValueError(std::string(what) + ": a Vector3 as a list has 3 elements (x, y, z)", l, c);
@@ -79,7 +80,7 @@ Vector3 Vector3_in(const Value &v, const char *what, int l, int c) {
 		x.z = (float)num(e[2], what, "z", l, c);
 		return x;
 	}
-	throw TypeError(std::string(what) + ": expected a Vector3 (or a list of x, y, z)", l, c);
+	throw TypeError(std::string(what) + ": expected a Vector3 (or a vector or list of x, y, z)", l, c);
 }
 
 Value Vector4_out(const Vector4 &x) {
@@ -99,14 +100,14 @@ void Vector4_back(const Value &r, const Vector4 &x) {
 Vector4 Vector4_in(const Value &v, const char *what, int l, int c) {
 	Vector4 x;
 	memset(&x, 0, sizeof x);
-	if (isA(v, Vector4_cls)) {
+	if (isA(v, Vector4_cls) || isA(v, Quaternion_cls)) {
 		x.x = (float)num(fieldOf(v, "x"), what, "x", l, c);
 		x.y = (float)num(fieldOf(v, "y"), what, "y", l, c);
 		x.z = (float)num(fieldOf(v, "z"), what, "z", l, c);
 		x.w = (float)num(fieldOf(v, "w"), what, "w", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 4)
 			throw ValueError(std::string(what) + ": a Vector4 as a list has 4 elements (x, y, z, w)", l, c);
@@ -116,7 +117,44 @@ Vector4 Vector4_in(const Value &v, const char *what, int l, int c) {
 		x.w = (float)num(e[3], what, "w", l, c);
 		return x;
 	}
-	throw TypeError(std::string(what) + ": expected a Vector4 (or a list of x, y, z, w)", l, c);
+	throw TypeError(std::string(what) + ": expected a Vector4 (or a vector or list of x, y, z, w)", l, c);
+}
+
+Value Quaternion_out(const Quaternion &x) {
+	Value r = newObject(Quaternion_cls);
+	setField(r, "x", Value::Float(x.x));
+	setField(r, "y", Value::Float(x.y));
+	setField(r, "z", Value::Float(x.z));
+	setField(r, "w", Value::Float(x.w));
+	return r;
+}
+void Quaternion_back(const Value &r, const Quaternion &x) {
+	setField(r, "x", Value::Float(x.x));
+	setField(r, "y", Value::Float(x.y));
+	setField(r, "z", Value::Float(x.z));
+	setField(r, "w", Value::Float(x.w));
+}
+Quaternion Quaternion_in(const Value &v, const char *what, int l, int c) {
+	Quaternion x;
+	memset(&x, 0, sizeof x);
+	if (isA(v, Quaternion_cls) || isA(v, Vector4_cls)) {
+		x.x = (float)num(fieldOf(v, "x"), what, "x", l, c);
+		x.y = (float)num(fieldOf(v, "y"), what, "y", l, c);
+		x.z = (float)num(fieldOf(v, "z"), what, "z", l, c);
+		x.w = (float)num(fieldOf(v, "w"), what, "w", l, c);
+		return x;
+	}
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
+		const auto &e = listOf(v, what, l, c);
+		if (e.size() != 4)
+			throw ValueError(std::string(what) + ": a Quaternion as a list has 4 elements (x, y, z, w)", l, c);
+		x.x = (float)num(e[0], what, "x", l, c);
+		x.y = (float)num(e[1], what, "y", l, c);
+		x.z = (float)num(e[2], what, "z", l, c);
+		x.w = (float)num(e[3], what, "w", l, c);
+		return x;
+	}
+	throw TypeError(std::string(what) + ": expected a Quaternion (or a vector or list of x, y, z, w)", l, c);
 }
 
 Value Matrix_out(const Matrix &x) {
@@ -179,7 +217,7 @@ Matrix Matrix_in(const Value &v, const char *what, int l, int c) {
 		x.m15 = (float)num(fieldOf(v, "m15"), what, "m15", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 16)
 			throw ValueError(std::string(what) + ": a Matrix as a list has 16 elements (m0, m4, m8, m12, m1, m5, m9, m13, m2, m6, m10, m14, m3, m7, m11, m15)", l, c);
@@ -201,7 +239,7 @@ Matrix Matrix_in(const Value &v, const char *what, int l, int c) {
 		x.m15 = (float)num(e[15], what, "m15", l, c);
 		return x;
 	}
-	throw TypeError(std::string(what) + ": expected a Matrix (or a list of m0, m4, m8, m12, m1, m5, m9, m13, m2, m6, m10, m14, m3, m7, m11, m15)", l, c);
+	throw TypeError(std::string(what) + ": expected a Matrix (or a vector or list of m0, m4, m8, m12, m1, m5, m9, m13, m2, m6, m10, m14, m3, m7, m11, m15)", l, c);
 }
 
 Value Color_out(const Color &x) {
@@ -228,7 +266,7 @@ Color Color_in(const Value &v, const char *what, int l, int c) {
 		x.a = byteOf(fieldOf(v, "a"), what, "a", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 4)
 			throw ValueError(std::string(what) + ": a Color as a list has 4 elements (r, g, b, a)", l, c);
@@ -238,7 +276,7 @@ Color Color_in(const Value &v, const char *what, int l, int c) {
 		x.a = byteOf(e[3], what, "a", l, c);
 		return x;
 	}
-	throw TypeError(std::string(what) + ": expected a Color (or a list of r, g, b, a)", l, c);
+	throw TypeError(std::string(what) + ": expected a Color (or a vector or list of r, g, b, a)", l, c);
 }
 
 Value Rectangle_out(const Rectangle &x) {
@@ -265,7 +303,7 @@ Rectangle Rectangle_in(const Value &v, const char *what, int l, int c) {
 		x.height = (float)num(fieldOf(v, "height"), what, "height", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 4)
 			throw ValueError(std::string(what) + ": a Rectangle as a list has 4 elements (x, y, width, height)", l, c);
@@ -275,7 +313,7 @@ Rectangle Rectangle_in(const Value &v, const char *what, int l, int c) {
 		x.height = (float)num(e[3], what, "height", l, c);
 		return x;
 	}
-	throw TypeError(std::string(what) + ": expected a Rectangle (or a list of x, y, width, height)", l, c);
+	throw TypeError(std::string(what) + ": expected a Rectangle (or a vector or list of x, y, width, height)", l, c);
 }
 
 Value NPatchInfo_out(const NPatchInfo &x) {
@@ -308,7 +346,7 @@ NPatchInfo NPatchInfo_in(const Value &v, const char *what, int l, int c) {
 		x.layout = (int)num(fieldOf(v, "layout"), what, "layout", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 6)
 			throw ValueError(std::string(what) + ": a NPatchInfo as a list has 6 elements (source, left, top, right, bottom, layout)", l, c);
@@ -320,7 +358,7 @@ NPatchInfo NPatchInfo_in(const Value &v, const char *what, int l, int c) {
 		x.layout = (int)num(e[5], what, "layout", l, c);
 		return x;
 	}
-	throw TypeError(std::string(what) + ": expected a NPatchInfo (or a list of source, left, top, right, bottom, layout)", l, c);
+	throw TypeError(std::string(what) + ": expected a NPatchInfo (or a vector or list of source, left, top, right, bottom, layout)", l, c);
 }
 
 Value Camera3D_out(const Camera3D &x) {
@@ -350,7 +388,7 @@ Camera3D Camera3D_in(const Value &v, const char *what, int l, int c) {
 		x.projection = (int)num(fieldOf(v, "projection"), what, "projection", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 5)
 			throw ValueError(std::string(what) + ": a Camera3D as a list has 5 elements (position, target, up, fovy, projection)", l, c);
@@ -361,7 +399,7 @@ Camera3D Camera3D_in(const Value &v, const char *what, int l, int c) {
 		x.projection = (int)num(e[4], what, "projection", l, c);
 		return x;
 	}
-	throw TypeError(std::string(what) + ": expected a Camera3D (or a list of position, target, up, fovy, projection)", l, c);
+	throw TypeError(std::string(what) + ": expected a Camera3D (or a vector or list of position, target, up, fovy, projection)", l, c);
 }
 
 Value Camera2D_out(const Camera2D &x) {
@@ -388,7 +426,7 @@ Camera2D Camera2D_in(const Value &v, const char *what, int l, int c) {
 		x.zoom = (float)num(fieldOf(v, "zoom"), what, "zoom", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 4)
 			throw ValueError(std::string(what) + ": a Camera2D as a list has 4 elements (offset, target, rotation, zoom)", l, c);
@@ -398,7 +436,7 @@ Camera2D Camera2D_in(const Value &v, const char *what, int l, int c) {
 		x.zoom = (float)num(e[3], what, "zoom", l, c);
 		return x;
 	}
-	throw TypeError(std::string(what) + ": expected a Camera2D (or a list of offset, target, rotation, zoom)", l, c);
+	throw TypeError(std::string(what) + ": expected a Camera2D (or a vector or list of offset, target, rotation, zoom)", l, c);
 }
 
 Value Ray_out(const Ray &x) {
@@ -419,7 +457,7 @@ Ray Ray_in(const Value &v, const char *what, int l, int c) {
 		x.direction = Vector3_in(fieldOf(v, "direction"), what, l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 2)
 			throw ValueError(std::string(what) + ": a Ray as a list has 2 elements (position, direction)", l, c);
@@ -427,7 +465,7 @@ Ray Ray_in(const Value &v, const char *what, int l, int c) {
 		x.direction = Vector3_in(e[1], what, l, c);
 		return x;
 	}
-	throw TypeError(std::string(what) + ": expected a Ray (or a list of position, direction)", l, c);
+	throw TypeError(std::string(what) + ": expected a Ray (or a vector or list of position, direction)", l, c);
 }
 
 Value RayCollision_out(const RayCollision &x) {
@@ -454,7 +492,7 @@ RayCollision RayCollision_in(const Value &v, const char *what, int l, int c) {
 		x.normal = Vector3_in(fieldOf(v, "normal"), what, l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 4)
 			throw ValueError(std::string(what) + ": a RayCollision as a list has 4 elements (hit, distance, point, normal)", l, c);
@@ -464,7 +502,7 @@ RayCollision RayCollision_in(const Value &v, const char *what, int l, int c) {
 		x.normal = Vector3_in(e[3], what, l, c);
 		return x;
 	}
-	throw TypeError(std::string(what) + ": expected a RayCollision (or a list of hit, distance, point, normal)", l, c);
+	throw TypeError(std::string(what) + ": expected a RayCollision (or a vector or list of hit, distance, point, normal)", l, c);
 }
 
 Value BoundingBox_out(const BoundingBox &x) {
@@ -485,7 +523,7 @@ BoundingBox BoundingBox_in(const Value &v, const char *what, int l, int c) {
 		x.max = Vector3_in(fieldOf(v, "max"), what, l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 2)
 			throw ValueError(std::string(what) + ": a BoundingBox as a list has 2 elements (min, max)", l, c);
@@ -493,19 +531,19 @@ BoundingBox BoundingBox_in(const Value &v, const char *what, int l, int c) {
 		x.max = Vector3_in(e[1], what, l, c);
 		return x;
 	}
-	throw TypeError(std::string(what) + ": expected a BoundingBox (or a list of min, max)", l, c);
+	throw TypeError(std::string(what) + ": expected a BoundingBox (or a vector or list of min, max)", l, c);
 }
 
 Value Transform_out(const Transform &x) {
 	Value r = newObject(Transform_cls);
 	setField(r, "translation", Vector3_out(x.translation));
-	setField(r, "rotation", Vector4_out(x.rotation));
+	setField(r, "rotation", Quaternion_out(x.rotation));
 	setField(r, "scale", Vector3_out(x.scale));
 	return r;
 }
 void Transform_back(const Value &r, const Transform &x) {
 	{ Value cur = fieldOf(r, "translation"); if (isA(cur, Vector3_cls)) Vector3_back(cur, x.translation); else setField(r, "translation", Vector3_out(x.translation)); }
-	{ Value cur = fieldOf(r, "rotation"); if (isA(cur, Vector4_cls)) Vector4_back(cur, x.rotation); else setField(r, "rotation", Vector4_out(x.rotation)); }
+	{ Value cur = fieldOf(r, "rotation"); if (isA(cur, Quaternion_cls)) Quaternion_back(cur, x.rotation); else setField(r, "rotation", Quaternion_out(x.rotation)); }
 	{ Value cur = fieldOf(r, "scale"); if (isA(cur, Vector3_cls)) Vector3_back(cur, x.scale); else setField(r, "scale", Vector3_out(x.scale)); }
 }
 Transform Transform_in(const Value &v, const char *what, int l, int c) {
@@ -513,20 +551,20 @@ Transform Transform_in(const Value &v, const char *what, int l, int c) {
 	memset(&x, 0, sizeof x);
 	if (isA(v, Transform_cls)) {
 		x.translation = Vector3_in(fieldOf(v, "translation"), what, l, c);
-		x.rotation = Vector4_in(fieldOf(v, "rotation"), what, l, c);
+		x.rotation = Quaternion_in(fieldOf(v, "rotation"), what, l, c);
 		x.scale = Vector3_in(fieldOf(v, "scale"), what, l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 3)
 			throw ValueError(std::string(what) + ": a Transform as a list has 3 elements (translation, rotation, scale)", l, c);
 		x.translation = Vector3_in(e[0], what, l, c);
-		x.rotation = Vector4_in(e[1], what, l, c);
+		x.rotation = Quaternion_in(e[1], what, l, c);
 		x.scale = Vector3_in(e[2], what, l, c);
 		return x;
 	}
-	throw TypeError(std::string(what) + ": expected a Transform (or a list of translation, rotation, scale)", l, c);
+	throw TypeError(std::string(what) + ": expected a Transform (or a vector or list of translation, rotation, scale)", l, c);
 }
 
 Value BoneInfo_out(const BoneInfo &x) {
@@ -547,7 +585,7 @@ BoneInfo BoneInfo_in(const Value &v, const char *what, int l, int c) {
 		x.parent = (int)num(fieldOf(v, "parent"), what, "parent", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 2)
 			throw ValueError(std::string(what) + ": a BoneInfo as a list has 2 elements (name, parent)", l, c);
@@ -555,52 +593,52 @@ BoneInfo BoneInfo_in(const Value &v, const char *what, int l, int c) {
 		x.parent = (int)num(e[1], what, "parent", l, c);
 		return x;
 	}
-	throw TypeError(std::string(what) + ": expected a BoneInfo (or a list of name, parent)", l, c);
+	throw TypeError(std::string(what) + ": expected a BoneInfo (or a vector or list of name, parent)", l, c);
 }
 
 Value VrDeviceInfo_out(const VrDeviceInfo &x) {
 	Value r = newObject(VrDeviceInfo_cls);
-	setField(r, "hResolution", Value::Int((long long)x.hResolution));
-	setField(r, "vResolution", Value::Int((long long)x.vResolution));
-	setField(r, "hScreenSize", Value::Float(x.hScreenSize));
-	setField(r, "vScreenSize", Value::Float(x.vScreenSize));
-	setField(r, "eyeToScreenDistance", Value::Float(x.eyeToScreenDistance));
-	setField(r, "lensSeparationDistance", Value::Float(x.lensSeparationDistance));
-	setField(r, "interpupillaryDistance", Value::Float(x.interpupillaryDistance));
-	setField(r, "lensDistortionValues", floats(x.lensDistortionValues, 4));
-	setField(r, "chromaAbCorrection", floats(x.chromaAbCorrection, 4));
+	setField(r, "h_resolution", Value::Int((long long)x.hResolution));
+	setField(r, "v_resolution", Value::Int((long long)x.vResolution));
+	setField(r, "h_screen_size", Value::Float(x.hScreenSize));
+	setField(r, "v_screen_size", Value::Float(x.vScreenSize));
+	setField(r, "eye_to_screen_distance", Value::Float(x.eyeToScreenDistance));
+	setField(r, "lens_separation_distance", Value::Float(x.lensSeparationDistance));
+	setField(r, "interpupillary_distance", Value::Float(x.interpupillaryDistance));
+	setField(r, "lens_distortion_values", floats(x.lensDistortionValues, 4));
+	setField(r, "chroma_ab_correction", floats(x.chromaAbCorrection, 4));
 	return r;
 }
 void VrDeviceInfo_back(const Value &r, const VrDeviceInfo &x) {
-	setField(r, "hResolution", Value::Int((long long)x.hResolution));
-	setField(r, "vResolution", Value::Int((long long)x.vResolution));
-	setField(r, "hScreenSize", Value::Float(x.hScreenSize));
-	setField(r, "vScreenSize", Value::Float(x.vScreenSize));
-	setField(r, "eyeToScreenDistance", Value::Float(x.eyeToScreenDistance));
-	setField(r, "lensSeparationDistance", Value::Float(x.lensSeparationDistance));
-	setField(r, "interpupillaryDistance", Value::Float(x.interpupillaryDistance));
-	setField(r, "lensDistortionValues", floats(x.lensDistortionValues, 4));
-	setField(r, "chromaAbCorrection", floats(x.chromaAbCorrection, 4));
+	setField(r, "h_resolution", Value::Int((long long)x.hResolution));
+	setField(r, "v_resolution", Value::Int((long long)x.vResolution));
+	setField(r, "h_screen_size", Value::Float(x.hScreenSize));
+	setField(r, "v_screen_size", Value::Float(x.vScreenSize));
+	setField(r, "eye_to_screen_distance", Value::Float(x.eyeToScreenDistance));
+	setField(r, "lens_separation_distance", Value::Float(x.lensSeparationDistance));
+	setField(r, "interpupillary_distance", Value::Float(x.interpupillaryDistance));
+	setField(r, "lens_distortion_values", floats(x.lensDistortionValues, 4));
+	setField(r, "chroma_ab_correction", floats(x.chromaAbCorrection, 4));
 }
 VrDeviceInfo VrDeviceInfo_in(const Value &v, const char *what, int l, int c) {
 	VrDeviceInfo x;
 	memset(&x, 0, sizeof x);
 	if (isA(v, VrDeviceInfo_cls)) {
-		x.hResolution = (int)num(fieldOf(v, "hResolution"), what, "hResolution", l, c);
-		x.vResolution = (int)num(fieldOf(v, "vResolution"), what, "vResolution", l, c);
-		x.hScreenSize = (float)num(fieldOf(v, "hScreenSize"), what, "hScreenSize", l, c);
-		x.vScreenSize = (float)num(fieldOf(v, "vScreenSize"), what, "vScreenSize", l, c);
-		x.eyeToScreenDistance = (float)num(fieldOf(v, "eyeToScreenDistance"), what, "eyeToScreenDistance", l, c);
-		x.lensSeparationDistance = (float)num(fieldOf(v, "lensSeparationDistance"), what, "lensSeparationDistance", l, c);
-		x.interpupillaryDistance = (float)num(fieldOf(v, "interpupillaryDistance"), what, "interpupillaryDistance", l, c);
-		numsInto(x.lensDistortionValues, 4, fieldOf(v, "lensDistortionValues"), what, "lensDistortionValues", l, c);
-		numsInto(x.chromaAbCorrection, 4, fieldOf(v, "chromaAbCorrection"), what, "chromaAbCorrection", l, c);
+		x.hResolution = (int)num(fieldOf(v, "h_resolution"), what, "h_resolution", l, c);
+		x.vResolution = (int)num(fieldOf(v, "v_resolution"), what, "v_resolution", l, c);
+		x.hScreenSize = (float)num(fieldOf(v, "h_screen_size"), what, "h_screen_size", l, c);
+		x.vScreenSize = (float)num(fieldOf(v, "v_screen_size"), what, "v_screen_size", l, c);
+		x.eyeToScreenDistance = (float)num(fieldOf(v, "eye_to_screen_distance"), what, "eye_to_screen_distance", l, c);
+		x.lensSeparationDistance = (float)num(fieldOf(v, "lens_separation_distance"), what, "lens_separation_distance", l, c);
+		x.interpupillaryDistance = (float)num(fieldOf(v, "interpupillary_distance"), what, "interpupillary_distance", l, c);
+		numsInto(x.lensDistortionValues, 4, fieldOf(v, "lens_distortion_values"), what, "lens_distortion_values", l, c);
+		numsInto(x.chromaAbCorrection, 4, fieldOf(v, "chroma_ab_correction"), what, "chroma_ab_correction", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 9)
-			throw ValueError(std::string(what) + ": a VrDeviceInfo as a list has 9 elements (hResolution, vResolution, hScreenSize, vScreenSize, eyeToScreenDistance, lensSeparationDistance, interpupillaryDistance, lensDistortionValues, chromaAbCorrection)", l, c);
+			throw ValueError(std::string(what) + ": a VrDeviceInfo as a list has 9 elements (h_resolution, v_resolution, h_screen_size, v_screen_size, eye_to_screen_distance, lens_separation_distance, interpupillary_distance, lens_distortion_values, chroma_ab_correction)", l, c);
 		x.hResolution = (int)num(e[0], what, "hResolution", l, c);
 		x.vResolution = (int)num(e[1], what, "vResolution", l, c);
 		x.hScreenSize = (float)num(e[2], what, "hScreenSize", l, c);
@@ -612,49 +650,49 @@ VrDeviceInfo VrDeviceInfo_in(const Value &v, const char *what, int l, int c) {
 		numsInto(x.chromaAbCorrection, 4, e[8], what, "chromaAbCorrection", l, c);
 		return x;
 	}
-	throw TypeError(std::string(what) + ": expected a VrDeviceInfo (or a list of hResolution, vResolution, hScreenSize, vScreenSize, eyeToScreenDistance, lensSeparationDistance, interpupillaryDistance, lensDistortionValues, chromaAbCorrection)", l, c);
+	throw TypeError(std::string(what) + ": expected a VrDeviceInfo (or a vector or list of h_resolution, v_resolution, h_screen_size, v_screen_size, eye_to_screen_distance, lens_separation_distance, interpupillary_distance, lens_distortion_values, chroma_ab_correction)", l, c);
 }
 
 Value VrStereoConfig_out(const VrStereoConfig &x) {
 	Value r = newObject(VrStereoConfig_cls);
 	setField(r, "projection", [&]{ std::vector<Value> xs; for (int i = 0; i < 2; i++) xs.push_back(Matrix_out(x.projection[i])); return Value::List(xs); }());
-	setField(r, "viewOffset", [&]{ std::vector<Value> xs; for (int i = 0; i < 2; i++) xs.push_back(Matrix_out(x.viewOffset[i])); return Value::List(xs); }());
-	setField(r, "leftLensCenter", floats(x.leftLensCenter, 2));
-	setField(r, "rightLensCenter", floats(x.rightLensCenter, 2));
-	setField(r, "leftScreenCenter", floats(x.leftScreenCenter, 2));
-	setField(r, "rightScreenCenter", floats(x.rightScreenCenter, 2));
+	setField(r, "view_offset", [&]{ std::vector<Value> xs; for (int i = 0; i < 2; i++) xs.push_back(Matrix_out(x.viewOffset[i])); return Value::List(xs); }());
+	setField(r, "left_lens_center", floats(x.leftLensCenter, 2));
+	setField(r, "right_lens_center", floats(x.rightLensCenter, 2));
+	setField(r, "left_screen_center", floats(x.leftScreenCenter, 2));
+	setField(r, "right_screen_center", floats(x.rightScreenCenter, 2));
 	setField(r, "scale", floats(x.scale, 2));
-	setField(r, "scaleIn", floats(x.scaleIn, 2));
+	setField(r, "scale_in", floats(x.scaleIn, 2));
 	return r;
 }
 void VrStereoConfig_back(const Value &r, const VrStereoConfig &x) {
 	setField(r, "projection", [&]{ std::vector<Value> xs; for (int i = 0; i < 2; i++) xs.push_back(Matrix_out(x.projection[i])); return Value::List(xs); }());
-	setField(r, "viewOffset", [&]{ std::vector<Value> xs; for (int i = 0; i < 2; i++) xs.push_back(Matrix_out(x.viewOffset[i])); return Value::List(xs); }());
-	setField(r, "leftLensCenter", floats(x.leftLensCenter, 2));
-	setField(r, "rightLensCenter", floats(x.rightLensCenter, 2));
-	setField(r, "leftScreenCenter", floats(x.leftScreenCenter, 2));
-	setField(r, "rightScreenCenter", floats(x.rightScreenCenter, 2));
+	setField(r, "view_offset", [&]{ std::vector<Value> xs; for (int i = 0; i < 2; i++) xs.push_back(Matrix_out(x.viewOffset[i])); return Value::List(xs); }());
+	setField(r, "left_lens_center", floats(x.leftLensCenter, 2));
+	setField(r, "right_lens_center", floats(x.rightLensCenter, 2));
+	setField(r, "left_screen_center", floats(x.leftScreenCenter, 2));
+	setField(r, "right_screen_center", floats(x.rightScreenCenter, 2));
 	setField(r, "scale", floats(x.scale, 2));
-	setField(r, "scaleIn", floats(x.scaleIn, 2));
+	setField(r, "scale_in", floats(x.scaleIn, 2));
 }
 VrStereoConfig VrStereoConfig_in(const Value &v, const char *what, int l, int c) {
 	VrStereoConfig x;
 	memset(&x, 0, sizeof x);
 	if (isA(v, VrStereoConfig_cls)) {
 		{ const auto &xs = listOf(fieldOf(v, "projection"), what, l, c); if (xs.size() != 2) throw ValueError(std::string(what) + ".projection needs 2 elements", l, c); for (int i = 0; i < 2; i++) x.projection[i] = Matrix_in(xs[i], what, l, c); }
-		{ const auto &xs = listOf(fieldOf(v, "viewOffset"), what, l, c); if (xs.size() != 2) throw ValueError(std::string(what) + ".viewOffset needs 2 elements", l, c); for (int i = 0; i < 2; i++) x.viewOffset[i] = Matrix_in(xs[i], what, l, c); }
-		numsInto(x.leftLensCenter, 2, fieldOf(v, "leftLensCenter"), what, "leftLensCenter", l, c);
-		numsInto(x.rightLensCenter, 2, fieldOf(v, "rightLensCenter"), what, "rightLensCenter", l, c);
-		numsInto(x.leftScreenCenter, 2, fieldOf(v, "leftScreenCenter"), what, "leftScreenCenter", l, c);
-		numsInto(x.rightScreenCenter, 2, fieldOf(v, "rightScreenCenter"), what, "rightScreenCenter", l, c);
+		{ const auto &xs = listOf(fieldOf(v, "view_offset"), what, l, c); if (xs.size() != 2) throw ValueError(std::string(what) + ".view_offset needs 2 elements", l, c); for (int i = 0; i < 2; i++) x.viewOffset[i] = Matrix_in(xs[i], what, l, c); }
+		numsInto(x.leftLensCenter, 2, fieldOf(v, "left_lens_center"), what, "left_lens_center", l, c);
+		numsInto(x.rightLensCenter, 2, fieldOf(v, "right_lens_center"), what, "right_lens_center", l, c);
+		numsInto(x.leftScreenCenter, 2, fieldOf(v, "left_screen_center"), what, "left_screen_center", l, c);
+		numsInto(x.rightScreenCenter, 2, fieldOf(v, "right_screen_center"), what, "right_screen_center", l, c);
 		numsInto(x.scale, 2, fieldOf(v, "scale"), what, "scale", l, c);
-		numsInto(x.scaleIn, 2, fieldOf(v, "scaleIn"), what, "scaleIn", l, c);
+		numsInto(x.scaleIn, 2, fieldOf(v, "scale_in"), what, "scale_in", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 8)
-			throw ValueError(std::string(what) + ": a VrStereoConfig as a list has 8 elements (projection, viewOffset, leftLensCenter, rightLensCenter, leftScreenCenter, rightScreenCenter, scale, scaleIn)", l, c);
+			throw ValueError(std::string(what) + ": a VrStereoConfig as a list has 8 elements (projection, view_offset, left_lens_center, right_lens_center, left_screen_center, right_screen_center, scale, scale_in)", l, c);
 		{ const auto &xs = listOf(e[0], what, l, c); if (xs.size() != 2) throw ValueError(std::string(what) + ".projection needs 2 elements", l, c); for (int i = 0; i < 2; i++) x.projection[i] = Matrix_in(xs[i], what, l, c); }
 		{ const auto &xs = listOf(e[1], what, l, c); if (xs.size() != 2) throw ValueError(std::string(what) + ".viewOffset needs 2 elements", l, c); for (int i = 0; i < 2; i++) x.viewOffset[i] = Matrix_in(xs[i], what, l, c); }
 		numsInto(x.leftLensCenter, 2, e[2], what, "leftLensCenter", l, c);
@@ -665,7 +703,7 @@ VrStereoConfig VrStereoConfig_in(const Value &v, const char *what, int l, int c)
 		numsInto(x.scaleIn, 2, e[7], what, "scaleIn", l, c);
 		return x;
 	}
-	throw TypeError(std::string(what) + ": expected a VrStereoConfig (or a list of projection, viewOffset, leftLensCenter, rightLensCenter, leftScreenCenter, rightScreenCenter, scale, scaleIn)", l, c);
+	throw TypeError(std::string(what) + ": expected a VrStereoConfig (or a vector or list of projection, view_offset, left_lens_center, right_lens_center, left_screen_center, right_screen_center, scale, scale_in)", l, c);
 }
 
 Value AutomationEvent_out(const AutomationEvent &x) {
@@ -689,7 +727,7 @@ AutomationEvent AutomationEvent_in(const Value &v, const char *what, int l, int 
 		numsInto(x.params, 4, fieldOf(v, "params"), what, "params", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 3)
 			throw ValueError(std::string(what) + ": a AutomationEvent as a list has 3 elements (frame, type, params)", l, c);
@@ -698,13 +736,14 @@ AutomationEvent AutomationEvent_in(const Value &v, const char *what, int l, int 
 		numsInto(x.params, 4, e[2], what, "params", l, c);
 		return x;
 	}
-	throw TypeError(std::string(what) + ": expected a AutomationEvent (or a list of frame, type, params)", l, c);
+	throw TypeError(std::string(what) + ": expected a AutomationEvent (or a vector or list of frame, type, params)", l, c);
 }
 
 void registerStructs(Module &m) {
 	{
-		Class &C = m.cls("Vector2", "Vector2, 2 components. A value: fields x, y; a list in this order is accepted wherever a Vector2 is asked.");
+		Class &C = m.cls("Vector2", "Vector2, 2 components. A value: fields x, y; a vector <...> or list in this order is accepted wherever a Vector2 is asked.");
 		Vector2_cls = &C;
+		addClass(&C);
 		C.ctor({{"x?", "float"}, {"y?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			Vector2 x;
 			memset(&x, 0, sizeof x);
@@ -715,8 +754,9 @@ void registerStructs(Module &m) {
 		});
 	}
 	{
-		Class &C = m.cls("Vector3", "Vector3, 3 components. A value: fields x, y, z; a list in this order is accepted wherever a Vector3 is asked.");
+		Class &C = m.cls("Vector3", "Vector3, 3 components. A value: fields x, y, z; a vector <...> or list in this order is accepted wherever a Vector3 is asked.");
 		Vector3_cls = &C;
+		addClass(&C);
 		C.ctor({{"x?", "float"}, {"y?", "float"}, {"z?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			Vector3 x;
 			memset(&x, 0, sizeof x);
@@ -728,8 +768,9 @@ void registerStructs(Module &m) {
 		});
 	}
 	{
-		Class &C = m.cls("Vector4", "Vector4, 4 components. A value: fields x, y, z, w; a list in this order is accepted wherever a Vector4 is asked.");
+		Class &C = m.cls("Vector4", "Vector4, 4 components. A value: fields x, y, z, w; a vector <...> or list in this order is accepted wherever a Vector4 is asked.");
 		Vector4_cls = &C;
+		addClass(&C);
 		C.ctor({{"x?", "float"}, {"y?", "float"}, {"z?", "float"}, {"w?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			Vector4 x;
 			memset(&x, 0, sizeof x);
@@ -742,8 +783,24 @@ void registerStructs(Module &m) {
 		});
 	}
 	{
-		Class &C = m.cls("Matrix", "Matrix, 4x4 components, column major, OpenGL style, right-handed. A value: fields m0, m4, m8, m12, m1, m5, m9, m13, m2, m6, m10, m14, m3, m7, m11, m15; a list in this order is accepted wherever a Matrix is asked.");
+		Class &C = m.cls("Quaternion", "Quaternion, 4 components (x, y, z, w). A value: fields x, y, z, w; a vector <...> or list in this order is accepted wherever a Quaternion is asked.");
+		Quaternion_cls = &C;
+		addClass(&C);
+		C.ctor({{"x?", "float"}, {"y?", "float"}, {"z?", "float"}, {"w?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+			Quaternion x;
+			memset(&x, 0, sizeof x);
+			if (a.has(0)) x.x = (float)num(a.v(0), "Quaternion", "x", a.line, a.col);
+			if (a.has(1)) x.y = (float)num(a.v(1), "Quaternion", "y", a.line, a.col);
+			if (a.has(2)) x.z = (float)num(a.v(2), "Quaternion", "z", a.line, a.col);
+			if (a.has(3)) x.w = (float)num(a.v(3), "Quaternion", "w", a.line, a.col);
+			Quaternion_back(a.all[0], x);
+			return nullptr;
+		});
+	}
+	{
+		Class &C = m.cls("Matrix", "Matrix, 4x4 components, column major, OpenGL style, right-handed. A value: fields m0, m4, m8, m12, m1, m5, m9, m13, m2, m6, m10, m14, m3, m7, m11, m15; a vector <...> or list in this order is accepted wherever a Matrix is asked.");
 		Matrix_cls = &C;
+		addClass(&C);
 		C.ctor({{"m0?", "float"}, {"m4?", "float"}, {"m8?", "float"}, {"m12?", "float"}, {"m1?", "float"}, {"m5?", "float"}, {"m9?", "float"}, {"m13?", "float"}, {"m2?", "float"}, {"m6?", "float"}, {"m10?", "float"}, {"m14?", "float"}, {"m3?", "float"}, {"m7?", "float"}, {"m11?", "float"}, {"m15?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			Matrix x;
 			memset(&x, 0, sizeof x);
@@ -768,8 +825,9 @@ void registerStructs(Module &m) {
 		});
 	}
 	{
-		Class &C = m.cls("Color", "Color, 4 components, R8G8B8A8 (32bit). A value: fields r, g, b, a; a list in this order is accepted wherever a Color is asked.");
+		Class &C = m.cls("Color", "Color, 4 components, R8G8B8A8 (32bit). A value: fields r, g, b, a; a vector <...> or list in this order is accepted wherever a Color is asked.");
 		Color_cls = &C;
+		addClass(&C);
 		C.ctor({{"r?", "int"}, {"g?", "int"}, {"b?", "int"}, {"a?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			Color x;
 			memset(&x, 0, sizeof x);
@@ -782,8 +840,9 @@ void registerStructs(Module &m) {
 		});
 	}
 	{
-		Class &C = m.cls("Rectangle", "Rectangle, 4 components. A value: fields x, y, width, height; a list in this order is accepted wherever a Rectangle is asked.");
+		Class &C = m.cls("Rectangle", "Rectangle, 4 components. A value: fields x, y, width, height; a vector <...> or list in this order is accepted wherever a Rectangle is asked.");
 		Rectangle_cls = &C;
+		addClass(&C);
 		C.ctor({{"x?", "float"}, {"y?", "float"}, {"width?", "float"}, {"height?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			Rectangle x;
 			memset(&x, 0, sizeof x);
@@ -796,9 +855,10 @@ void registerStructs(Module &m) {
 		});
 	}
 	{
-		Class &C = m.cls("NPatchInfo", "NPatchInfo, n-patch layout info. A value: fields source, left, top, right, bottom, layout; a list in this order is accepted wherever a NPatchInfo is asked.");
+		Class &C = m.cls("NPatchInfo", "NPatchInfo, n-patch layout info. A value: fields source, left, top, right, bottom, layout; a vector <...> or list in this order is accepted wherever a NPatchInfo is asked.");
 		NPatchInfo_cls = &C;
-		C.ctor({{"source?", "Rectangle | list"}, {"left?", "int"}, {"top?", "int"}, {"right?", "int"}, {"bottom?", "int"}, {"layout?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"source?", "Rectangle | vector | list"}, {"left?", "int"}, {"top?", "int"}, {"right?", "int"}, {"bottom?", "int"}, {"layout?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			NPatchInfo x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.source = Rectangle_in(a.v(0), "NPatchInfo", a.line, a.col);
@@ -812,9 +872,10 @@ void registerStructs(Module &m) {
 		});
 	}
 	{
-		Class &C = m.cls("Camera3D", "Camera, defines position/orientation in 3d space. A value: fields position, target, up, fovy, projection; a list in this order is accepted wherever a Camera3D is asked.");
+		Class &C = m.cls("Camera3D", "Camera, defines position/orientation in 3d space. A value: fields position, target, up, fovy, projection; a vector <...> or list in this order is accepted wherever a Camera3D is asked.");
 		Camera3D_cls = &C;
-		C.ctor({{"position?", "Vector3 | list"}, {"target?", "Vector3 | list"}, {"up?", "Vector3 | list"}, {"fovy?", "float"}, {"projection?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"position?", "Vector3 | vector | list"}, {"target?", "Vector3 | vector | list"}, {"up?", "Vector3 | vector | list"}, {"fovy?", "float"}, {"projection?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			Camera3D x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.position = Vector3_in(a.v(0), "Camera3D", a.line, a.col);
@@ -827,9 +888,10 @@ void registerStructs(Module &m) {
 		});
 	}
 	{
-		Class &C = m.cls("Camera2D", "Camera2D, defines position/orientation in 2d space. A value: fields offset, target, rotation, zoom; a list in this order is accepted wherever a Camera2D is asked.");
+		Class &C = m.cls("Camera2D", "Camera2D, defines position/orientation in 2d space. A value: fields offset, target, rotation, zoom; a vector <...> or list in this order is accepted wherever a Camera2D is asked.");
 		Camera2D_cls = &C;
-		C.ctor({{"offset?", "Vector2 | list"}, {"target?", "Vector2 | list"}, {"rotation?", "float"}, {"zoom?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"offset?", "Vector2 | vector | list"}, {"target?", "Vector2 | vector | list"}, {"rotation?", "float"}, {"zoom?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			Camera2D x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.offset = Vector2_in(a.v(0), "Camera2D", a.line, a.col);
@@ -841,9 +903,10 @@ void registerStructs(Module &m) {
 		});
 	}
 	{
-		Class &C = m.cls("Ray", "Ray, ray for raycasting. A value: fields position, direction; a list in this order is accepted wherever a Ray is asked.");
+		Class &C = m.cls("Ray", "Ray, ray for raycasting. A value: fields position, direction; a vector <...> or list in this order is accepted wherever a Ray is asked.");
 		Ray_cls = &C;
-		C.ctor({{"position?", "Vector3 | list"}, {"direction?", "Vector3 | list"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"position?", "Vector3 | vector | list"}, {"direction?", "Vector3 | vector | list"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			Ray x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.position = Vector3_in(a.v(0), "Ray", a.line, a.col);
@@ -853,9 +916,10 @@ void registerStructs(Module &m) {
 		});
 	}
 	{
-		Class &C = m.cls("RayCollision", "RayCollision, ray hit information. A value: fields hit, distance, point, normal; a list in this order is accepted wherever a RayCollision is asked.");
+		Class &C = m.cls("RayCollision", "RayCollision, ray hit information. A value: fields hit, distance, point, normal; a vector <...> or list in this order is accepted wherever a RayCollision is asked.");
 		RayCollision_cls = &C;
-		C.ctor({{"hit?", "bool"}, {"distance?", "float"}, {"point?", "Vector3 | list"}, {"normal?", "Vector3 | list"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"hit?", "bool"}, {"distance?", "float"}, {"point?", "Vector3 | vector | list"}, {"normal?", "Vector3 | vector | list"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			RayCollision x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.hit = truth(a.v(0), "RayCollision", "hit", a.line, a.col);
@@ -867,9 +931,10 @@ void registerStructs(Module &m) {
 		});
 	}
 	{
-		Class &C = m.cls("BoundingBox", "BoundingBox. A value: fields min, max; a list in this order is accepted wherever a BoundingBox is asked.");
+		Class &C = m.cls("BoundingBox", "BoundingBox. A value: fields min, max; a vector <...> or list in this order is accepted wherever a BoundingBox is asked.");
 		BoundingBox_cls = &C;
-		C.ctor({{"min?", "Vector3 | list"}, {"max?", "Vector3 | list"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"min?", "Vector3 | vector | list"}, {"max?", "Vector3 | vector | list"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			BoundingBox x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.min = Vector3_in(a.v(0), "BoundingBox", a.line, a.col);
@@ -879,21 +944,23 @@ void registerStructs(Module &m) {
 		});
 	}
 	{
-		Class &C = m.cls("Transform", "Transform, vertex transformation data. A value: fields translation, rotation, scale; a list in this order is accepted wherever a Transform is asked.");
+		Class &C = m.cls("Transform", "Transform, vertex transformation data. A value: fields translation, rotation, scale; a vector <...> or list in this order is accepted wherever a Transform is asked.");
 		Transform_cls = &C;
-		C.ctor({{"translation?", "Vector3 | list"}, {"rotation?", "Vector4 | list"}, {"scale?", "Vector3 | list"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"translation?", "Vector3 | vector | list"}, {"rotation?", "Quaternion | vector | list"}, {"scale?", "Vector3 | vector | list"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			Transform x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.translation = Vector3_in(a.v(0), "Transform", a.line, a.col);
-			if (a.has(1)) x.rotation = Vector4_in(a.v(1), "Transform", a.line, a.col);
+			if (a.has(1)) x.rotation = Quaternion_in(a.v(1), "Transform", a.line, a.col);
 			if (a.has(2)) x.scale = Vector3_in(a.v(2), "Transform", a.line, a.col);
 			Transform_back(a.all[0], x);
 			return nullptr;
 		});
 	}
 	{
-		Class &C = m.cls("BoneInfo", "Bone, skeletal animation bone. A value: fields name, parent; a list in this order is accepted wherever a BoneInfo is asked.");
+		Class &C = m.cls("BoneInfo", "Bone, skeletal animation bone. A value: fields name, parent; a vector <...> or list in this order is accepted wherever a BoneInfo is asked.");
 		BoneInfo_cls = &C;
+		addClass(&C);
 		C.ctor({{"name?", "str"}, {"parent?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			BoneInfo x;
 			memset(&x, 0, sizeof x);
@@ -904,9 +971,10 @@ void registerStructs(Module &m) {
 		});
 	}
 	{
-		Class &C = m.cls("VrDeviceInfo", "VrDeviceInfo, Head-Mounted-Display device parameters. A value: fields hResolution, vResolution, hScreenSize, vScreenSize, eyeToScreenDistance, lensSeparationDistance, interpupillaryDistance, lensDistortionValues, chromaAbCorrection; a list in this order is accepted wherever a VrDeviceInfo is asked.");
+		Class &C = m.cls("VrDeviceInfo", "VrDeviceInfo, Head-Mounted-Display device parameters. A value: fields h_resolution, v_resolution, h_screen_size, v_screen_size, eye_to_screen_distance, lens_separation_distance, interpupillary_distance, lens_distortion_values, chroma_ab_correction; a vector <...> or list in this order is accepted wherever a VrDeviceInfo is asked.");
 		VrDeviceInfo_cls = &C;
-		C.ctor({{"hResolution?", "int"}, {"vResolution?", "int"}, {"hScreenSize?", "float"}, {"vScreenSize?", "float"}, {"eyeToScreenDistance?", "float"}, {"lensSeparationDistance?", "float"}, {"interpupillaryDistance?", "float"}, {"lensDistortionValues?", "list"}, {"chromaAbCorrection?", "list"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"h_resolution?", "int"}, {"v_resolution?", "int"}, {"h_screen_size?", "float"}, {"v_screen_size?", "float"}, {"eye_to_screen_distance?", "float"}, {"lens_separation_distance?", "float"}, {"interpupillary_distance?", "float"}, {"lens_distortion_values?", "list"}, {"chroma_ab_correction?", "list"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			VrDeviceInfo x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.hResolution = (int)num(a.v(0), "VrDeviceInfo", "hResolution", a.line, a.col);
@@ -923,9 +991,10 @@ void registerStructs(Module &m) {
 		});
 	}
 	{
-		Class &C = m.cls("VrStereoConfig", "VrStereoConfig, VR stereo rendering configuration for simulator. A value: fields projection, viewOffset, leftLensCenter, rightLensCenter, leftScreenCenter, rightScreenCenter, scale, scaleIn; a list in this order is accepted wherever a VrStereoConfig is asked.");
+		Class &C = m.cls("VrStereoConfig", "VrStereoConfig, VR stereo rendering configuration for simulator. A value: fields projection, view_offset, left_lens_center, right_lens_center, left_screen_center, right_screen_center, scale, scale_in; a vector <...> or list in this order is accepted wherever a VrStereoConfig is asked.");
 		VrStereoConfig_cls = &C;
-		C.ctor({{"projection?", "list"}, {"viewOffset?", "list"}, {"leftLensCenter?", "list"}, {"rightLensCenter?", "list"}, {"leftScreenCenter?", "list"}, {"rightScreenCenter?", "list"}, {"scale?", "list"}, {"scaleIn?", "list"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"projection?", "list"}, {"view_offset?", "list"}, {"left_lens_center?", "list"}, {"right_lens_center?", "list"}, {"left_screen_center?", "list"}, {"right_screen_center?", "list"}, {"scale?", "list"}, {"scale_in?", "list"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			VrStereoConfig x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) { const auto &xs = listOf(a.v(0), "VrStereoConfig", a.line, a.col); if (xs.size() != 2) throw ValueError(std::string("VrStereoConfig") + ".projection needs 2 elements", a.line, a.col); for (int i = 0; i < 2; i++) x.projection[i] = Matrix_in(xs[i], "VrStereoConfig", a.line, a.col); }
@@ -941,8 +1010,9 @@ void registerStructs(Module &m) {
 		});
 	}
 	{
-		Class &C = m.cls("AutomationEvent", "Automation event. A value: fields frame, type, params; a list in this order is accepted wherever a AutomationEvent is asked.");
+		Class &C = m.cls("AutomationEvent", "Automation event. A value: fields frame, type, params; a vector <...> or list in this order is accepted wherever a AutomationEvent is asked.");
 		AutomationEvent_cls = &C;
+		addClass(&C);
 		C.ctor({{"frame?", "int"}, {"type?", "int"}, {"params?", "list"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			AutomationEvent x;
 			memset(&x, 0, sizeof x);

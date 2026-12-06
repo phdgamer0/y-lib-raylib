@@ -60,6 +60,54 @@ static void printers(Module &) {
 	});
 	Matrix_cls->method("__times__", {{"other", "Matrix | list"}}, "Matrix", "Matrix product (MatrixMultiply(self, other)).", [](Args &a) { return Matrix_out(MatrixMultiply(Matrix_in(a.all[0], "Matrix", a.line, a.col), Matrix_in(a.v(0), "other", a.line, a.col))); });
 }
+// === compares two value objects field by field (a vector or list of the same numbers counts as equal)
+template <class T> static void eq(Class *c, T (*in)(const Value &, const char *, int, int)) {
+	c->method("__equals__", {{"other", "any"}}, "bool", "Equal field by field.", [c, in](Args &a) {
+		const Value &o = a.v(0);
+		if (!(isA(o, c) || o.type == ValueType::LIST || o.type == ValueType::VECTOR || o.type == ValueType::TUPLE))
+			return Value::Bool(false);
+		try {
+			T x = in(a.all[0], c->name().c_str(), a.line, a.col), y = in(o, c->name().c_str(), a.line, a.col);
+			return Value::Bool(memcmp(&x, &y, sizeof x) == 0);
+		} catch (...) {
+			return Value::Bool(false);
+		}
+	});
+}
+static void quaternionOps() {
+	Class *Q = Quaternion_cls;
+	auto in = [](Args &a, const Value &v) { return Quaternion_in(v, "Quaternion", a.line, a.col); };
+	Q->method("__plus__", {{"other", "Quaternion | Vector4 | vector | list | float"}}, "Quaternion", "Component-wise sum (or plus a number).", [in](Args &a) {
+		Quaternion q = in(a, a.all[0]);
+		const Value &o = a.v(0);
+		return Quaternion_out(o.type == ValueType::INT || o.type == ValueType::FLOAT ? QuaternionAddValue(q, (float)num(o, "Quaternion", "", a.line, a.col)) : QuaternionAdd(q, in(a, o)));
+	});
+	Q->method("__minus__", {{"other", "Quaternion | Vector4 | vector | list | float"}}, "Quaternion", "Component-wise difference (or minus a number).", [in](Args &a) {
+		Quaternion q = in(a, a.all[0]);
+		const Value &o = a.v(0);
+		return Quaternion_out(o.type == ValueType::INT || o.type == ValueType::FLOAT ? QuaternionSubtractValue(q, (float)num(o, "Quaternion", "", a.line, a.col)) : QuaternionSubtract(q, in(a, o)));
+	});
+	Q->method("__times__", {{"other", "Quaternion | Vector4 | vector | list | float"}}, "Quaternion", "The Hamilton product with another quaternion (rotations combined), or scaled by a number.", [in](Args &a) {
+		Quaternion q = in(a, a.all[0]);
+		const Value &o = a.v(0);
+		return Quaternion_out(o.type == ValueType::INT || o.type == ValueType::FLOAT ? QuaternionScale(q, (float)num(o, "Quaternion", "", a.line, a.col)) : QuaternionMultiply(q, in(a, o)));
+	});
+	Q->method("__negative__", {}, "Quaternion", "The inverse rotation.", [in](Args &a) { return Quaternion_out(QuaternionInvert(in(a, a.all[0]))); });
+	Q->method("__to_string__", {}, "str", "Quaternion(x, y, z, w)", [in](Args &a) {
+		Quaternion q = in(a, a.all[0]);
+		return Value::String("Quaternion(" + fmt(q.x) + ", " + fmt(q.y) + ", " + fmt(q.z) + ", " + fmt(q.w) + ")");
+	});
+}
+static void equality(Module &) {
+	quaternionOps();
+	eq(Vector2_cls, Vector2_in);
+	eq(Vector3_cls, Vector3_in);
+	eq(Vector4_cls, Vector4_in);
+	eq(Quaternion_cls, Quaternion_in);
+	eq(Matrix_cls, Matrix_in);
+	eq(Color_cls, Color_in);
+	eq(Rectangle_cls, Rectangle_in);
+}
 } // namespace yray
 
 extern "C" void YlangLoadModule(std::shared_ptr<Env> env, const std::vector<std::string> &symbols) {
@@ -67,6 +115,7 @@ extern "C" void YlangLoadModule(std::shared_ptr<Env> env, const std::vector<std:
 	ymmlib::Module m(env, symbols, "Raylib", "raylib 6.2 for y--, with raymath, rlgl and raygui 5.0, under raylib's own names. Structs like Vector2 and Color are objects with fields; resources like Texture and Sound are objects that unload themselves when the last reference goes. A Window object opens the window and every GPU object keeps it open; the audio device opens with the first audio object.");
 	registerStructs(m);
 	registerResources(m);
+	registerObjects(m);
 	registerConstants(m);
 	registerGenerated0(m);
 	registerGenerated1(m);
@@ -76,6 +125,7 @@ extern "C" void YlangLoadModule(std::shared_ptr<Env> env, const std::vector<std:
 	vectorOps<Vector2>(*Vector2_cls, "Vector2", Vector2_in, Vector2_out, Vector2Add, Vector2Subtract, Vector2Multiply, Vector2Divide, Vector2Scale, Vector2Negate);
 	vectorOps<Vector3>(*Vector3_cls, "Vector3", Vector3_in, Vector3_out, Vector3Add, Vector3Subtract, Vector3Multiply, Vector3Divide, Vector3Scale, Vector3Negate);
 	vectorOps<Vector4>(*Vector4_cls, "Vector4", Vector4_in, Vector4_out, v4add, v4sub, v4mul, v4div, v4scale, v4neg);
+	equality(m);
 	printers(m);
 	// the C aliases: the same classes under raylib's other names
 	auto alias = [&](const char *name, Class *cls, const char *doc) {
@@ -84,7 +134,6 @@ extern "C" void YlangLoadModule(std::shared_ptr<Env> env, const std::vector<std:
 		v.ref = cls->klass;
 		m.value(name, v, "class", doc);
 	};
-	alias("Quaternion", Vector4_cls, "Quaternion is Vector4");
 	alias("Texture2D", Texture_cls, "Texture2D is Texture");
 	alias("TextureCubemap", Texture_cls, "TextureCubemap is Texture");
 	alias("RenderTexture2D", RenderTexture_cls, "RenderTexture2D is RenderTexture");

@@ -4,195 +4,195 @@
 
 namespace yray {
 void registerGenerated1(Module &m) {
-	m.fn("DrawRectangleRoundedLinesEx", {{"rec", "Rectangle | list"}, {"roundness", "float"}, {"segments", "int"}, {"thick", "float"}, {"color", "Color | list"}}, "None", "Draw rectangle lines with rounded edges outline and line thickness", [](Args &a) -> Value {
-		needWindow("DrawRectangleRoundedLinesEx", a.line, a.col);
+	bindAs(m, "DrawRectangleRoundedLinesEx", {{"rec", "Rectangle | vector | list"}, {"roundness", "float"}, {"segments", "int"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw rectangle lines with rounded edges outline and line thickness", [](Args &a) -> Value {
+		needWindow("Window.draw_rectangle_rounded_lines_ex", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "rec", a.line, a.col);
 		Color p4 = Color_in(a.v(4), "color", a.line, a.col);
 		::DrawRectangleRoundedLinesEx(p0, (float)a.f(1), (int)a.i(2), (float)a.f(3), p4);
 		return Value::None();
 	});
-	m.fn("DrawPoly", {{"center", "Vector2 | list"}, {"sides", "int"}, {"radius", "float"}, {"rotation", "float"}, {"color", "Color | list"}}, "None", "Draw a polygon of n sides", [](Args &a) -> Value {
-		needWindow("DrawPoly", a.line, a.col);
+	bindAs(m, "DrawPoly", {{"center", "Vector2 | vector | list"}, {"sides", "int"}, {"radius", "float"}, {"rotation", "float"}, {"color", "Color | vector | list"}}, "None", "Draw a polygon of n sides", [](Args &a) -> Value {
+		needWindow("Window.draw_poly", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "center", a.line, a.col);
 		Color p4 = Color_in(a.v(4), "color", a.line, a.col);
 		::DrawPoly(p0, (int)a.i(1), (float)a.f(2), (float)a.f(3), p4);
 		return Value::None();
 	});
-	m.fn("DrawPolyLines", {{"center", "Vector2 | list"}, {"sides", "int"}, {"radius", "float"}, {"rotation", "float"}, {"color", "Color | list"}}, "None", "Draw a polygon outline of n sides", [](Args &a) -> Value {
-		needWindow("DrawPolyLines", a.line, a.col);
+	bindAs(m, "DrawPolyLines", {{"center", "Vector2 | vector | list"}, {"sides", "int"}, {"radius", "float"}, {"rotation", "float"}, {"color", "Color | vector | list"}}, "None", "Draw a polygon outline of n sides", [](Args &a) -> Value {
+		needWindow("Window.draw_poly_lines", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "center", a.line, a.col);
 		Color p4 = Color_in(a.v(4), "color", a.line, a.col);
 		::DrawPolyLines(p0, (int)a.i(1), (float)a.f(2), (float)a.f(3), p4);
 		return Value::None();
 	});
-	m.fn("DrawPolyLinesEx", {{"center", "Vector2 | list"}, {"sides", "int"}, {"radius", "float"}, {"rotation", "float"}, {"thick", "float"}, {"color", "Color | list"}}, "None", "Draw a polygon outline of n sides with line thickness", [](Args &a) -> Value {
-		needWindow("DrawPolyLinesEx", a.line, a.col);
+	bindAs(m, "DrawPolyLinesEx", {{"center", "Vector2 | vector | list"}, {"sides", "int"}, {"radius", "float"}, {"rotation", "float"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw a polygon outline of n sides with line thickness", [](Args &a) -> Value {
+		needWindow("Window.draw_poly_lines_ex", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "center", a.line, a.col);
 		Color p5 = Color_in(a.v(5), "color", a.line, a.col);
 		::DrawPolyLinesEx(p0, (int)a.i(1), (float)a.f(2), (float)a.f(3), (float)a.f(4), p5);
 		return Value::None();
 	});
-	m.fn("DrawCircle", {{"centerX", "int"}, {"centerY", "int"}, {"radius", "float"}, {"color", "Color | list"}}, "None", "Draw a color-filled circle", [](Args &a) -> Value {
-		needWindow("DrawCircle", a.line, a.col);
+	bindAs(m, "DrawCircle", {{"centerX", "int"}, {"centerY", "int"}, {"radius", "float"}, {"color", "Color | vector | list"}}, "None", "Draw a color-filled circle", [](Args &a) -> Value {
+		needWindow("Window.draw_circle", a.line, a.col);
 		Color p3 = Color_in(a.v(3), "color", a.line, a.col);
 		::DrawCircle((int)a.i(0), (int)a.i(1), (float)a.f(2), p3);
 		return Value::None();
 	});
-	m.fn("DrawCircleV", {{"center", "Vector2 | list"}, {"radius", "float"}, {"color", "Color | list"}}, "None", "Draw a color-filled circle (Vector version)", [](Args &a) -> Value {
-		needWindow("DrawCircleV", a.line, a.col);
+	bindAs(m, "DrawCircleV", {{"center", "Vector2 | vector | list"}, {"radius", "float"}, {"color", "Color | vector | list"}}, "None", "Draw a color-filled circle (Vector version)", [](Args &a) -> Value {
+		needWindow("Window.draw_circle_v", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "center", a.line, a.col);
 		Color p2 = Color_in(a.v(2), "color", a.line, a.col);
 		::DrawCircleV(p0, (float)a.f(1), p2);
 		return Value::None();
 	});
-	m.fn("DrawCircleGradient", {{"center", "Vector2 | list"}, {"radius", "float"}, {"inner", "Color | list"}, {"outer", "Color | list"}}, "None", "Draw a gradient-filled circle", [](Args &a) -> Value {
-		needWindow("DrawCircleGradient", a.line, a.col);
+	bindAs(m, "DrawCircleGradient", {{"center", "Vector2 | vector | list"}, {"radius", "float"}, {"inner", "Color | vector | list"}, {"outer", "Color | vector | list"}}, "None", "Draw a gradient-filled circle", [](Args &a) -> Value {
+		needWindow("Window.draw_circle_gradient", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "center", a.line, a.col);
 		Color p2 = Color_in(a.v(2), "inner", a.line, a.col);
 		Color p3 = Color_in(a.v(3), "outer", a.line, a.col);
 		::DrawCircleGradient(p0, (float)a.f(1), p2, p3);
 		return Value::None();
 	});
-	m.fn("DrawCircleSector", {{"center", "Vector2 | list"}, {"radius", "float"}, {"startAngle", "float"}, {"endAngle", "float"}, {"segments", "int"}, {"color", "Color | list"}}, "None", "Draw a piece of a circle", [](Args &a) -> Value {
-		needWindow("DrawCircleSector", a.line, a.col);
+	bindAs(m, "DrawCircleSector", {{"center", "Vector2 | vector | list"}, {"radius", "float"}, {"startAngle", "float"}, {"endAngle", "float"}, {"segments", "int"}, {"color", "Color | vector | list"}}, "None", "Draw a piece of a circle", [](Args &a) -> Value {
+		needWindow("Window.draw_circle_sector", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "center", a.line, a.col);
 		Color p5 = Color_in(a.v(5), "color", a.line, a.col);
 		::DrawCircleSector(p0, (float)a.f(1), (float)a.f(2), (float)a.f(3), (int)a.i(4), p5);
 		return Value::None();
 	});
-	m.fn("DrawCircleSectorLines", {{"center", "Vector2 | list"}, {"radius", "float"}, {"startAngle", "float"}, {"endAngle", "float"}, {"segments", "int"}, {"color", "Color | list"}}, "None", "Draw circle sector outline", [](Args &a) -> Value {
-		needWindow("DrawCircleSectorLines", a.line, a.col);
+	bindAs(m, "DrawCircleSectorLines", {{"center", "Vector2 | vector | list"}, {"radius", "float"}, {"startAngle", "float"}, {"endAngle", "float"}, {"segments", "int"}, {"color", "Color | vector | list"}}, "None", "Draw circle sector outline", [](Args &a) -> Value {
+		needWindow("Window.draw_circle_sector_lines", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "center", a.line, a.col);
 		Color p5 = Color_in(a.v(5), "color", a.line, a.col);
 		::DrawCircleSectorLines(p0, (float)a.f(1), (float)a.f(2), (float)a.f(3), (int)a.i(4), p5);
 		return Value::None();
 	});
-	m.fn("DrawCircleSectorLinesEx", {{"center", "Vector2 | list"}, {"radius", "float"}, {"startAngle", "float"}, {"endAngle", "float"}, {"segments", "int"}, {"thick", "float"}, {"color", "Color | list"}}, "None", "Draw circle sector outline with thickness", [](Args &a) -> Value {
-		needWindow("DrawCircleSectorLinesEx", a.line, a.col);
+	bindAs(m, "DrawCircleSectorLinesEx", {{"center", "Vector2 | vector | list"}, {"radius", "float"}, {"startAngle", "float"}, {"endAngle", "float"}, {"segments", "int"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw circle sector outline with thickness", [](Args &a) -> Value {
+		needWindow("Window.draw_circle_sector_lines_ex", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "center", a.line, a.col);
 		Color p6 = Color_in(a.v(6), "color", a.line, a.col);
 		::DrawCircleSectorLinesEx(p0, (float)a.f(1), (float)a.f(2), (float)a.f(3), (int)a.i(4), (float)a.f(5), p6);
 		return Value::None();
 	});
-	m.fn("DrawCircleLines", {{"centerX", "int"}, {"centerY", "int"}, {"radius", "float"}, {"color", "Color | list"}}, "None", "Draw circle outline", [](Args &a) -> Value {
-		needWindow("DrawCircleLines", a.line, a.col);
+	bindAs(m, "DrawCircleLines", {{"centerX", "int"}, {"centerY", "int"}, {"radius", "float"}, {"color", "Color | vector | list"}}, "None", "Draw circle outline", [](Args &a) -> Value {
+		needWindow("Window.draw_circle_lines", a.line, a.col);
 		Color p3 = Color_in(a.v(3), "color", a.line, a.col);
 		::DrawCircleLines((int)a.i(0), (int)a.i(1), (float)a.f(2), p3);
 		return Value::None();
 	});
-	m.fn("DrawCircleLinesV", {{"center", "Vector2 | list"}, {"radius", "float"}, {"color", "Color | list"}}, "None", "Draw circle outline (Vector version)", [](Args &a) -> Value {
-		needWindow("DrawCircleLinesV", a.line, a.col);
+	bindAs(m, "DrawCircleLinesV", {{"center", "Vector2 | vector | list"}, {"radius", "float"}, {"color", "Color | vector | list"}}, "None", "Draw circle outline (Vector version)", [](Args &a) -> Value {
+		needWindow("Window.draw_circle_lines_v", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "center", a.line, a.col);
 		Color p2 = Color_in(a.v(2), "color", a.line, a.col);
 		::DrawCircleLinesV(p0, (float)a.f(1), p2);
 		return Value::None();
 	});
-	m.fn("DrawCircleLinesEx", {{"center", "Vector2 | list"}, {"radius", "float"}, {"thick", "float"}, {"color", "Color | list"}}, "None", "Draw circle outline with line thickness", [](Args &a) -> Value {
-		needWindow("DrawCircleLinesEx", a.line, a.col);
+	bindAs(m, "DrawCircleLinesEx", {{"center", "Vector2 | vector | list"}, {"radius", "float"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw circle outline with line thickness", [](Args &a) -> Value {
+		needWindow("Window.draw_circle_lines_ex", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "center", a.line, a.col);
 		Color p3 = Color_in(a.v(3), "color", a.line, a.col);
 		::DrawCircleLinesEx(p0, (float)a.f(1), (float)a.f(2), p3);
 		return Value::None();
 	});
-	m.fn("DrawEllipse", {{"centerX", "int"}, {"centerY", "int"}, {"radiusH", "float"}, {"radiusV", "float"}, {"color", "Color | list"}}, "None", "Draw ellipse", [](Args &a) -> Value {
-		needWindow("DrawEllipse", a.line, a.col);
+	bindAs(m, "DrawEllipse", {{"centerX", "int"}, {"centerY", "int"}, {"radiusH", "float"}, {"radiusV", "float"}, {"color", "Color | vector | list"}}, "None", "Draw ellipse", [](Args &a) -> Value {
+		needWindow("Window.draw_ellipse", a.line, a.col);
 		Color p4 = Color_in(a.v(4), "color", a.line, a.col);
 		::DrawEllipse((int)a.i(0), (int)a.i(1), (float)a.f(2), (float)a.f(3), p4);
 		return Value::None();
 	});
-	m.fn("DrawEllipseV", {{"center", "Vector2 | list"}, {"radiusH", "float"}, {"radiusV", "float"}, {"color", "Color | list"}}, "None", "Draw ellipse (Vector version)", [](Args &a) -> Value {
-		needWindow("DrawEllipseV", a.line, a.col);
+	bindAs(m, "DrawEllipseV", {{"center", "Vector2 | vector | list"}, {"radiusH", "float"}, {"radiusV", "float"}, {"color", "Color | vector | list"}}, "None", "Draw ellipse (Vector version)", [](Args &a) -> Value {
+		needWindow("Window.draw_ellipse_v", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "center", a.line, a.col);
 		Color p3 = Color_in(a.v(3), "color", a.line, a.col);
 		::DrawEllipseV(p0, (float)a.f(1), (float)a.f(2), p3);
 		return Value::None();
 	});
-	m.fn("DrawEllipseLines", {{"centerX", "int"}, {"centerY", "int"}, {"radiusH", "float"}, {"radiusV", "float"}, {"color", "Color | list"}}, "None", "Draw ellipse outline", [](Args &a) -> Value {
-		needWindow("DrawEllipseLines", a.line, a.col);
+	bindAs(m, "DrawEllipseLines", {{"centerX", "int"}, {"centerY", "int"}, {"radiusH", "float"}, {"radiusV", "float"}, {"color", "Color | vector | list"}}, "None", "Draw ellipse outline", [](Args &a) -> Value {
+		needWindow("Window.draw_ellipse_lines", a.line, a.col);
 		Color p4 = Color_in(a.v(4), "color", a.line, a.col);
 		::DrawEllipseLines((int)a.i(0), (int)a.i(1), (float)a.f(2), (float)a.f(3), p4);
 		return Value::None();
 	});
-	m.fn("DrawEllipseLinesV", {{"center", "Vector2 | list"}, {"radiusH", "float"}, {"radiusV", "float"}, {"color", "Color | list"}}, "None", "Draw ellipse outline (Vector version)", [](Args &a) -> Value {
-		needWindow("DrawEllipseLinesV", a.line, a.col);
+	bindAs(m, "DrawEllipseLinesV", {{"center", "Vector2 | vector | list"}, {"radiusH", "float"}, {"radiusV", "float"}, {"color", "Color | vector | list"}}, "None", "Draw ellipse outline (Vector version)", [](Args &a) -> Value {
+		needWindow("Window.draw_ellipse_lines_v", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "center", a.line, a.col);
 		Color p3 = Color_in(a.v(3), "color", a.line, a.col);
 		::DrawEllipseLinesV(p0, (float)a.f(1), (float)a.f(2), p3);
 		return Value::None();
 	});
-	m.fn("DrawEllipseLinesEx", {{"center", "Vector2 | list"}, {"radiusH", "float"}, {"radiusV", "float"}, {"thick", "float"}, {"color", "Color | list"}}, "None", "Draw ellipse outline with line thickness", [](Args &a) -> Value {
-		needWindow("DrawEllipseLinesEx", a.line, a.col);
+	bindAs(m, "DrawEllipseLinesEx", {{"center", "Vector2 | vector | list"}, {"radiusH", "float"}, {"radiusV", "float"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw ellipse outline with line thickness", [](Args &a) -> Value {
+		needWindow("Window.draw_ellipse_lines_ex", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "center", a.line, a.col);
 		Color p4 = Color_in(a.v(4), "color", a.line, a.col);
 		::DrawEllipseLinesEx(p0, (float)a.f(1), (float)a.f(2), (float)a.f(3), p4);
 		return Value::None();
 	});
-	m.fn("DrawRing", {{"center", "Vector2 | list"}, {"innerRadius", "float"}, {"outerRadius", "float"}, {"startAngle", "float"}, {"endAngle", "float"}, {"segments", "int"}, {"color", "Color | list"}}, "None", "Draw ring", [](Args &a) -> Value {
-		needWindow("DrawRing", a.line, a.col);
+	bindAs(m, "DrawRing", {{"center", "Vector2 | vector | list"}, {"innerRadius", "float"}, {"outerRadius", "float"}, {"startAngle", "float"}, {"endAngle", "float"}, {"segments", "int"}, {"color", "Color | vector | list"}}, "None", "Draw ring", [](Args &a) -> Value {
+		needWindow("Window.draw_ring", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "center", a.line, a.col);
 		Color p6 = Color_in(a.v(6), "color", a.line, a.col);
 		::DrawRing(p0, (float)a.f(1), (float)a.f(2), (float)a.f(3), (float)a.f(4), (int)a.i(5), p6);
 		return Value::None();
 	});
-	m.fn("DrawRingLines", {{"center", "Vector2 | list"}, {"innerRadius", "float"}, {"outerRadius", "float"}, {"startAngle", "float"}, {"endAngle", "float"}, {"segments", "int"}, {"color", "Color | list"}}, "None", "Draw ring outline", [](Args &a) -> Value {
-		needWindow("DrawRingLines", a.line, a.col);
+	bindAs(m, "DrawRingLines", {{"center", "Vector2 | vector | list"}, {"innerRadius", "float"}, {"outerRadius", "float"}, {"startAngle", "float"}, {"endAngle", "float"}, {"segments", "int"}, {"color", "Color | vector | list"}}, "None", "Draw ring outline", [](Args &a) -> Value {
+		needWindow("Window.draw_ring_lines", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "center", a.line, a.col);
 		Color p6 = Color_in(a.v(6), "color", a.line, a.col);
 		::DrawRingLines(p0, (float)a.f(1), (float)a.f(2), (float)a.f(3), (float)a.f(4), (int)a.i(5), p6);
 		return Value::None();
 	});
-	m.fn("DrawRingLinesEx", {{"center", "Vector2 | list"}, {"innerRadius", "float"}, {"outerRadius", "float"}, {"startAngle", "float"}, {"endAngle", "float"}, {"segments", "int"}, {"thick", "float"}, {"color", "Color | list"}}, "None", "Draw ring outline with line thickness", [](Args &a) -> Value {
-		needWindow("DrawRingLinesEx", a.line, a.col);
+	bindAs(m, "DrawRingLinesEx", {{"center", "Vector2 | vector | list"}, {"innerRadius", "float"}, {"outerRadius", "float"}, {"startAngle", "float"}, {"endAngle", "float"}, {"segments", "int"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw ring outline with line thickness", [](Args &a) -> Value {
+		needWindow("Window.draw_ring_lines_ex", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "center", a.line, a.col);
 		Color p7 = Color_in(a.v(7), "color", a.line, a.col);
 		::DrawRingLinesEx(p0, (float)a.f(1), (float)a.f(2), (float)a.f(3), (float)a.f(4), (int)a.i(5), (float)a.f(6), p7);
 		return Value::None();
 	});
-	m.fn("DrawSplineLinear", {{"points", "list[Vector2] | list"}, {"thick", "float"}, {"color", "Color | list"}}, "None", "Draw spline: Linear, minimum 2 points", [](Args &a) -> Value {
-		needWindow("DrawSplineLinear", a.line, a.col);
+	bindAs(m, "DrawSplineLinear", {{"points", "list"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw spline: Linear, minimum 2 points", [](Args &a) -> Value {
+		needWindow("Window.draw_spline_linear", a.line, a.col);
 		std::vector<Vector2> p0; for (const auto &e : listOf(a.v(0), "points", a.line, a.col)) p0.push_back(Vector2_in(e, "points", a.line, a.col));
 		Color p3 = Color_in(a.v(2), "color", a.line, a.col);
 		::DrawSplineLinear(p0.data(), (int)p0.size(), (float)a.f(1), p3);
 		return Value::None();
 	});
-	m.fn("DrawSplineBasis", {{"points", "list[Vector2] | list"}, {"thick", "float"}, {"color", "Color | list"}}, "None", "Draw spline: B-Spline, minimum 4 points", [](Args &a) -> Value {
-		needWindow("DrawSplineBasis", a.line, a.col);
+	bindAs(m, "DrawSplineBasis", {{"points", "list"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw spline: B-Spline, minimum 4 points", [](Args &a) -> Value {
+		needWindow("Window.draw_spline_basis", a.line, a.col);
 		std::vector<Vector2> p0; for (const auto &e : listOf(a.v(0), "points", a.line, a.col)) p0.push_back(Vector2_in(e, "points", a.line, a.col));
 		Color p3 = Color_in(a.v(2), "color", a.line, a.col);
 		::DrawSplineBasis(p0.data(), (int)p0.size(), (float)a.f(1), p3);
 		return Value::None();
 	});
-	m.fn("DrawSplineCatmullRom", {{"points", "list[Vector2] | list"}, {"thick", "float"}, {"color", "Color | list"}}, "None", "Draw spline: Catmull-Rom, minimum 4 points", [](Args &a) -> Value {
-		needWindow("DrawSplineCatmullRom", a.line, a.col);
+	bindAs(m, "DrawSplineCatmullRom", {{"points", "list"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw spline: Catmull-Rom, minimum 4 points", [](Args &a) -> Value {
+		needWindow("Window.draw_spline_catmull_rom", a.line, a.col);
 		std::vector<Vector2> p0; for (const auto &e : listOf(a.v(0), "points", a.line, a.col)) p0.push_back(Vector2_in(e, "points", a.line, a.col));
 		Color p3 = Color_in(a.v(2), "color", a.line, a.col);
 		::DrawSplineCatmullRom(p0.data(), (int)p0.size(), (float)a.f(1), p3);
 		return Value::None();
 	});
-	m.fn("DrawSplineBezierQuadratic", {{"points", "list[Vector2] | list"}, {"thick", "float"}, {"color", "Color | list"}}, "None", "Draw spline: Quadratic Bezier, minimum 3 points (1 control point): [p1, c2, p3, c4...]", [](Args &a) -> Value {
-		needWindow("DrawSplineBezierQuadratic", a.line, a.col);
+	bindAs(m, "DrawSplineBezierQuadratic", {{"points", "list"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw spline: Quadratic Bezier, minimum 3 points (1 control point): [p1, c2, p3, c4...]", [](Args &a) -> Value {
+		needWindow("Window.draw_spline_bezier_quadratic", a.line, a.col);
 		std::vector<Vector2> p0; for (const auto &e : listOf(a.v(0), "points", a.line, a.col)) p0.push_back(Vector2_in(e, "points", a.line, a.col));
 		Color p3 = Color_in(a.v(2), "color", a.line, a.col);
 		::DrawSplineBezierQuadratic(p0.data(), (int)p0.size(), (float)a.f(1), p3);
 		return Value::None();
 	});
-	m.fn("DrawSplineBezierCubic", {{"points", "list[Vector2] | list"}, {"thick", "float"}, {"color", "Color | list"}}, "None", "Draw spline: Cubic Bezier, minimum 4 points (2 control points): [p1, c2, c3, p4, c5, c6...]", [](Args &a) -> Value {
-		needWindow("DrawSplineBezierCubic", a.line, a.col);
+	bindAs(m, "DrawSplineBezierCubic", {{"points", "list"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw spline: Cubic Bezier, minimum 4 points (2 control points): [p1, c2, c3, p4, c5, c6...]", [](Args &a) -> Value {
+		needWindow("Window.draw_spline_bezier_cubic", a.line, a.col);
 		std::vector<Vector2> p0; for (const auto &e : listOf(a.v(0), "points", a.line, a.col)) p0.push_back(Vector2_in(e, "points", a.line, a.col));
 		Color p3 = Color_in(a.v(2), "color", a.line, a.col);
 		::DrawSplineBezierCubic(p0.data(), (int)p0.size(), (float)a.f(1), p3);
 		return Value::None();
 	});
-	m.fn("DrawSplineSegmentLinear", {{"p1", "Vector2 | list"}, {"p2", "Vector2 | list"}, {"thick", "float"}, {"color", "Color | list"}}, "None", "Draw spline segment: Linear, 2 points", [](Args &a) -> Value {
-		needWindow("DrawSplineSegmentLinear", a.line, a.col);
+	bindAs(m, "DrawSplineSegmentLinear", {{"p1", "Vector2 | vector | list"}, {"p2", "Vector2 | vector | list"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw spline segment: Linear, 2 points", [](Args &a) -> Value {
+		needWindow("Window.draw_spline_segment_linear", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "p1", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "p2", a.line, a.col);
 		Color p3 = Color_in(a.v(3), "color", a.line, a.col);
 		::DrawSplineSegmentLinear(p0, p1, (float)a.f(2), p3);
 		return Value::None();
 	});
-	m.fn("DrawSplineSegmentBasis", {{"p1", "Vector2 | list"}, {"p2", "Vector2 | list"}, {"p3", "Vector2 | list"}, {"p4", "Vector2 | list"}, {"thick", "float"}, {"color", "Color | list"}}, "None", "Draw spline segment: B-Spline, 4 points", [](Args &a) -> Value {
-		needWindow("DrawSplineSegmentBasis", a.line, a.col);
+	bindAs(m, "DrawSplineSegmentBasis", {{"p1", "Vector2 | vector | list"}, {"p2", "Vector2 | vector | list"}, {"p3", "Vector2 | vector | list"}, {"p4", "Vector2 | vector | list"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw spline segment: B-Spline, 4 points", [](Args &a) -> Value {
+		needWindow("Window.draw_spline_segment_basis", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "p1", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "p2", a.line, a.col);
 		Vector2 p2 = Vector2_in(a.v(2), "p3", a.line, a.col);
@@ -201,8 +201,8 @@ void registerGenerated1(Module &m) {
 		::DrawSplineSegmentBasis(p0, p1, p2, p3, (float)a.f(4), p5);
 		return Value::None();
 	});
-	m.fn("DrawSplineSegmentCatmullRom", {{"p1", "Vector2 | list"}, {"p2", "Vector2 | list"}, {"p3", "Vector2 | list"}, {"p4", "Vector2 | list"}, {"thick", "float"}, {"color", "Color | list"}}, "None", "Draw spline segment: Catmull-Rom, 4 points", [](Args &a) -> Value {
-		needWindow("DrawSplineSegmentCatmullRom", a.line, a.col);
+	bindAs(m, "DrawSplineSegmentCatmullRom", {{"p1", "Vector2 | vector | list"}, {"p2", "Vector2 | vector | list"}, {"p3", "Vector2 | vector | list"}, {"p4", "Vector2 | vector | list"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw spline segment: Catmull-Rom, 4 points", [](Args &a) -> Value {
+		needWindow("Window.draw_spline_segment_catmull_rom", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "p1", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "p2", a.line, a.col);
 		Vector2 p2 = Vector2_in(a.v(2), "p3", a.line, a.col);
@@ -211,8 +211,8 @@ void registerGenerated1(Module &m) {
 		::DrawSplineSegmentCatmullRom(p0, p1, p2, p3, (float)a.f(4), p5);
 		return Value::None();
 	});
-	m.fn("DrawSplineSegmentBezierQuadratic", {{"p1", "Vector2 | list"}, {"c2", "Vector2 | list"}, {"p3", "Vector2 | list"}, {"thick", "float"}, {"color", "Color | list"}}, "None", "Draw spline segment: Quadratic Bezier, 2 points, 1 control point", [](Args &a) -> Value {
-		needWindow("DrawSplineSegmentBezierQuadratic", a.line, a.col);
+	bindAs(m, "DrawSplineSegmentBezierQuadratic", {{"p1", "Vector2 | vector | list"}, {"c2", "Vector2 | vector | list"}, {"p3", "Vector2 | vector | list"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw spline segment: Quadratic Bezier, 2 points, 1 control point", [](Args &a) -> Value {
+		needWindow("Window.draw_spline_segment_bezier_quadratic", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "p1", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "c2", a.line, a.col);
 		Vector2 p2 = Vector2_in(a.v(2), "p3", a.line, a.col);
@@ -220,8 +220,8 @@ void registerGenerated1(Module &m) {
 		::DrawSplineSegmentBezierQuadratic(p0, p1, p2, (float)a.f(3), p4);
 		return Value::None();
 	});
-	m.fn("DrawSplineSegmentBezierCubic", {{"p1", "Vector2 | list"}, {"c2", "Vector2 | list"}, {"c3", "Vector2 | list"}, {"p4", "Vector2 | list"}, {"thick", "float"}, {"color", "Color | list"}}, "None", "Draw spline segment: Cubic Bezier, 2 points, 2 control points", [](Args &a) -> Value {
-		needWindow("DrawSplineSegmentBezierCubic", a.line, a.col);
+	bindAs(m, "DrawSplineSegmentBezierCubic", {{"p1", "Vector2 | vector | list"}, {"c2", "Vector2 | vector | list"}, {"c3", "Vector2 | vector | list"}, {"p4", "Vector2 | vector | list"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw spline segment: Cubic Bezier, 2 points, 2 control points", [](Args &a) -> Value {
+		needWindow("Window.draw_spline_segment_bezier_cubic", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "p1", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "c2", a.line, a.col);
 		Vector2 p2 = Vector2_in(a.v(2), "c3", a.line, a.col);
@@ -230,13 +230,13 @@ void registerGenerated1(Module &m) {
 		::DrawSplineSegmentBezierCubic(p0, p1, p2, p3, (float)a.f(4), p5);
 		return Value::None();
 	});
-	m.fn("GetSplinePointLinear", {{"startPos", "Vector2 | list"}, {"endPos", "Vector2 | list"}, {"t", "float"}}, "Vector2", "Get (evaluate) spline point: Linear", [](Args &a) -> Value {
+	bindAs(m, "GetSplinePointLinear", {{"startPos", "Vector2 | vector | list"}, {"endPos", "Vector2 | vector | list"}, {"t", "float"}}, "Vector2", "Get (evaluate) spline point: Linear", [](Args &a) -> Value {
 		Vector2 p0 = Vector2_in(a.v(0), "startPos", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "endPos", a.line, a.col);
 		Vector2 r = ::GetSplinePointLinear(p0, p1, (float)a.f(2));
 		return Vector2_out(r);
 	});
-	m.fn("GetSplinePointBasis", {{"p1", "Vector2 | list"}, {"p2", "Vector2 | list"}, {"p3", "Vector2 | list"}, {"p4", "Vector2 | list"}, {"t", "float"}}, "Vector2", "Get (evaluate) spline point: B-Spline", [](Args &a) -> Value {
+	bindAs(m, "GetSplinePointBasis", {{"p1", "Vector2 | vector | list"}, {"p2", "Vector2 | vector | list"}, {"p3", "Vector2 | vector | list"}, {"p4", "Vector2 | vector | list"}, {"t", "float"}}, "Vector2", "Get (evaluate) spline point: B-Spline", [](Args &a) -> Value {
 		Vector2 p0 = Vector2_in(a.v(0), "p1", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "p2", a.line, a.col);
 		Vector2 p2 = Vector2_in(a.v(2), "p3", a.line, a.col);
@@ -244,7 +244,7 @@ void registerGenerated1(Module &m) {
 		Vector2 r = ::GetSplinePointBasis(p0, p1, p2, p3, (float)a.f(4));
 		return Vector2_out(r);
 	});
-	m.fn("GetSplinePointCatmullRom", {{"p1", "Vector2 | list"}, {"p2", "Vector2 | list"}, {"p3", "Vector2 | list"}, {"p4", "Vector2 | list"}, {"t", "float"}}, "Vector2", "Get (evaluate) spline point: Catmull-Rom", [](Args &a) -> Value {
+	bindAs(m, "GetSplinePointCatmullRom", {{"p1", "Vector2 | vector | list"}, {"p2", "Vector2 | vector | list"}, {"p3", "Vector2 | vector | list"}, {"p4", "Vector2 | vector | list"}, {"t", "float"}}, "Vector2", "Get (evaluate) spline point: Catmull-Rom", [](Args &a) -> Value {
 		Vector2 p0 = Vector2_in(a.v(0), "p1", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "p2", a.line, a.col);
 		Vector2 p2 = Vector2_in(a.v(2), "p3", a.line, a.col);
@@ -252,14 +252,14 @@ void registerGenerated1(Module &m) {
 		Vector2 r = ::GetSplinePointCatmullRom(p0, p1, p2, p3, (float)a.f(4));
 		return Vector2_out(r);
 	});
-	m.fn("GetSplinePointBezierQuadratic", {{"p1", "Vector2 | list"}, {"c2", "Vector2 | list"}, {"p3", "Vector2 | list"}, {"t", "float"}}, "Vector2", "Get (evaluate) spline point: Quadratic Bezier", [](Args &a) -> Value {
+	bindAs(m, "GetSplinePointBezierQuadratic", {{"p1", "Vector2 | vector | list"}, {"c2", "Vector2 | vector | list"}, {"p3", "Vector2 | vector | list"}, {"t", "float"}}, "Vector2", "Get (evaluate) spline point: Quadratic Bezier", [](Args &a) -> Value {
 		Vector2 p0 = Vector2_in(a.v(0), "p1", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "c2", a.line, a.col);
 		Vector2 p2 = Vector2_in(a.v(2), "p3", a.line, a.col);
 		Vector2 r = ::GetSplinePointBezierQuadratic(p0, p1, p2, (float)a.f(3));
 		return Vector2_out(r);
 	});
-	m.fn("GetSplinePointBezierCubic", {{"p1", "Vector2 | list"}, {"c2", "Vector2 | list"}, {"c3", "Vector2 | list"}, {"p4", "Vector2 | list"}, {"t", "float"}}, "Vector2", "Get (evaluate) spline point: Cubic Bezier", [](Args &a) -> Value {
+	bindAs(m, "GetSplinePointBezierCubic", {{"p1", "Vector2 | vector | list"}, {"c2", "Vector2 | vector | list"}, {"c3", "Vector2 | vector | list"}, {"p4", "Vector2 | vector | list"}, {"t", "float"}}, "Vector2", "Get (evaluate) spline point: Cubic Bezier", [](Args &a) -> Value {
 		Vector2 p0 = Vector2_in(a.v(0), "p1", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "c2", a.line, a.col);
 		Vector2 p2 = Vector2_in(a.v(2), "c3", a.line, a.col);
@@ -267,44 +267,44 @@ void registerGenerated1(Module &m) {
 		Vector2 r = ::GetSplinePointBezierCubic(p0, p1, p2, p3, (float)a.f(4));
 		return Vector2_out(r);
 	});
-	m.fn("CheckCollisionRecs", {{"rec1", "Rectangle | list"}, {"rec2", "Rectangle | list"}}, "bool", "Check collision between two rectangles", [](Args &a) -> Value {
+	bindAs(m, "CheckCollisionRecs", {{"rec1", "Rectangle | vector | list"}, {"rec2", "Rectangle | vector | list"}}, "bool", "Check collision between two rectangles", [](Args &a) -> Value {
 		Rectangle p0 = Rectangle_in(a.v(0), "rec1", a.line, a.col);
 		Rectangle p1 = Rectangle_in(a.v(1), "rec2", a.line, a.col);
 		bool r = ::CheckCollisionRecs(p0, p1);
 		return Value::Bool(r);
 	});
-	m.fn("CheckCollisionCircles", {{"center1", "Vector2 | list"}, {"radius1", "float"}, {"center2", "Vector2 | list"}, {"radius2", "float"}}, "bool", "Check collision between two circles", [](Args &a) -> Value {
+	bindAs(m, "CheckCollisionCircles", {{"center1", "Vector2 | vector | list"}, {"radius1", "float"}, {"center2", "Vector2 | vector | list"}, {"radius2", "float"}}, "bool", "Check collision between two circles", [](Args &a) -> Value {
 		Vector2 p0 = Vector2_in(a.v(0), "center1", a.line, a.col);
 		Vector2 p2 = Vector2_in(a.v(2), "center2", a.line, a.col);
 		bool r = ::CheckCollisionCircles(p0, (float)a.f(1), p2, (float)a.f(3));
 		return Value::Bool(r);
 	});
-	m.fn("CheckCollisionCircleRec", {{"center", "Vector2 | list"}, {"radius", "float"}, {"rec", "Rectangle | list"}}, "bool", "Check collision between circle and rectangle", [](Args &a) -> Value {
+	bindAs(m, "CheckCollisionCircleRec", {{"center", "Vector2 | vector | list"}, {"radius", "float"}, {"rec", "Rectangle | vector | list"}}, "bool", "Check collision between circle and rectangle", [](Args &a) -> Value {
 		Vector2 p0 = Vector2_in(a.v(0), "center", a.line, a.col);
 		Rectangle p2 = Rectangle_in(a.v(2), "rec", a.line, a.col);
 		bool r = ::CheckCollisionCircleRec(p0, (float)a.f(1), p2);
 		return Value::Bool(r);
 	});
-	m.fn("CheckCollisionCircleLine", {{"center", "Vector2 | list"}, {"radius", "float"}, {"p1", "Vector2 | list"}, {"p2", "Vector2 | list"}}, "bool", "Check if circle collides with a line created between two points [p1] and [p2]", [](Args &a) -> Value {
+	bindAs(m, "CheckCollisionCircleLine", {{"center", "Vector2 | vector | list"}, {"radius", "float"}, {"p1", "Vector2 | vector | list"}, {"p2", "Vector2 | vector | list"}}, "bool", "Check if circle collides with a line created between two points [p1] and [p2]", [](Args &a) -> Value {
 		Vector2 p0 = Vector2_in(a.v(0), "center", a.line, a.col);
 		Vector2 p2 = Vector2_in(a.v(2), "p1", a.line, a.col);
 		Vector2 p3 = Vector2_in(a.v(3), "p2", a.line, a.col);
 		bool r = ::CheckCollisionCircleLine(p0, (float)a.f(1), p2, p3);
 		return Value::Bool(r);
 	});
-	m.fn("CheckCollisionPointRec", {{"point", "Vector2 | list"}, {"rec", "Rectangle | list"}}, "bool", "Check if point is inside rectangle", [](Args &a) -> Value {
+	bindAs(m, "CheckCollisionPointRec", {{"point", "Vector2 | vector | list"}, {"rec", "Rectangle | vector | list"}}, "bool", "Check if point is inside rectangle", [](Args &a) -> Value {
 		Vector2 p0 = Vector2_in(a.v(0), "point", a.line, a.col);
 		Rectangle p1 = Rectangle_in(a.v(1), "rec", a.line, a.col);
 		bool r = ::CheckCollisionPointRec(p0, p1);
 		return Value::Bool(r);
 	});
-	m.fn("CheckCollisionPointCircle", {{"point", "Vector2 | list"}, {"center", "Vector2 | list"}, {"radius", "float"}}, "bool", "Check if point is inside circle", [](Args &a) -> Value {
+	bindAs(m, "CheckCollisionPointCircle", {{"point", "Vector2 | vector | list"}, {"center", "Vector2 | vector | list"}, {"radius", "float"}}, "bool", "Check if point is inside circle", [](Args &a) -> Value {
 		Vector2 p0 = Vector2_in(a.v(0), "point", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "center", a.line, a.col);
 		bool r = ::CheckCollisionPointCircle(p0, p1, (float)a.f(2));
 		return Value::Bool(r);
 	});
-	m.fn("CheckCollisionPointTriangle", {{"point", "Vector2 | list"}, {"p1", "Vector2 | list"}, {"p2", "Vector2 | list"}, {"p3", "Vector2 | list"}}, "bool", "Check if point is inside a triangle", [](Args &a) -> Value {
+	bindAs(m, "CheckCollisionPointTriangle", {{"point", "Vector2 | vector | list"}, {"p1", "Vector2 | vector | list"}, {"p2", "Vector2 | vector | list"}, {"p3", "Vector2 | vector | list"}}, "bool", "Check if point is inside a triangle", [](Args &a) -> Value {
 		Vector2 p0 = Vector2_in(a.v(0), "point", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "p1", a.line, a.col);
 		Vector2 p2 = Vector2_in(a.v(2), "p2", a.line, a.col);
@@ -312,20 +312,20 @@ void registerGenerated1(Module &m) {
 		bool r = ::CheckCollisionPointTriangle(p0, p1, p2, p3);
 		return Value::Bool(r);
 	});
-	m.fn("CheckCollisionPointLine", {{"point", "Vector2 | list"}, {"p1", "Vector2 | list"}, {"p2", "Vector2 | list"}, {"threshold", "int"}}, "bool", "Check if point belongs to line created between two points [p1] and [p2] with defined margin in pixels [threshold]", [](Args &a) -> Value {
+	bindAs(m, "CheckCollisionPointLine", {{"point", "Vector2 | vector | list"}, {"p1", "Vector2 | vector | list"}, {"p2", "Vector2 | vector | list"}, {"threshold", "int"}}, "bool", "Check if point belongs to line created between two points [p1] and [p2] with defined margin in pixels [threshold]", [](Args &a) -> Value {
 		Vector2 p0 = Vector2_in(a.v(0), "point", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "p1", a.line, a.col);
 		Vector2 p2 = Vector2_in(a.v(2), "p2", a.line, a.col);
 		bool r = ::CheckCollisionPointLine(p0, p1, p2, (int)a.i(3));
 		return Value::Bool(r);
 	});
-	m.fn("CheckCollisionPointPoly", {{"point", "Vector2 | list"}, {"points", "list[Vector2] | list"}}, "bool", "Check if point is within a polygon described by array of vertices", [](Args &a) -> Value {
+	bindAs(m, "CheckCollisionPointPoly", {{"point", "Vector2 | vector | list"}, {"points", "list"}}, "bool", "Check if point is within a polygon described by array of vertices", [](Args &a) -> Value {
 		Vector2 p0 = Vector2_in(a.v(0), "point", a.line, a.col);
 		std::vector<Vector2> p1; for (const auto &e : listOf(a.v(1), "points", a.line, a.col)) p1.push_back(Vector2_in(e, "points", a.line, a.col));
 		bool r = ::CheckCollisionPointPoly(p0, p1.data(), (int)p1.size());
 		return Value::Bool(r);
 	});
-	m.fn("CheckCollisionLines", {{"startPos1", "Vector2 | list"}, {"endPos1", "Vector2 | list"}, {"startPos2", "Vector2 | list"}, {"endPos2", "Vector2 | list"}, {"collisionPoint", "Vector2"}}, "bool", "Check the collision between two lines defined by two points each, returns collision point by reference", [](Args &a) -> Value {
+	bindAs(m, "CheckCollisionLines", {{"startPos1", "Vector2 | vector | list"}, {"endPos1", "Vector2 | vector | list"}, {"startPos2", "Vector2 | vector | list"}, {"endPos2", "Vector2 | vector | list"}, {"collisionPoint", "Vector2"}}, "bool", "Check the collision between two lines defined by two points each, returns collision point by reference", [](Args &a) -> Value {
 		Vector2 p0 = Vector2_in(a.v(0), "startPos1", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "endPos1", a.line, a.col);
 		Vector2 p2 = Vector2_in(a.v(2), "startPos2", a.line, a.col);
@@ -335,287 +335,287 @@ void registerGenerated1(Module &m) {
 		Vector2_back(a.v(4), p4);
 		return Value::Bool(r);
 	});
-	m.fn("GetCollisionRec", {{"rec1", "Rectangle | list"}, {"rec2", "Rectangle | list"}}, "Rectangle", "Get collision rectangle for two rectangles collision", [](Args &a) -> Value {
+	bindAs(m, "GetCollisionRec", {{"rec1", "Rectangle | vector | list"}, {"rec2", "Rectangle | vector | list"}}, "Rectangle", "Get collision rectangle for two rectangles collision", [](Args &a) -> Value {
 		Rectangle p0 = Rectangle_in(a.v(0), "rec1", a.line, a.col);
 		Rectangle p1 = Rectangle_in(a.v(1), "rec2", a.line, a.col);
 		Rectangle r = ::GetCollisionRec(p0, p1);
 		return Rectangle_out(r);
 	});
-	m.fn("LoadImage", {{"fileName", "str"}}, "Image", "Load image from file into CPU memory (RAM)", [](Args &a) -> Value {
-		fileMustExist("LoadImage", a.s(0), a.line, a.col);
+	bindAs(m, "LoadImage", {{"fileName", "str"}}, "Image", "Load image from file into CPU memory (RAM)", [](Args &a) -> Value {
+		fileMustExist("Raylib.Image", a.s(0), a.line, a.col);
 		std::string s0 = a.s(0);
 		Image r = ::LoadImage(s0.c_str());
-		return Image_new(r, "LoadImage", a.line, a.col);
+		return Image_new(r, "Raylib.Image", a.line, a.col);
 	});
-	m.fn("LoadImageRaw", {{"fileName", "str"}, {"width", "int"}, {"height", "int"}, {"format", "int"}, {"headerSize", "int"}}, "Image", "Load image from RAW file data", [](Args &a) -> Value {
-		fileMustExist("LoadImageRaw", a.s(0), a.line, a.col);
+	bindAs(m, "LoadImageRaw", {{"fileName", "str"}, {"width", "int"}, {"height", "int"}, {"format", "int"}, {"headerSize", "int"}}, "Image", "Load image from RAW file data", [](Args &a) -> Value {
+		fileMustExist("Image.raw", a.s(0), a.line, a.col);
 		std::string s0 = a.s(0);
 		Image r = ::LoadImageRaw(s0.c_str(), (int)a.i(1), (int)a.i(2), (int)a.i(3), (int)a.i(4));
-		return Image_new(r, "LoadImageRaw", a.line, a.col);
+		return Image_new(r, "Image.raw", a.line, a.col);
 	});
-	m.fn("LoadImageFromMemory", {{"fileType", "str"}, {"fileData", "list[int] | str"}}, "Image", "Load image from memory buffer, fileType refers to extension: i.e. '.png'", [](Args &a) -> Value {
+	bindAs(m, "LoadImageFromMemory", {{"fileType", "str"}, {"fileData", "list[int] | str"}}, "Image", "Load image from memory buffer, fileType refers to extension: i.e. '.png'", [](Args &a) -> Value {
 		std::string s0 = a.s(0);
 		std::string p1 = bytesArg(a.v(1), "fileData", a.line, a.col);
 		Image r = ::LoadImageFromMemory(s0.c_str(), (const unsigned char *)p1.data(), (int)p1.size());
-		return Image_new(r, "LoadImageFromMemory", a.line, a.col);
+		return Image_new(r, "Image.from_memory", a.line, a.col);
 	});
-	m.fn("LoadImageFromTexture", {{"texture", "Texture"}}, "Image", "Load image from GPU texture data", [](Args &a) -> Value {
-		needWindow("LoadImageFromTexture", a.line, a.col);
+	bindAs(m, "LoadImageFromTexture", {{"texture", "Texture"}}, "Image", "Load image from GPU texture data", [](Args &a) -> Value {
+		needWindow("Texture.to_image", a.line, a.col);
 		Texture p0 = *Texture_ptr(a.v(0), a.line, a.col);
 		Image r = ::LoadImageFromTexture(p0);
-		return Image_new(r, "LoadImageFromTexture", a.line, a.col);
+		return Image_new(r, "Texture.to_image", a.line, a.col);
 	});
-	m.fn("LoadImageFromScreen", {}, "Image", "Load image from screen buffer (screenshot)", [](Args &a) -> Value {
-		needWindow("LoadImageFromScreen", a.line, a.col);
+	bindAs(m, "LoadImageFromScreen", {}, "Image", "Load image from screen buffer (screenshot)", [](Args &a) -> Value {
+		needWindow("Window.screenshot_image", a.line, a.col);
 		Image r = ::LoadImageFromScreen();
-		return Image_new(r, "LoadImageFromScreen", a.line, a.col);
+		return Image_new(r, "Window.screenshot_image", a.line, a.col);
 	});
-	m.fn("IsImageValid", {{"image", "Image"}}, "bool", "Check if an image is valid (data and parameters)", [](Args &a) -> Value {
+	bindAs(m, "IsImageValid", {{"image", "Image"}}, "bool", "Check if an image is valid (data and parameters)", [](Args &a) -> Value {
 		Image p0 = *Image_ptr(a.v(0), a.line, a.col);
 		bool r = ::IsImageValid(p0);
 		return Value::Bool(r);
 	});
-	m.fn("ExportImage", {{"image", "Image"}, {"fileName", "str"}}, "bool", "Export image data to file, returns true on success", [](Args &a) -> Value {
+	bindAs(m, "ExportImage", {{"image", "Image"}, {"fileName", "str"}}, "bool", "Export image data to file, returns true on success", [](Args &a) -> Value {
 		Image p0 = *Image_ptr(a.v(0), a.line, a.col);
 		std::string s1 = a.s(1);
 		bool r = ::ExportImage(p0, s1.c_str());
 		return Value::Bool(r);
 	});
-	m.fn("ExportImageAsCode", {{"image", "Image"}, {"fileName", "str"}}, "bool", "Export image as code file defining an array of bytes, returns true on success", [](Args &a) -> Value {
+	bindAs(m, "ExportImageAsCode", {{"image", "Image"}, {"fileName", "str"}}, "bool", "Export image as code file defining an array of bytes, returns true on success", [](Args &a) -> Value {
 		Image p0 = *Image_ptr(a.v(0), a.line, a.col);
 		std::string s1 = a.s(1);
 		bool r = ::ExportImageAsCode(p0, s1.c_str());
 		return Value::Bool(r);
 	});
-	m.fn("GenImageColor", {{"width", "int"}, {"height", "int"}, {"color", "Color | list"}}, "Image", "Generate image: plain color", [](Args &a) -> Value {
+	bindAs(m, "GenImageColor", {{"width", "int"}, {"height", "int"}, {"color", "Color | vector | list"}}, "Image", "Generate image: plain color", [](Args &a) -> Value {
 		Color p2 = Color_in(a.v(2), "color", a.line, a.col);
 		Image r = ::GenImageColor((int)a.i(0), (int)a.i(1), p2);
-		return Image_new(r, "GenImageColor", a.line, a.col);
+		return Image_new(r, "Image.gen_color", a.line, a.col);
 	});
-	m.fn("GenImageGradientLinear", {{"width", "int"}, {"height", "int"}, {"direction", "int"}, {"start", "Color | list"}, {"end", "Color | list"}}, "Image", "Generate image: linear gradient, direction in degrees [0..360], 0=Vertical gradient", [](Args &a) -> Value {
+	bindAs(m, "GenImageGradientLinear", {{"width", "int"}, {"height", "int"}, {"direction", "int"}, {"start", "Color | vector | list"}, {"end", "Color | vector | list"}}, "Image", "Generate image: linear gradient, direction in degrees [0..360], 0=Vertical gradient", [](Args &a) -> Value {
 		Color p3 = Color_in(a.v(3), "start", a.line, a.col);
 		Color p4 = Color_in(a.v(4), "end", a.line, a.col);
 		Image r = ::GenImageGradientLinear((int)a.i(0), (int)a.i(1), (int)a.i(2), p3, p4);
-		return Image_new(r, "GenImageGradientLinear", a.line, a.col);
+		return Image_new(r, "Image.gen_gradient_linear", a.line, a.col);
 	});
-	m.fn("GenImageGradientRadial", {{"width", "int"}, {"height", "int"}, {"density", "float"}, {"inner", "Color | list"}, {"outer", "Color | list"}}, "Image", "Generate image: radial gradient", [](Args &a) -> Value {
+	bindAs(m, "GenImageGradientRadial", {{"width", "int"}, {"height", "int"}, {"density", "float"}, {"inner", "Color | vector | list"}, {"outer", "Color | vector | list"}}, "Image", "Generate image: radial gradient", [](Args &a) -> Value {
 		Color p3 = Color_in(a.v(3), "inner", a.line, a.col);
 		Color p4 = Color_in(a.v(4), "outer", a.line, a.col);
 		Image r = ::GenImageGradientRadial((int)a.i(0), (int)a.i(1), (float)a.f(2), p3, p4);
-		return Image_new(r, "GenImageGradientRadial", a.line, a.col);
+		return Image_new(r, "Image.gen_gradient_radial", a.line, a.col);
 	});
-	m.fn("GenImageGradientSquare", {{"width", "int"}, {"height", "int"}, {"density", "float"}, {"inner", "Color | list"}, {"outer", "Color | list"}}, "Image", "Generate image: square gradient", [](Args &a) -> Value {
+	bindAs(m, "GenImageGradientSquare", {{"width", "int"}, {"height", "int"}, {"density", "float"}, {"inner", "Color | vector | list"}, {"outer", "Color | vector | list"}}, "Image", "Generate image: square gradient", [](Args &a) -> Value {
 		Color p3 = Color_in(a.v(3), "inner", a.line, a.col);
 		Color p4 = Color_in(a.v(4), "outer", a.line, a.col);
 		Image r = ::GenImageGradientSquare((int)a.i(0), (int)a.i(1), (float)a.f(2), p3, p4);
-		return Image_new(r, "GenImageGradientSquare", a.line, a.col);
+		return Image_new(r, "Image.gen_gradient_square", a.line, a.col);
 	});
-	m.fn("GenImageChecked", {{"width", "int"}, {"height", "int"}, {"checksX", "int"}, {"checksY", "int"}, {"col1", "Color | list"}, {"col2", "Color | list"}}, "Image", "Generate image: checked", [](Args &a) -> Value {
+	bindAs(m, "GenImageChecked", {{"width", "int"}, {"height", "int"}, {"checksX", "int"}, {"checksY", "int"}, {"col1", "Color | vector | list"}, {"col2", "Color | vector | list"}}, "Image", "Generate image: checked", [](Args &a) -> Value {
 		Color p4 = Color_in(a.v(4), "col1", a.line, a.col);
 		Color p5 = Color_in(a.v(5), "col2", a.line, a.col);
 		Image r = ::GenImageChecked((int)a.i(0), (int)a.i(1), (int)a.i(2), (int)a.i(3), p4, p5);
-		return Image_new(r, "GenImageChecked", a.line, a.col);
+		return Image_new(r, "Image.gen_checked", a.line, a.col);
 	});
-	m.fn("GenImageWhiteNoise", {{"width", "int"}, {"height", "int"}, {"factor", "float"}}, "Image", "Generate image: white noise", [](Args &a) -> Value {
+	bindAs(m, "GenImageWhiteNoise", {{"width", "int"}, {"height", "int"}, {"factor", "float"}}, "Image", "Generate image: white noise", [](Args &a) -> Value {
 		Image r = ::GenImageWhiteNoise((int)a.i(0), (int)a.i(1), (float)a.f(2));
-		return Image_new(r, "GenImageWhiteNoise", a.line, a.col);
+		return Image_new(r, "Image.gen_white_noise", a.line, a.col);
 	});
-	m.fn("GenImagePerlinNoise", {{"width", "int"}, {"height", "int"}, {"offsetX", "int"}, {"offsetY", "int"}, {"scale", "float"}}, "Image", "Generate image: perlin noise", [](Args &a) -> Value {
+	bindAs(m, "GenImagePerlinNoise", {{"width", "int"}, {"height", "int"}, {"offsetX", "int"}, {"offsetY", "int"}, {"scale", "float"}}, "Image", "Generate image: perlin noise", [](Args &a) -> Value {
 		Image r = ::GenImagePerlinNoise((int)a.i(0), (int)a.i(1), (int)a.i(2), (int)a.i(3), (float)a.f(4));
-		return Image_new(r, "GenImagePerlinNoise", a.line, a.col);
+		return Image_new(r, "Image.gen_perlin_noise", a.line, a.col);
 	});
-	m.fn("GenImageCellular", {{"width", "int"}, {"height", "int"}, {"tileSize", "int"}}, "Image", "Generate image: cellular algorithm, bigger tileSize means bigger cells", [](Args &a) -> Value {
+	bindAs(m, "GenImageCellular", {{"width", "int"}, {"height", "int"}, {"tileSize", "int"}}, "Image", "Generate image: cellular algorithm, bigger tileSize means bigger cells", [](Args &a) -> Value {
 		Image r = ::GenImageCellular((int)a.i(0), (int)a.i(1), (int)a.i(2));
-		return Image_new(r, "GenImageCellular", a.line, a.col);
+		return Image_new(r, "Image.gen_cellular", a.line, a.col);
 	});
-	m.fn("GenImageText", {{"width", "int"}, {"height", "int"}, {"text", "str"}}, "Image", "Generate image: grayscale image from text data", [](Args &a) -> Value {
+	bindAs(m, "GenImageText", {{"width", "int"}, {"height", "int"}, {"text", "str"}}, "Image", "Generate image: grayscale image from text data", [](Args &a) -> Value {
 		std::string s2 = a.s(2);
 		Image r = ::GenImageText((int)a.i(0), (int)a.i(1), s2.c_str());
-		return Image_new(r, "GenImageText", a.line, a.col);
+		return Image_new(r, "Image.gen_text", a.line, a.col);
 	});
-	m.fn("ImageCopy", {{"image", "Image"}}, "Image", "Create an image duplicate (useful for transformations)", [](Args &a) -> Value {
+	bindAs(m, "ImageCopy", {{"image", "Image"}}, "Image", "Create an image duplicate (useful for transformations)", [](Args &a) -> Value {
 		Image p0 = *Image_ptr(a.v(0), a.line, a.col);
 		Image r = ::ImageCopy(p0);
-		return Image_new(r, "ImageCopy", a.line, a.col);
+		return Image_new(r, "Image.copy", a.line, a.col);
 	});
-	m.fn("ImageFromImage", {{"image", "Image"}, {"rec", "Rectangle | list"}}, "Image", "Create an image from another image piece", [](Args &a) -> Value {
+	bindAs(m, "ImageFromImage", {{"image", "Image"}, {"rec", "Rectangle | vector | list"}}, "Image", "Create an image from another image piece", [](Args &a) -> Value {
 		Image p0 = *Image_ptr(a.v(0), a.line, a.col);
 		Rectangle p1 = Rectangle_in(a.v(1), "rec", a.line, a.col);
 		Image r = ::ImageFromImage(p0, p1);
-		return Image_new(r, "ImageFromImage", a.line, a.col);
+		return Image_new(r, "Image.sub_image", a.line, a.col);
 	});
-	m.fn("ImageFromChannel", {{"image", "Image"}, {"selectedChannel", "int"}}, "Image", "Create an image from a selected channel of another image (GRAYSCALE)", [](Args &a) -> Value {
+	bindAs(m, "ImageFromChannel", {{"image", "Image"}, {"selectedChannel", "int"}}, "Image", "Create an image from a selected channel of another image (GRAYSCALE)", [](Args &a) -> Value {
 		Image p0 = *Image_ptr(a.v(0), a.line, a.col);
 		Image r = ::ImageFromChannel(p0, (int)a.i(1));
-		return Image_new(r, "ImageFromChannel", a.line, a.col);
+		return Image_new(r, "Image.channel", a.line, a.col);
 	});
-	m.fn("ImageText", {{"text", "str"}, {"fontSize", "int"}, {"color", "Color | list"}}, "Image", "Create an image from text (default font)", [](Args &a) -> Value {
-		needWindow("ImageText", a.line, a.col);
+	bindAs(m, "ImageText", {{"text", "str"}, {"fontSize", "int"}, {"color", "Color | vector | list"}}, "Image", "Create an image from text (default font)", [](Args &a) -> Value {
+		needWindow("Image.text", a.line, a.col);
 		std::string s0 = a.s(0);
 		Color p2 = Color_in(a.v(2), "color", a.line, a.col);
 		Image r = ::ImageText(s0.c_str(), (int)a.i(1), p2);
-		return Image_new(r, "ImageText", a.line, a.col);
+		return Image_new(r, "Image.text", a.line, a.col);
 	});
-	m.fn("ImageTextEx", {{"font", "Font"}, {"text", "str"}, {"fontSize", "float"}, {"spacing", "float"}, {"tint", "Color | list"}}, "Image", "Create an image from text (custom sprite font)", [](Args &a) -> Value {
-		needWindow("ImageTextEx", a.line, a.col);
+	bindAs(m, "ImageTextEx", {{"font", "Font"}, {"text", "str"}, {"fontSize", "float"}, {"spacing", "float"}, {"tint", "Color | vector | list"}}, "Image", "Create an image from text (custom sprite font)", [](Args &a) -> Value {
+		needWindow("Font.image_text", a.line, a.col);
 		Font p0 = *Font_ptr(a.v(0), a.line, a.col);
 		std::string s1 = a.s(1);
 		Color p4 = Color_in(a.v(4), "tint", a.line, a.col);
 		Image r = ::ImageTextEx(p0, s1.c_str(), (float)a.f(2), (float)a.f(3), p4);
-		return Image_new(r, "ImageTextEx", a.line, a.col);
+		return Image_new(r, "Font.image_text", a.line, a.col);
 	});
-	m.fn("ImageFormat", {{"image", "Image"}, {"newFormat", "int"}}, "None", "Convert image data to desired format", [](Args &a) -> Value {
+	bindAs(m, "ImageFormat", {{"image", "Image"}, {"newFormat", "int"}}, "None", "Convert image data to desired format", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		::ImageFormat(p0, (int)a.i(1));
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageToPOT", {{"image", "Image"}, {"fill", "Color | list"}}, "None", "Convert image to POT (power-of-two)", [](Args &a) -> Value {
+	bindAs(m, "ImageToPOT", {{"image", "Image"}, {"fill", "Color | vector | list"}}, "None", "Convert image to POT (power-of-two)", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Color p1 = Color_in(a.v(1), "fill", a.line, a.col);
 		::ImageToPOT(p0, p1);
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageCrop", {{"image", "Image"}, {"crop", "Rectangle | list"}}, "None", "Crop an image to a defined rectangle", [](Args &a) -> Value {
+	bindAs(m, "ImageCrop", {{"image", "Image"}, {"crop", "Rectangle | vector | list"}}, "None", "Crop an image to a defined rectangle", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Rectangle p1 = Rectangle_in(a.v(1), "crop", a.line, a.col);
 		::ImageCrop(p0, p1);
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageAlphaCrop", {{"image", "Image"}, {"threshold", "float"}}, "None", "Crop image depending on alpha value", [](Args &a) -> Value {
+	bindAs(m, "ImageAlphaCrop", {{"image", "Image"}, {"threshold", "float"}}, "None", "Crop image depending on alpha value", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		::ImageAlphaCrop(p0, (float)a.f(1));
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageAlphaClear", {{"image", "Image"}, {"color", "Color | list"}, {"threshold", "float"}}, "None", "Clear alpha channel to desired color", [](Args &a) -> Value {
+	bindAs(m, "ImageAlphaClear", {{"image", "Image"}, {"color", "Color | vector | list"}, {"threshold", "float"}}, "None", "Clear alpha channel to desired color", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Color p1 = Color_in(a.v(1), "color", a.line, a.col);
 		::ImageAlphaClear(p0, p1, (float)a.f(2));
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageAlphaMask", {{"image", "Image"}, {"alphaMask", "Image"}}, "None", "Apply alpha mask to image", [](Args &a) -> Value {
+	bindAs(m, "ImageAlphaMask", {{"image", "Image"}, {"alphaMask", "Image"}}, "None", "Apply alpha mask to image", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Image p1 = *Image_ptr(a.v(1), a.line, a.col);
 		::ImageAlphaMask(p0, p1);
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageAlphaPremultiply", {{"image", "Image"}}, "None", "Premultiply alpha channel", [](Args &a) -> Value {
+	bindAs(m, "ImageAlphaPremultiply", {{"image", "Image"}}, "None", "Premultiply alpha channel", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		::ImageAlphaPremultiply(p0);
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageBlurGaussian", {{"image", "Image"}, {"blurSize", "int"}}, "None", "Apply Gaussian blur using a box blur approximation", [](Args &a) -> Value {
+	bindAs(m, "ImageBlurGaussian", {{"image", "Image"}, {"blurSize", "int"}}, "None", "Apply Gaussian blur using a box blur approximation", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		::ImageBlurGaussian(p0, (int)a.i(1));
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageKernelConvolution", {{"image", "Image"}, {"kernel", "list[float]"}}, "None", "Apply custom square convolution kernel to image", [](Args &a) -> Value {
+	bindAs(m, "ImageKernelConvolution", {{"image", "Image"}, {"kernel", "list[float]"}}, "None", "Apply custom square convolution kernel to image", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		auto p1 = floatsOf(a.v(1), "kernel", a.line, a.col);
 		::ImageKernelConvolution(p0, p1.data(), (int)p1.size());
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageResize", {{"image", "Image"}, {"newWidth", "int"}, {"newHeight", "int"}}, "None", "Resize image (Bicubic scaling algorithm)", [](Args &a) -> Value {
+	bindAs(m, "ImageResize", {{"image", "Image"}, {"newWidth", "int"}, {"newHeight", "int"}}, "None", "Resize image (Bicubic scaling algorithm)", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		::ImageResize(p0, (int)a.i(1), (int)a.i(2));
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageResizeNN", {{"image", "Image"}, {"newWidth", "int"}, {"newHeight", "int"}}, "None", "Resize image (Nearest-Neighbor scaling algorithm)", [](Args &a) -> Value {
+	bindAs(m, "ImageResizeNN", {{"image", "Image"}, {"newWidth", "int"}, {"newHeight", "int"}}, "None", "Resize image (Nearest-Neighbor scaling algorithm)", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		::ImageResizeNN(p0, (int)a.i(1), (int)a.i(2));
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageResizeCanvas", {{"image", "Image"}, {"newWidth", "int"}, {"newHeight", "int"}, {"offsetX", "int"}, {"offsetY", "int"}, {"fill", "Color | list"}}, "None", "Resize canvas and fill with color", [](Args &a) -> Value {
+	bindAs(m, "ImageResizeCanvas", {{"image", "Image"}, {"newWidth", "int"}, {"newHeight", "int"}, {"offsetX", "int"}, {"offsetY", "int"}, {"fill", "Color | vector | list"}}, "None", "Resize canvas and fill with color", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Color p5 = Color_in(a.v(5), "fill", a.line, a.col);
 		::ImageResizeCanvas(p0, (int)a.i(1), (int)a.i(2), (int)a.i(3), (int)a.i(4), p5);
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageMipmaps", {{"image", "Image"}}, "None", "Compute all mipmap levels for a provided image", [](Args &a) -> Value {
+	bindAs(m, "ImageMipmaps", {{"image", "Image"}}, "None", "Compute all mipmap levels for a provided image", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		::ImageMipmaps(p0);
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDither", {{"image", "Image"}, {"rBpp", "int"}, {"gBpp", "int"}, {"bBpp", "int"}, {"aBpp", "int"}}, "None", "Dither image data to 16bpp or lower (Floyd-Steinberg dithering)", [](Args &a) -> Value {
+	bindAs(m, "ImageDither", {{"image", "Image"}, {"rBpp", "int"}, {"gBpp", "int"}, {"bBpp", "int"}, {"aBpp", "int"}}, "None", "Dither image data to 16bpp or lower (Floyd-Steinberg dithering)", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		::ImageDither(p0, (int)a.i(1), (int)a.i(2), (int)a.i(3), (int)a.i(4));
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageFlipVertical", {{"image", "Image"}}, "None", "Flip image vertically", [](Args &a) -> Value {
+	bindAs(m, "ImageFlipVertical", {{"image", "Image"}}, "None", "Flip image vertically", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		::ImageFlipVertical(p0);
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageFlipHorizontal", {{"image", "Image"}}, "None", "Flip image horizontally", [](Args &a) -> Value {
+	bindAs(m, "ImageFlipHorizontal", {{"image", "Image"}}, "None", "Flip image horizontally", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		::ImageFlipHorizontal(p0);
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageRotate", {{"image", "Image"}, {"degrees", "int"}}, "None", "Rotate image by input angle in degrees (-359 to 359)", [](Args &a) -> Value {
+	bindAs(m, "ImageRotate", {{"image", "Image"}, {"degrees", "int"}}, "None", "Rotate image by input angle in degrees (-359 to 359)", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		::ImageRotate(p0, (int)a.i(1));
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageRotateCW", {{"image", "Image"}}, "None", "Rotate image clockwise 90deg", [](Args &a) -> Value {
+	bindAs(m, "ImageRotateCW", {{"image", "Image"}}, "None", "Rotate image clockwise 90deg", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		::ImageRotateCW(p0);
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageRotateCCW", {{"image", "Image"}}, "None", "Rotate image counter-clockwise 90deg", [](Args &a) -> Value {
+	bindAs(m, "ImageRotateCCW", {{"image", "Image"}}, "None", "Rotate image counter-clockwise 90deg", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		::ImageRotateCCW(p0);
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageColorTint", {{"image", "Image"}, {"color", "Color | list"}}, "None", "Modify image color: tint", [](Args &a) -> Value {
+	bindAs(m, "ImageColorTint", {{"image", "Image"}, {"color", "Color | vector | list"}}, "None", "Modify image color: tint", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Color p1 = Color_in(a.v(1), "color", a.line, a.col);
 		::ImageColorTint(p0, p1);
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageColorInvert", {{"image", "Image"}}, "None", "Modify image color: invert", [](Args &a) -> Value {
+	bindAs(m, "ImageColorInvert", {{"image", "Image"}}, "None", "Modify image color: invert", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		::ImageColorInvert(p0);
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageColorGrayscale", {{"image", "Image"}}, "None", "Modify image color: grayscale", [](Args &a) -> Value {
+	bindAs(m, "ImageColorGrayscale", {{"image", "Image"}}, "None", "Modify image color: grayscale", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		::ImageColorGrayscale(p0);
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageColorContrast", {{"image", "Image"}, {"contrast", "int"}}, "None", "Modify image color: contrast (-100 to 100)", [](Args &a) -> Value {
+	bindAs(m, "ImageColorContrast", {{"image", "Image"}, {"contrast", "int"}}, "None", "Modify image color: contrast (-100 to 100)", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		::ImageColorContrast(p0, (int)a.i(1));
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageColorBrightness", {{"image", "Image"}, {"brightness", "int"}}, "None", "Modify image color: brightness (-255 to 255)", [](Args &a) -> Value {
+	bindAs(m, "ImageColorBrightness", {{"image", "Image"}, {"brightness", "int"}}, "None", "Modify image color: brightness (-255 to 255)", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		::ImageColorBrightness(p0, (int)a.i(1));
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageColorReplace", {{"image", "Image"}, {"color", "Color | list"}, {"replace", "Color | list"}}, "None", "Modify image color: replace color", [](Args &a) -> Value {
+	bindAs(m, "ImageColorReplace", {{"image", "Image"}, {"color", "Color | vector | list"}, {"replace", "Color | vector | list"}}, "None", "Modify image color: replace color", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Color p1 = Color_in(a.v(1), "color", a.line, a.col);
 		Color p2 = Color_in(a.v(2), "replace", a.line, a.col);
@@ -623,31 +623,31 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("GetImageAlphaBorder", {{"image", "Image"}, {"threshold", "float"}}, "Rectangle", "Get image alpha border rectangle", [](Args &a) -> Value {
+	bindAs(m, "GetImageAlphaBorder", {{"image", "Image"}, {"threshold", "float"}}, "Rectangle", "Get image alpha border rectangle", [](Args &a) -> Value {
 		Image p0 = *Image_ptr(a.v(0), a.line, a.col);
 		Rectangle r = ::GetImageAlphaBorder(p0, (float)a.f(1));
 		return Rectangle_out(r);
 	});
-	m.fn("GetImageColor", {{"image", "Image"}, {"x", "int"}, {"y", "int"}}, "Color", "Get image pixel color at (x, y) position", [](Args &a) -> Value {
+	bindAs(m, "GetImageColor", {{"image", "Image"}, {"x", "int"}, {"y", "int"}}, "Color", "Get image pixel color at (x, y) position", [](Args &a) -> Value {
 		Image p0 = *Image_ptr(a.v(0), a.line, a.col);
 		Color r = ::GetImageColor(p0, (int)a.i(1), (int)a.i(2));
 		return Color_out(r);
 	});
-	m.fn("ImageClearBackground", {{"dst", "Image"}, {"color", "Color | list"}}, "None", "Clear image background with provided color", [](Args &a) -> Value {
+	bindAs(m, "ImageClearBackground", {{"dst", "Image"}, {"color", "Color | vector | list"}}, "None", "Clear image background with provided color", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Color p1 = Color_in(a.v(1), "color", a.line, a.col);
 		::ImageClearBackground(p0, p1);
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawPixel", {{"dst", "Image"}, {"posX", "int"}, {"posY", "int"}, {"color", "Color | list"}}, "None", "Draw pixel within an image", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawPixel", {{"dst", "Image"}, {"posX", "int"}, {"posY", "int"}, {"color", "Color | vector | list"}}, "None", "Draw pixel within an image", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Color p3 = Color_in(a.v(3), "color", a.line, a.col);
 		::ImageDrawPixel(p0, (int)a.i(1), (int)a.i(2), p3);
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawPixelV", {{"dst", "Image"}, {"position", "Vector2 | list"}, {"color", "Color | list"}}, "None", "Draw pixel within an image (Vector version)", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawPixelV", {{"dst", "Image"}, {"position", "Vector2 | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw pixel within an image (Vector version)", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "position", a.line, a.col);
 		Color p2 = Color_in(a.v(2), "color", a.line, a.col);
@@ -655,14 +655,14 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawLine", {{"dst", "Image"}, {"startPosX", "int"}, {"startPosY", "int"}, {"endPosX", "int"}, {"endPosY", "int"}, {"color", "Color | list"}}, "None", "Draw line within an image", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawLine", {{"dst", "Image"}, {"startPosX", "int"}, {"startPosY", "int"}, {"endPosX", "int"}, {"endPosY", "int"}, {"color", "Color | vector | list"}}, "None", "Draw line within an image", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Color p5 = Color_in(a.v(5), "color", a.line, a.col);
 		::ImageDrawLine(p0, (int)a.i(1), (int)a.i(2), (int)a.i(3), (int)a.i(4), p5);
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawLineV", {{"dst", "Image"}, {"start", "Vector2 | list"}, {"end", "Vector2 | list"}, {"color", "Color | list"}}, "None", "Draw line within an image (Vector version)", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawLineV", {{"dst", "Image"}, {"start", "Vector2 | vector | list"}, {"end", "Vector2 | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw line within an image (Vector version)", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "start", a.line, a.col);
 		Vector2 p2 = Vector2_in(a.v(2), "end", a.line, a.col);
@@ -671,7 +671,7 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawLineEx", {{"dst", "Image"}, {"start", "Vector2 | list"}, {"end", "Vector2 | list"}, {"thick", "int"}, {"color", "Color | list"}}, "None", "Draw a line defining thickness within an image", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawLineEx", {{"dst", "Image"}, {"start", "Vector2 | vector | list"}, {"end", "Vector2 | vector | list"}, {"thick", "int"}, {"color", "Color | vector | list"}}, "None", "Draw a line defining thickness within an image", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "start", a.line, a.col);
 		Vector2 p2 = Vector2_in(a.v(2), "end", a.line, a.col);
@@ -680,7 +680,7 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawLineStrip", {{"dst", "Image"}, {"points", "list[Vector2] | list"}, {"color", "Color | list"}}, "None", "Draw a lines sequence within an image", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawLineStrip", {{"dst", "Image"}, {"points", "list"}, {"color", "Color | vector | list"}}, "None", "Draw a lines sequence within an image", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		std::vector<Vector2> p1; for (const auto &e : listOf(a.v(1), "points", a.line, a.col)) p1.push_back(Vector2_in(e, "points", a.line, a.col));
 		Color p3 = Color_in(a.v(2), "color", a.line, a.col);
@@ -688,7 +688,7 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawTriangle", {{"dst", "Image"}, {"v1", "Vector2 | list"}, {"v2", "Vector2 | list"}, {"v3", "Vector2 | list"}, {"color", "Color | list"}}, "None", "Draw triangle within an image", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawTriangle", {{"dst", "Image"}, {"v1", "Vector2 | vector | list"}, {"v2", "Vector2 | vector | list"}, {"v3", "Vector2 | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw triangle within an image", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "v1", a.line, a.col);
 		Vector2 p2 = Vector2_in(a.v(2), "v2", a.line, a.col);
@@ -698,7 +698,7 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawTriangleGradient", {{"dst", "Image"}, {"v1", "Vector2 | list"}, {"v2", "Vector2 | list"}, {"v3", "Vector2 | list"}, {"c1", "Color | list"}, {"c2", "Color | list"}, {"c3", "Color | list"}}, "None", "Draw triangle with interpolated colors within an image", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawTriangleGradient", {{"dst", "Image"}, {"v1", "Vector2 | vector | list"}, {"v2", "Vector2 | vector | list"}, {"v3", "Vector2 | vector | list"}, {"c1", "Color | vector | list"}, {"c2", "Color | vector | list"}, {"c3", "Color | vector | list"}}, "None", "Draw triangle with interpolated colors within an image", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "v1", a.line, a.col);
 		Vector2 p2 = Vector2_in(a.v(2), "v2", a.line, a.col);
@@ -710,7 +710,7 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawTriangleLines", {{"dst", "Image"}, {"v1", "Vector2 | list"}, {"v2", "Vector2 | list"}, {"v3", "Vector2 | list"}, {"color", "Color | list"}}, "None", "Draw triangle outline within an image", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawTriangleLines", {{"dst", "Image"}, {"v1", "Vector2 | vector | list"}, {"v2", "Vector2 | vector | list"}, {"v3", "Vector2 | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw triangle outline within an image", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "v1", a.line, a.col);
 		Vector2 p2 = Vector2_in(a.v(2), "v2", a.line, a.col);
@@ -720,7 +720,7 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawTriangleFan", {{"dst", "Image"}, {"points", "list[Vector2] | list"}, {"color", "Color | list"}}, "None", "Draw a triangle fan defined by points within an image (first vertex is the center)", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawTriangleFan", {{"dst", "Image"}, {"points", "list"}, {"color", "Color | vector | list"}}, "None", "Draw a triangle fan defined by points within an image (first vertex is the center)", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		std::vector<Vector2> p1; for (const auto &e : listOf(a.v(1), "points", a.line, a.col)) p1.push_back(Vector2_in(e, "points", a.line, a.col));
 		Color p3 = Color_in(a.v(2), "color", a.line, a.col);
@@ -728,7 +728,7 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawTriangleStrip", {{"dst", "Image"}, {"points", "list[Vector2] | list"}, {"color", "Color | list"}}, "None", "Draw a triangle strip defined by points within an image", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawTriangleStrip", {{"dst", "Image"}, {"points", "list"}, {"color", "Color | vector | list"}}, "None", "Draw a triangle strip defined by points within an image", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		std::vector<Vector2> p1; for (const auto &e : listOf(a.v(1), "points", a.line, a.col)) p1.push_back(Vector2_in(e, "points", a.line, a.col));
 		Color p3 = Color_in(a.v(2), "color", a.line, a.col);
@@ -736,14 +736,14 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawRectangle", {{"dst", "Image"}, {"posX", "int"}, {"posY", "int"}, {"width", "int"}, {"height", "int"}, {"color", "Color | list"}}, "None", "Draw rectangle within an image", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawRectangle", {{"dst", "Image"}, {"posX", "int"}, {"posY", "int"}, {"width", "int"}, {"height", "int"}, {"color", "Color | vector | list"}}, "None", "Draw rectangle within an image", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Color p5 = Color_in(a.v(5), "color", a.line, a.col);
 		::ImageDrawRectangle(p0, (int)a.i(1), (int)a.i(2), (int)a.i(3), (int)a.i(4), p5);
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawRectangleV", {{"dst", "Image"}, {"position", "Vector2 | list"}, {"size", "Vector2 | list"}, {"color", "Color | list"}}, "None", "Draw rectangle within an image (Vector version)", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawRectangleV", {{"dst", "Image"}, {"position", "Vector2 | vector | list"}, {"size", "Vector2 | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw rectangle within an image (Vector version)", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "position", a.line, a.col);
 		Vector2 p2 = Vector2_in(a.v(2), "size", a.line, a.col);
@@ -752,7 +752,7 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawRectangleRec", {{"dst", "Image"}, {"rec", "Rectangle | list"}, {"color", "Color | list"}}, "None", "Draw rectangle within an image", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawRectangleRec", {{"dst", "Image"}, {"rec", "Rectangle | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw rectangle within an image", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Rectangle p1 = Rectangle_in(a.v(1), "rec", a.line, a.col);
 		Color p2 = Color_in(a.v(2), "color", a.line, a.col);
@@ -760,7 +760,7 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawRectanglePro", {{"dst", "Image"}, {"rec", "Rectangle | list"}, {"origin", "Vector2 | list"}, {"rotation", "float"}, {"color", "Color | list"}}, "None", "Draw a color-filled rectangle with pro parameters within and image", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawRectanglePro", {{"dst", "Image"}, {"rec", "Rectangle | vector | list"}, {"origin", "Vector2 | vector | list"}, {"rotation", "float"}, {"color", "Color | vector | list"}}, "None", "Draw a color-filled rectangle with pro parameters within and image", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Rectangle p1 = Rectangle_in(a.v(1), "rec", a.line, a.col);
 		Vector2 p2 = Vector2_in(a.v(2), "origin", a.line, a.col);
@@ -769,14 +769,14 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawRectangleLines", {{"dst", "Image"}, {"posX", "int"}, {"posY", "int"}, {"width", "int"}, {"height", "int"}, {"color", "Color | list"}}, "None", "Draw rectangle lines within an image", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawRectangleLines", {{"dst", "Image"}, {"posX", "int"}, {"posY", "int"}, {"width", "int"}, {"height", "int"}, {"color", "Color | vector | list"}}, "None", "Draw rectangle lines within an image", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Color p5 = Color_in(a.v(5), "color", a.line, a.col);
 		::ImageDrawRectangleLines(p0, (int)a.i(1), (int)a.i(2), (int)a.i(3), (int)a.i(4), p5);
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawRectangleLinesEx", {{"dst", "Image"}, {"rec", "Rectangle | list"}, {"thick", "int"}, {"color", "Color | list"}}, "None", "Draw rectangle lines within an image with line thickness", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawRectangleLinesEx", {{"dst", "Image"}, {"rec", "Rectangle | vector | list"}, {"thick", "int"}, {"color", "Color | vector | list"}}, "None", "Draw rectangle lines within an image with line thickness", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Rectangle p1 = Rectangle_in(a.v(1), "rec", a.line, a.col);
 		Color p3 = Color_in(a.v(3), "color", a.line, a.col);
@@ -784,7 +784,7 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawRectangleGradientEx", {{"dst", "Image"}, {"rec", "Rectangle | list"}, {"col1", "Color | list"}, {"col2", "Color | list"}, {"col3", "Color | list"}, {"col4", "Color | list"}}, "None", "Draw rectangle with gradient colors within an image, counter-clockwise color order", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawRectangleGradientEx", {{"dst", "Image"}, {"rec", "Rectangle | vector | list"}, {"col1", "Color | vector | list"}, {"col2", "Color | vector | list"}, {"col3", "Color | vector | list"}, {"col4", "Color | vector | list"}}, "None", "Draw rectangle with gradient colors within an image, counter-clockwise color order", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Rectangle p1 = Rectangle_in(a.v(1), "rec", a.line, a.col);
 		Color p2 = Color_in(a.v(2), "col1", a.line, a.col);
@@ -795,14 +795,14 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawCircle", {{"dst", "Image"}, {"centerX", "int"}, {"centerY", "int"}, {"radius", "int"}, {"color", "Color | list"}}, "None", "Draw a filled circle within an image", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawCircle", {{"dst", "Image"}, {"centerX", "int"}, {"centerY", "int"}, {"radius", "int"}, {"color", "Color | vector | list"}}, "None", "Draw a filled circle within an image", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Color p4 = Color_in(a.v(4), "color", a.line, a.col);
 		::ImageDrawCircle(p0, (int)a.i(1), (int)a.i(2), (int)a.i(3), p4);
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawCircleV", {{"dst", "Image"}, {"center", "Vector2 | list"}, {"radius", "int"}, {"color", "Color | list"}}, "None", "Draw a filled circle within an image (Vector version)", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawCircleV", {{"dst", "Image"}, {"center", "Vector2 | vector | list"}, {"radius", "int"}, {"color", "Color | vector | list"}}, "None", "Draw a filled circle within an image (Vector version)", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "center", a.line, a.col);
 		Color p3 = Color_in(a.v(3), "color", a.line, a.col);
@@ -810,14 +810,14 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawCircleLines", {{"dst", "Image"}, {"centerX", "int"}, {"centerY", "int"}, {"radius", "int"}, {"color", "Color | list"}}, "None", "Draw circle outline within an image", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawCircleLines", {{"dst", "Image"}, {"centerX", "int"}, {"centerY", "int"}, {"radius", "int"}, {"color", "Color | vector | list"}}, "None", "Draw circle outline within an image", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Color p4 = Color_in(a.v(4), "color", a.line, a.col);
 		::ImageDrawCircleLines(p0, (int)a.i(1), (int)a.i(2), (int)a.i(3), p4);
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawCircleLinesV", {{"dst", "Image"}, {"center", "Vector2 | list"}, {"radius", "int"}, {"color", "Color | list"}}, "None", "Draw circle outline within an image (Vector version)", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawCircleLinesV", {{"dst", "Image"}, {"center", "Vector2 | vector | list"}, {"radius", "int"}, {"color", "Color | vector | list"}}, "None", "Draw circle outline within an image (Vector version)", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "center", a.line, a.col);
 		Color p3 = Color_in(a.v(3), "color", a.line, a.col);
@@ -825,7 +825,7 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawCircleGradient", {{"dst", "Image"}, {"center", "Vector2 | list"}, {"radius", "float"}, {"inner", "Color | list"}, {"outer", "Color | list"}}, "None", "Draw a gradient-filled circle within an image", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawCircleGradient", {{"dst", "Image"}, {"center", "Vector2 | vector | list"}, {"radius", "float"}, {"inner", "Color | vector | list"}, {"outer", "Color | vector | list"}}, "None", "Draw a gradient-filled circle within an image", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "center", a.line, a.col);
 		Color p3 = Color_in(a.v(3), "inner", a.line, a.col);
@@ -834,7 +834,7 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawImage", {{"dst", "Image"}, {"src", "Image"}, {"posX", "int"}, {"posY", "int"}, {"tint", "Color | list"}}, "None", "Draw an image within an image", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawImage", {{"dst", "Image"}, {"src", "Image"}, {"posX", "int"}, {"posY", "int"}, {"tint", "Color | vector | list"}}, "None", "Draw an image within an image", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Image p1 = *Image_ptr(a.v(1), a.line, a.col);
 		Color p4 = Color_in(a.v(4), "tint", a.line, a.col);
@@ -842,7 +842,7 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawImageEx", {{"dst", "Image"}, {"src", "Image"}, {"position", "Vector2 | list"}, {"rotation", "float"}, {"scale", "float"}, {"tint", "Color | list"}}, "None", "Draw an image with scaling and rotation within an image", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawImageEx", {{"dst", "Image"}, {"src", "Image"}, {"position", "Vector2 | vector | list"}, {"rotation", "float"}, {"scale", "float"}, {"tint", "Color | vector | list"}}, "None", "Draw an image with scaling and rotation within an image", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Image p1 = *Image_ptr(a.v(1), a.line, a.col);
 		Vector2 p2 = Vector2_in(a.v(2), "position", a.line, a.col);
@@ -851,7 +851,7 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawImageRec", {{"dst", "Image"}, {"src", "Image"}, {"srcRec", "Rectangle | list"}, {"position", "Vector2 | list"}, {"tint", "Color | list"}}, "None", "Draw a part of an image defined by a rectangle within an image", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawImageRec", {{"dst", "Image"}, {"src", "Image"}, {"srcRec", "Rectangle | vector | list"}, {"position", "Vector2 | vector | list"}, {"tint", "Color | vector | list"}}, "None", "Draw a part of an image defined by a rectangle within an image", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Image p1 = *Image_ptr(a.v(1), a.line, a.col);
 		Rectangle p2 = Rectangle_in(a.v(2), "srcRec", a.line, a.col);
@@ -861,7 +861,7 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawImagePro", {{"dst", "Image"}, {"src", "Image"}, {"srcRec", "Rectangle | list"}, {"dstRec", "Rectangle | list"}, {"origin", "Vector2 | list"}, {"rotation", "float"}, {"tint", "Color | list"}}, "None", "Draw a part of an image defined by a rectangle into destination rectangle, with scaling and rotation, within an image", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawImagePro", {{"dst", "Image"}, {"src", "Image"}, {"srcRec", "Rectangle | vector | list"}, {"dstRec", "Rectangle | vector | list"}, {"origin", "Vector2 | vector | list"}, {"rotation", "float"}, {"tint", "Color | vector | list"}}, "None", "Draw a part of an image defined by a rectangle into destination rectangle, with scaling and rotation, within an image", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Image p1 = *Image_ptr(a.v(1), a.line, a.col);
 		Rectangle p2 = Rectangle_in(a.v(2), "srcRec", a.line, a.col);
@@ -872,8 +872,8 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawText", {{"dst", "Image"}, {"text", "str"}, {"posX", "int"}, {"posY", "int"}, {"fontSize", "int"}, {"color", "Color | list"}}, "None", "Draw text (using default font) within an image (destination)", [](Args &a) -> Value {
-		needWindow("ImageDrawText", a.line, a.col);
+	bindAs(m, "ImageDrawText", {{"dst", "Image"}, {"text", "str"}, {"posX", "int"}, {"posY", "int"}, {"fontSize", "int"}, {"color", "Color | vector | list"}}, "None", "Draw text (using default font) within an image (destination)", [](Args &a) -> Value {
+		needWindow("Image.draw_text", a.line, a.col);
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		std::string s1 = a.s(1);
 		Color p5 = Color_in(a.v(5), "color", a.line, a.col);
@@ -881,8 +881,8 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawTextEx", {{"dst", "Image"}, {"font", "Font"}, {"text", "str"}, {"position", "Vector2 | list"}, {"fontSize", "float"}, {"spacing", "float"}, {"tint", "Color | list"}}, "None", "Draw text (custom sprite font) within an image (destination)", [](Args &a) -> Value {
-		needWindow("ImageDrawTextEx", a.line, a.col);
+	bindAs(m, "ImageDrawTextEx", {{"dst", "Image"}, {"font", "Font"}, {"text", "str"}, {"position", "Vector2 | vector | list"}, {"fontSize", "float"}, {"spacing", "float"}, {"tint", "Color | vector | list"}}, "None", "Draw text (custom sprite font) within an image (destination)", [](Args &a) -> Value {
+		needWindow("Image.draw_text_ex", a.line, a.col);
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Font p1 = *Font_ptr(a.v(1), a.line, a.col);
 		std::string s2 = a.s(2);
@@ -892,7 +892,7 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("ImageDrawTextPro", {{"dst", "Image"}, {"font", "Font"}, {"text", "str"}, {"position", "Vector2 | list"}, {"origin", "Vector2 | list"}, {"rotation", "float"}, {"fontSize", "float"}, {"spacing", "float"}, {"tint", "Color | list"}}, "None", "Draw text using Font and pro parameters (rotation)", [](Args &a) -> Value {
+	bindAs(m, "ImageDrawTextPro", {{"dst", "Image"}, {"font", "Font"}, {"text", "str"}, {"position", "Vector2 | vector | list"}, {"origin", "Vector2 | vector | list"}, {"rotation", "float"}, {"fontSize", "float"}, {"spacing", "float"}, {"tint", "Color | vector | list"}}, "None", "Draw text using Font and pro parameters (rotation)", [](Args &a) -> Value {
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		Font p1 = *Font_ptr(a.v(1), a.line, a.col);
 		std::string s2 = a.s(2);
@@ -903,89 +903,89 @@ void registerGenerated1(Module &m) {
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("LoadTexture", {{"fileName", "str"}}, "Texture", "Load texture from file into GPU memory (VRAM)", [](Args &a) -> Value {
-		needWindow("LoadTexture", a.line, a.col);
-		fileMustExist("LoadTexture", a.s(0), a.line, a.col);
+	bindAs(m, "LoadTexture", {{"fileName", "str"}}, "Texture", "Load texture from file into GPU memory (VRAM)", [](Args &a) -> Value {
+		needWindow("Raylib.Texture", a.line, a.col);
+		fileMustExist("Raylib.Texture", a.s(0), a.line, a.col);
 		std::string s0 = a.s(0);
 		Texture r = ::LoadTexture(s0.c_str());
-		return Texture_new(r, "LoadTexture", a.line, a.col);
+		return Texture_new(r, "Raylib.Texture", a.line, a.col);
 	});
-	m.fn("LoadTextureFromImage", {{"image", "Image"}}, "Texture", "Load texture from image data", [](Args &a) -> Value {
-		needWindow("LoadTextureFromImage", a.line, a.col);
+	bindAs(m, "LoadTextureFromImage", {{"image", "Image"}}, "Texture", "Load texture from image data", [](Args &a) -> Value {
+		needWindow("Image.to_texture", a.line, a.col);
 		Image p0 = *Image_ptr(a.v(0), a.line, a.col);
 		Texture r = ::LoadTextureFromImage(p0);
-		return Texture_new(r, "LoadTextureFromImage", a.line, a.col);
+		return Texture_new(r, "Image.to_texture", a.line, a.col);
 	});
-	m.fn("LoadTextureCubemap", {{"image", "Image"}, {"layout", "int"}}, "Texture", "Load cubemap from image, multiple image cubemap layouts supported", [](Args &a) -> Value {
-		needWindow("LoadTextureCubemap", a.line, a.col);
+	bindAs(m, "LoadTextureCubemap", {{"image", "Image"}, {"layout", "int"}}, "Texture", "Load cubemap from image, multiple image cubemap layouts supported", [](Args &a) -> Value {
+		needWindow("Image.to_cubemap", a.line, a.col);
 		Image p0 = *Image_ptr(a.v(0), a.line, a.col);
 		Texture r = ::LoadTextureCubemap(p0, (int)a.i(1));
-		return Texture_new(r, "LoadTextureCubemap", a.line, a.col);
+		return Texture_new(r, "Image.to_cubemap", a.line, a.col);
 	});
-	m.fn("LoadRenderTexture", {{"width", "int"}, {"height", "int"}}, "RenderTexture", "Load texture for rendering (framebuffer)", [](Args &a) -> Value {
-		needWindow("LoadRenderTexture", a.line, a.col);
+	bindAs(m, "LoadRenderTexture", {{"width", "int"}, {"height", "int"}}, "RenderTexture", "Load texture for rendering (framebuffer)", [](Args &a) -> Value {
+		needWindow("Raylib.RenderTexture", a.line, a.col);
 		RenderTexture r = ::LoadRenderTexture((int)a.i(0), (int)a.i(1));
-		return RenderTexture_new(r, "LoadRenderTexture", a.line, a.col);
+		return RenderTexture_new(r, "Raylib.RenderTexture", a.line, a.col);
 	});
-	m.fn("LoadRenderTextureEx", {{"width", "int"}, {"height", "int"}, {"format", "int"}}, "RenderTexture", "Load texture for rendering (framebuffer), with specific format", [](Args &a) -> Value {
-		needWindow("LoadRenderTextureEx", a.line, a.col);
+	bindAs(m, "LoadRenderTextureEx", {{"width", "int"}, {"height", "int"}, {"format", "int"}}, "RenderTexture", "Load texture for rendering (framebuffer), with specific format", [](Args &a) -> Value {
+		needWindow("RenderTexture.with_depth", a.line, a.col);
 		RenderTexture r = ::LoadRenderTextureEx((int)a.i(0), (int)a.i(1), (int)a.i(2));
-		return RenderTexture_new(r, "LoadRenderTextureEx", a.line, a.col);
+		return RenderTexture_new(r, "RenderTexture.with_depth", a.line, a.col);
 	});
-	m.fn("IsTextureValid", {{"texture", "Texture"}}, "bool", "Check if texture is valid (loaded in GPU)", [](Args &a) -> Value {
+	bindAs(m, "IsTextureValid", {{"texture", "Texture"}}, "bool", "Check if texture is valid (loaded in GPU)", [](Args &a) -> Value {
 		Texture p0 = *Texture_ptr(a.v(0), a.line, a.col);
 		bool r = ::IsTextureValid(p0);
 		return Value::Bool(r);
 	});
-	m.fn("IsRenderTextureValid", {{"target", "RenderTexture"}}, "bool", "Check if render texture is valid (loaded in GPU)", [](Args &a) -> Value {
+	bindAs(m, "IsRenderTextureValid", {{"target", "RenderTexture"}}, "bool", "Check if render texture is valid (loaded in GPU)", [](Args &a) -> Value {
 		RenderTexture p0 = *RenderTexture_ptr(a.v(0), a.line, a.col);
 		bool r = ::IsRenderTextureValid(p0);
 		return Value::Bool(r);
 	});
-	m.fn("GenTextureMipmaps", {{"texture", "Texture"}}, "None", "Generate GPU mipmaps for a texture", [](Args &a) -> Value {
-		needWindow("GenTextureMipmaps", a.line, a.col);
+	bindAs(m, "GenTextureMipmaps", {{"texture", "Texture"}}, "None", "Generate GPU mipmaps for a texture", [](Args &a) -> Value {
+		needWindow("Texture.gen_mipmaps", a.line, a.col);
 		Texture *p0 = Texture_ptr(a.v(0), a.line, a.col);
 		::GenTextureMipmaps(p0);
 		Texture_out(a.v(0));
 		return Value::None();
 	});
-	m.fn("SetTextureFilter", {{"texture", "Texture"}, {"filter", "int"}}, "None", "Set texture scaling filter mode", [](Args &a) -> Value {
-		needWindow("SetTextureFilter", a.line, a.col);
+	bindAs(m, "SetTextureFilter", {{"texture", "Texture"}, {"filter", "int"}}, "None", "Set texture scaling filter mode", [](Args &a) -> Value {
+		needWindow("Texture.set_filter", a.line, a.col);
 		Texture p0 = *Texture_ptr(a.v(0), a.line, a.col);
 		::SetTextureFilter(p0, (int)a.i(1));
 		return Value::None();
 	});
-	m.fn("SetTextureWrap", {{"texture", "Texture"}, {"wrap", "int"}}, "None", "Set texture wrapping mode", [](Args &a) -> Value {
-		needWindow("SetTextureWrap", a.line, a.col);
+	bindAs(m, "SetTextureWrap", {{"texture", "Texture"}, {"wrap", "int"}}, "None", "Set texture wrapping mode", [](Args &a) -> Value {
+		needWindow("Texture.set_wrap", a.line, a.col);
 		Texture p0 = *Texture_ptr(a.v(0), a.line, a.col);
 		::SetTextureWrap(p0, (int)a.i(1));
 		return Value::None();
 	});
-	m.fn("DrawTexture", {{"texture", "Texture"}, {"posX", "int"}, {"posY", "int"}, {"tint", "Color | list"}}, "None", "Draw a Texture2D", [](Args &a) -> Value {
-		needWindow("DrawTexture", a.line, a.col);
+	bindAs(m, "DrawTexture", {{"texture", "Texture"}, {"posX", "int"}, {"posY", "int"}, {"tint", "Color | vector | list"}}, "None", "Draw a Texture2D", [](Args &a) -> Value {
+		needWindow("Texture.draw", a.line, a.col);
 		Texture p0 = *Texture_ptr(a.v(0), a.line, a.col);
 		Color p3 = Color_in(a.v(3), "tint", a.line, a.col);
 		::DrawTexture(p0, (int)a.i(1), (int)a.i(2), p3);
 		return Value::None();
 	});
-	m.fn("DrawTextureV", {{"texture", "Texture"}, {"position", "Vector2 | list"}, {"tint", "Color | list"}}, "None", "Draw a Texture2D with position defined as Vector2", [](Args &a) -> Value {
-		needWindow("DrawTextureV", a.line, a.col);
+	bindAs(m, "DrawTextureV", {{"texture", "Texture"}, {"position", "Vector2 | vector | list"}, {"tint", "Color | vector | list"}}, "None", "Draw a Texture2D with position defined as Vector2", [](Args &a) -> Value {
+		needWindow("Texture.draw_v", a.line, a.col);
 		Texture p0 = *Texture_ptr(a.v(0), a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "position", a.line, a.col);
 		Color p2 = Color_in(a.v(2), "tint", a.line, a.col);
 		::DrawTextureV(p0, p1, p2);
 		return Value::None();
 	});
-	m.fn("DrawTextureEx", {{"texture", "Texture"}, {"position", "Vector2 | list"}, {"rotation", "float"}, {"scale", "float"}, {"tint", "Color | list"}}, "None", "Draw a Texture2D with rotation and scale", [](Args &a) -> Value {
-		needWindow("DrawTextureEx", a.line, a.col);
+	bindAs(m, "DrawTextureEx", {{"texture", "Texture"}, {"position", "Vector2 | vector | list"}, {"rotation", "float"}, {"scale", "float"}, {"tint", "Color | vector | list"}}, "None", "Draw a Texture2D with rotation and scale", [](Args &a) -> Value {
+		needWindow("Texture.draw_ex", a.line, a.col);
 		Texture p0 = *Texture_ptr(a.v(0), a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "position", a.line, a.col);
 		Color p4 = Color_in(a.v(4), "tint", a.line, a.col);
 		::DrawTextureEx(p0, p1, (float)a.f(2), (float)a.f(3), p4);
 		return Value::None();
 	});
-	m.fn("DrawTextureRec", {{"texture", "Texture"}, {"rec", "Rectangle | list"}, {"position", "Vector2 | list"}, {"tint", "Color | list"}}, "None", "Draw a part of a texture defined by a rectangle", [](Args &a) -> Value {
-		needWindow("DrawTextureRec", a.line, a.col);
+	bindAs(m, "DrawTextureRec", {{"texture", "Texture"}, {"rec", "Rectangle | vector | list"}, {"position", "Vector2 | vector | list"}, {"tint", "Color | vector | list"}}, "None", "Draw a part of a texture defined by a rectangle", [](Args &a) -> Value {
+		needWindow("Texture.draw_rec", a.line, a.col);
 		Texture p0 = *Texture_ptr(a.v(0), a.line, a.col);
 		Rectangle p1 = Rectangle_in(a.v(1), "rec", a.line, a.col);
 		Vector2 p2 = Vector2_in(a.v(2), "position", a.line, a.col);
@@ -993,8 +993,8 @@ void registerGenerated1(Module &m) {
 		::DrawTextureRec(p0, p1, p2, p3);
 		return Value::None();
 	});
-	m.fn("DrawTexturePro", {{"texture", "Texture"}, {"srcrec", "Rectangle | list"}, {"dstrec", "Rectangle | list"}, {"origin", "Vector2 | list"}, {"rotation", "float"}, {"tint", "Color | list"}}, "None", "Draw a part of a texture defined by a source rectangle to destination rectangle, with scaling and rotation", [](Args &a) -> Value {
-		needWindow("DrawTexturePro", a.line, a.col);
+	bindAs(m, "DrawTexturePro", {{"texture", "Texture"}, {"srcrec", "Rectangle | vector | list"}, {"dstrec", "Rectangle | vector | list"}, {"origin", "Vector2 | vector | list"}, {"rotation", "float"}, {"tint", "Color | vector | list"}}, "None", "Draw a part of a texture defined by a source rectangle to destination rectangle, with scaling and rotation", [](Args &a) -> Value {
+		needWindow("Texture.draw_pro", a.line, a.col);
 		Texture p0 = *Texture_ptr(a.v(0), a.line, a.col);
 		Rectangle p1 = Rectangle_in(a.v(1), "srcrec", a.line, a.col);
 		Rectangle p2 = Rectangle_in(a.v(2), "dstrec", a.line, a.col);
@@ -1003,8 +1003,8 @@ void registerGenerated1(Module &m) {
 		::DrawTexturePro(p0, p1, p2, p3, (float)a.f(4), p5);
 		return Value::None();
 	});
-	m.fn("DrawTextureNPatch", {{"texture", "Texture"}, {"nPatchInfo", "NPatchInfo | list"}, {"dstrec", "Rectangle | list"}, {"origin", "Vector2 | list"}, {"rotation", "float"}, {"tint", "Color | list"}}, "None", "Draw a texture (or part of it) that stretches or shrinks nicely", [](Args &a) -> Value {
-		needWindow("DrawTextureNPatch", a.line, a.col);
+	bindAs(m, "DrawTextureNPatch", {{"texture", "Texture"}, {"nPatchInfo", "NPatchInfo | vector | list"}, {"dstrec", "Rectangle | vector | list"}, {"origin", "Vector2 | vector | list"}, {"rotation", "float"}, {"tint", "Color | vector | list"}}, "None", "Draw a texture (or part of it) that stretches or shrinks nicely", [](Args &a) -> Value {
+		needWindow("Texture.draw_npatch", a.line, a.col);
 		Texture p0 = *Texture_ptr(a.v(0), a.line, a.col);
 		NPatchInfo p1 = NPatchInfo_in(a.v(1), "nPatchInfo", a.line, a.col);
 		Rectangle p2 = Rectangle_in(a.v(2), "dstrec", a.line, a.col);
@@ -1013,124 +1013,124 @@ void registerGenerated1(Module &m) {
 		::DrawTextureNPatch(p0, p1, p2, p3, (float)a.f(4), p5);
 		return Value::None();
 	});
-	m.fn("ColorIsEqual", {{"col1", "Color | list"}, {"col2", "Color | list"}}, "bool", "Check if two colors are equal", [](Args &a) -> Value {
+	bindAs(m, "ColorIsEqual", {{"col1", "Color | vector | list"}, {"col2", "Color | vector | list"}}, "bool", "Check if two colors are equal", [](Args &a) -> Value {
 		Color p0 = Color_in(a.v(0), "col1", a.line, a.col);
 		Color p1 = Color_in(a.v(1), "col2", a.line, a.col);
 		bool r = ::ColorIsEqual(p0, p1);
 		return Value::Bool(r);
 	});
-	m.fn("Fade", {{"color", "Color | list"}, {"alpha", "float"}}, "Color", "Get color with alpha applied, alpha goes from 0.0f to 1.0f", [](Args &a) -> Value {
+	bindAs(m, "Fade", {{"color", "Color | vector | list"}, {"alpha", "float"}}, "Color", "Get color with alpha applied, alpha goes from 0.0f to 1.0f", [](Args &a) -> Value {
 		Color p0 = Color_in(a.v(0), "color", a.line, a.col);
 		Color r = ::Fade(p0, (float)a.f(1));
 		return Color_out(r);
 	});
-	m.fn("ColorToInt", {{"color", "Color | list"}}, "int", "Get hexadecimal value for a Color (0xRRGGBBAA)", [](Args &a) -> Value {
+	bindAs(m, "ColorToInt", {{"color", "Color | vector | list"}}, "int", "Get hexadecimal value for a Color (0xRRGGBBAA)", [](Args &a) -> Value {
 		Color p0 = Color_in(a.v(0), "color", a.line, a.col);
 		long long r = (long long)::ColorToInt(p0);
 		return Value::Int(r);
 	});
-	m.fn("ColorNormalize", {{"color", "Color | list"}}, "Vector4", "Get Color normalized as float [0..1]", [](Args &a) -> Value {
+	bindAs(m, "ColorNormalize", {{"color", "Color | vector | list"}}, "Vector4", "Get Color normalized as float [0..1]", [](Args &a) -> Value {
 		Color p0 = Color_in(a.v(0), "color", a.line, a.col);
 		Vector4 r = ::ColorNormalize(p0);
 		return Vector4_out(r);
 	});
-	m.fn("ColorFromNormalized", {{"normalized", "Vector4 | list"}}, "Color", "Get Color from normalized values [0..1]", [](Args &a) -> Value {
+	bindAs(m, "ColorFromNormalized", {{"normalized", "Vector4 | vector | list"}}, "Color", "Get Color from normalized values [0..1]", [](Args &a) -> Value {
 		Vector4 p0 = Vector4_in(a.v(0), "normalized", a.line, a.col);
 		Color r = ::ColorFromNormalized(p0);
 		return Color_out(r);
 	});
-	m.fn("ColorToHSV", {{"color", "Color | list"}}, "Vector3", "Get HSV values for a Color, hue [0..360], saturation/value [0..1]", [](Args &a) -> Value {
+	bindAs(m, "ColorToHSV", {{"color", "Color | vector | list"}}, "Vector3", "Get HSV values for a Color, hue [0..360], saturation/value [0..1]", [](Args &a) -> Value {
 		Color p0 = Color_in(a.v(0), "color", a.line, a.col);
 		Vector3 r = ::ColorToHSV(p0);
 		return Vector3_out(r);
 	});
-	m.fn("ColorFromHSV", {{"hue", "float"}, {"saturation", "float"}, {"value", "float"}}, "Color", "Get a Color from HSV values, hue [0..360], saturation/value [0..1]", [](Args &a) -> Value {
+	bindAs(m, "ColorFromHSV", {{"hue", "float"}, {"saturation", "float"}, {"value", "float"}}, "Color", "Get a Color from HSV values, hue [0..360], saturation/value [0..1]", [](Args &a) -> Value {
 		Color r = ::ColorFromHSV((float)a.f(0), (float)a.f(1), (float)a.f(2));
 		return Color_out(r);
 	});
-	m.fn("ColorTint", {{"color", "Color | list"}, {"tint", "Color | list"}}, "Color", "Get color multiplied with another color", [](Args &a) -> Value {
+	bindAs(m, "ColorTint", {{"color", "Color | vector | list"}, {"tint", "Color | vector | list"}}, "Color", "Get color multiplied with another color", [](Args &a) -> Value {
 		Color p0 = Color_in(a.v(0), "color", a.line, a.col);
 		Color p1 = Color_in(a.v(1), "tint", a.line, a.col);
 		Color r = ::ColorTint(p0, p1);
 		return Color_out(r);
 	});
-	m.fn("ColorBrightness", {{"color", "Color | list"}, {"factor", "float"}}, "Color", "Get color with brightness correction, brightness factor goes from -1.0f to 1.0f", [](Args &a) -> Value {
+	bindAs(m, "ColorBrightness", {{"color", "Color | vector | list"}, {"factor", "float"}}, "Color", "Get color with brightness correction, brightness factor goes from -1.0f to 1.0f", [](Args &a) -> Value {
 		Color p0 = Color_in(a.v(0), "color", a.line, a.col);
 		Color r = ::ColorBrightness(p0, (float)a.f(1));
 		return Color_out(r);
 	});
-	m.fn("ColorContrast", {{"color", "Color | list"}, {"contrast", "float"}}, "Color", "Get color with contrast correction, contrast values between -1.0f and 1.0f", [](Args &a) -> Value {
+	bindAs(m, "ColorContrast", {{"color", "Color | vector | list"}, {"contrast", "float"}}, "Color", "Get color with contrast correction, contrast values between -1.0f and 1.0f", [](Args &a) -> Value {
 		Color p0 = Color_in(a.v(0), "color", a.line, a.col);
 		Color r = ::ColorContrast(p0, (float)a.f(1));
 		return Color_out(r);
 	});
-	m.fn("ColorAlpha", {{"color", "Color | list"}, {"alpha", "float"}}, "Color", "Get color with alpha applied, alpha goes from 0.0f to 1.0f", [](Args &a) -> Value {
+	bindAs(m, "ColorAlpha", {{"color", "Color | vector | list"}, {"alpha", "float"}}, "Color", "Get color with alpha applied, alpha goes from 0.0f to 1.0f", [](Args &a) -> Value {
 		Color p0 = Color_in(a.v(0), "color", a.line, a.col);
 		Color r = ::ColorAlpha(p0, (float)a.f(1));
 		return Color_out(r);
 	});
-	m.fn("ColorAlphaBlend", {{"dst", "Color | list"}, {"src", "Color | list"}, {"tint", "Color | list"}}, "Color", "Get src alpha-blended into dst color with tint", [](Args &a) -> Value {
+	bindAs(m, "ColorAlphaBlend", {{"dst", "Color | vector | list"}, {"src", "Color | vector | list"}, {"tint", "Color | vector | list"}}, "Color", "Get src alpha-blended into dst color with tint", [](Args &a) -> Value {
 		Color p0 = Color_in(a.v(0), "dst", a.line, a.col);
 		Color p1 = Color_in(a.v(1), "src", a.line, a.col);
 		Color p2 = Color_in(a.v(2), "tint", a.line, a.col);
 		Color r = ::ColorAlphaBlend(p0, p1, p2);
 		return Color_out(r);
 	});
-	m.fn("ColorLerp", {{"color1", "Color | list"}, {"color2", "Color | list"}, {"factor", "float"}}, "Color", "Get color lerp interpolation between two colors, factor [0.0f..1.0f]", [](Args &a) -> Value {
+	bindAs(m, "ColorLerp", {{"color1", "Color | vector | list"}, {"color2", "Color | vector | list"}, {"factor", "float"}}, "Color", "Get color lerp interpolation between two colors, factor [0.0f..1.0f]", [](Args &a) -> Value {
 		Color p0 = Color_in(a.v(0), "color1", a.line, a.col);
 		Color p1 = Color_in(a.v(1), "color2", a.line, a.col);
 		Color r = ::ColorLerp(p0, p1, (float)a.f(2));
 		return Color_out(r);
 	});
-	m.fn("GetColor", {{"hexValue", "int"}}, "Color", "Get Color structure from hexadecimal value", [](Args &a) -> Value {
-		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("GetColor: hexValue must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
+	bindAs(m, "GetColor", {{"hexValue", "int"}}, "Color", "Get Color structure from hexadecimal value", [](Args &a) -> Value {
+		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Color.from_int: hexValue must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		Color r = ::GetColor((unsigned int)a.i(0));
 		return Color_out(r);
 	});
-	m.fn("GetPixelDataSize", {{"width", "int"}, {"height", "int"}, {"format", "int"}}, "int", "Get pixel data size in bytes for certain format", [](Args &a) -> Value {
+	bindAs(m, "GetPixelDataSize", {{"width", "int"}, {"height", "int"}, {"format", "int"}}, "int", "Get pixel data size in bytes for certain format", [](Args &a) -> Value {
 		long long r = (long long)::GetPixelDataSize((int)a.i(0), (int)a.i(1), (int)a.i(2));
 		return Value::Int(r);
 	});
-	m.fn("LoadFont", {{"fileName", "str"}}, "Font", "Load font from file into GPU memory (VRAM)", [](Args &a) -> Value {
-		needWindow("LoadFont", a.line, a.col);
-		fileMustExist("LoadFont", a.s(0), a.line, a.col);
+	bindAs(m, "LoadFont", {{"fileName", "str"}}, "Font", "Load font from file into GPU memory (VRAM)", [](Args &a) -> Value {
+		needWindow("Raylib.Font", a.line, a.col);
+		fileMustExist("Raylib.Font", a.s(0), a.line, a.col);
 		std::string s0 = a.s(0);
 		Font r = ::LoadFont(s0.c_str());
-		return Font_new(r, "LoadFont", a.line, a.col);
+		return Font_new(r, "Raylib.Font", a.line, a.col);
 	});
-	m.fn("LoadFontFromImage", {{"image", "Image"}, {"key", "Color | list"}, {"firstChar", "int"}}, "Font", "Load font from Image (XNA style)", [](Args &a) -> Value {
-		needWindow("LoadFontFromImage", a.line, a.col);
+	bindAs(m, "LoadFontFromImage", {{"image", "Image"}, {"key", "Color | vector | list"}, {"firstChar", "int"}}, "Font", "Load font from Image (XNA style)", [](Args &a) -> Value {
+		needWindow("Image.to_font", a.line, a.col);
 		Image p0 = *Image_ptr(a.v(0), a.line, a.col);
 		Color p1 = Color_in(a.v(1), "key", a.line, a.col);
 		Font r = ::LoadFontFromImage(p0, p1, (int)a.i(2));
-		return Font_new(r, "LoadFontFromImage", a.line, a.col);
+		return Font_new(r, "Image.to_font", a.line, a.col);
 	});
-	m.fn("IsFontValid", {{"font", "Font"}}, "bool", "Check if font is valid (font data loaded, WARNING: GPU texture not checked)", [](Args &a) -> Value {
+	bindAs(m, "IsFontValid", {{"font", "Font"}}, "bool", "Check if font is valid (font data loaded, WARNING: GPU texture not checked)", [](Args &a) -> Value {
 		Font p0 = *Font_ptr(a.v(0), a.line, a.col);
 		bool r = ::IsFontValid(p0);
 		return Value::Bool(r);
 	});
-	m.fn("ExportFontAsCode", {{"font", "Font"}, {"fileName", "str"}}, "bool", "Export font as code file, returns true on success", [](Args &a) -> Value {
-		needWindow("ExportFontAsCode", a.line, a.col);
+	bindAs(m, "ExportFontAsCode", {{"font", "Font"}, {"fileName", "str"}}, "bool", "Export font as code file, returns true on success", [](Args &a) -> Value {
+		needWindow("Font.export_as_code", a.line, a.col);
 		Font p0 = *Font_ptr(a.v(0), a.line, a.col);
 		std::string s1 = a.s(1);
 		bool r = ::ExportFontAsCode(p0, s1.c_str());
 		return Value::Bool(r);
 	});
-	m.fn("DrawFPS", {{"posX", "int"}, {"posY", "int"}}, "None", "Draw current FPS", [](Args &a) -> Value {
-		needWindow("DrawFPS", a.line, a.col);
+	bindAs(m, "DrawFPS", {{"posX", "int"}, {"posY", "int"}}, "None", "Draw current FPS", [](Args &a) -> Value {
+		needWindow("Window.draw_fps", a.line, a.col);
 		::DrawFPS((int)a.i(0), (int)a.i(1));
 		return Value::None();
 	});
-	m.fn("DrawText", {{"text", "str"}, {"posX", "int"}, {"posY", "int"}, {"fontSize", "int"}, {"color", "Color | list"}}, "None", "Draw text (using default font)", [](Args &a) -> Value {
-		needWindow("DrawText", a.line, a.col);
+	bindAs(m, "DrawText", {{"text", "str"}, {"posX", "int"}, {"posY", "int"}, {"fontSize", "int"}, {"color", "Color | vector | list"}}, "None", "Draw text (using default font)", [](Args &a) -> Value {
+		needWindow("Window.draw_text", a.line, a.col);
 		std::string s0 = a.s(0);
 		Color p4 = Color_in(a.v(4), "color", a.line, a.col);
 		::DrawText(s0.c_str(), (int)a.i(1), (int)a.i(2), (int)a.i(3), p4);
 		return Value::None();
 	});
-	m.fn("DrawTextEx", {{"font", "Font"}, {"text", "str"}, {"position", "Vector2 | list"}, {"fontSize", "float"}, {"spacing", "float"}, {"tint", "Color | list"}}, "None", "Draw text using font and additional parameters", [](Args &a) -> Value {
-		needWindow("DrawTextEx", a.line, a.col);
+	bindAs(m, "DrawTextEx", {{"font", "Font"}, {"text", "str"}, {"position", "Vector2 | vector | list"}, {"fontSize", "float"}, {"spacing", "float"}, {"tint", "Color | vector | list"}}, "None", "Draw text using font and additional parameters", [](Args &a) -> Value {
+		needWindow("Font.draw", a.line, a.col);
 		Font p0 = *Font_ptr(a.v(0), a.line, a.col);
 		std::string s1 = a.s(1);
 		Vector2 p2 = Vector2_in(a.v(2), "position", a.line, a.col);
@@ -1138,8 +1138,8 @@ void registerGenerated1(Module &m) {
 		::DrawTextEx(p0, s1.c_str(), p2, (float)a.f(3), (float)a.f(4), p5);
 		return Value::None();
 	});
-	m.fn("DrawTextPro", {{"font", "Font"}, {"text", "str"}, {"position", "Vector2 | list"}, {"origin", "Vector2 | list"}, {"rotation", "float"}, {"fontSize", "float"}, {"spacing", "float"}, {"tint", "Color | list"}}, "None", "Draw text using Font and pro parameters (rotation)", [](Args &a) -> Value {
-		needWindow("DrawTextPro", a.line, a.col);
+	bindAs(m, "DrawTextPro", {{"font", "Font"}, {"text", "str"}, {"position", "Vector2 | vector | list"}, {"origin", "Vector2 | vector | list"}, {"rotation", "float"}, {"fontSize", "float"}, {"spacing", "float"}, {"tint", "Color | vector | list"}}, "None", "Draw text using Font and pro parameters (rotation)", [](Args &a) -> Value {
+		needWindow("Font.draw_pro", a.line, a.col);
 		Font p0 = *Font_ptr(a.v(0), a.line, a.col);
 		std::string s1 = a.s(1);
 		Vector2 p2 = Vector2_in(a.v(2), "position", a.line, a.col);
@@ -1148,16 +1148,16 @@ void registerGenerated1(Module &m) {
 		::DrawTextPro(p0, s1.c_str(), p2, p3, (float)a.f(4), (float)a.f(5), (float)a.f(6), p7);
 		return Value::None();
 	});
-	m.fn("DrawTextCodepoint", {{"font", "Font"}, {"codepoint", "int"}, {"position", "Vector2 | list"}, {"fontSize", "float"}, {"tint", "Color | list"}}, "None", "Draw one character (codepoint)", [](Args &a) -> Value {
-		needWindow("DrawTextCodepoint", a.line, a.col);
+	bindAs(m, "DrawTextCodepoint", {{"font", "Font"}, {"codepoint", "int"}, {"position", "Vector2 | vector | list"}, {"fontSize", "float"}, {"tint", "Color | vector | list"}}, "None", "Draw one character (codepoint)", [](Args &a) -> Value {
+		needWindow("Font.draw_codepoint", a.line, a.col);
 		Font p0 = *Font_ptr(a.v(0), a.line, a.col);
 		Vector2 p2 = Vector2_in(a.v(2), "position", a.line, a.col);
 		Color p4 = Color_in(a.v(4), "tint", a.line, a.col);
 		::DrawTextCodepoint(p0, (int)a.i(1), p2, (float)a.f(3), p4);
 		return Value::None();
 	});
-	m.fn("DrawTextCodepoints", {{"font", "Font"}, {"codepoints", "list[int]"}, {"position", "Vector2 | list"}, {"fontSize", "float"}, {"spacing", "float"}, {"tint", "Color | list"}}, "None", "Draw multiple characters (codepoint)", [](Args &a) -> Value {
-		needWindow("DrawTextCodepoints", a.line, a.col);
+	bindAs(m, "DrawTextCodepoints", {{"font", "Font"}, {"codepoints", "list[int]"}, {"position", "Vector2 | vector | list"}, {"fontSize", "float"}, {"spacing", "float"}, {"tint", "Color | vector | list"}}, "None", "Draw multiple characters (codepoint)", [](Args &a) -> Value {
+		needWindow("Font.draw_codepoints", a.line, a.col);
 		Font p0 = *Font_ptr(a.v(0), a.line, a.col);
 		auto p1 = intsOf(a.v(1), "codepoints", a.line, a.col);
 		Vector2 p3 = Vector2_in(a.v(2), "position", a.line, a.col);
@@ -1165,64 +1165,64 @@ void registerGenerated1(Module &m) {
 		::DrawTextCodepoints(p0, p1.data(), (int)p1.size(), p3, (float)a.f(3), (float)a.f(4), p6);
 		return Value::None();
 	});
-	m.fn("SetTextLineSpacing", {{"spacing", "int"}}, "None", "Set vertical line spacing when drawing with line-breaks", [](Args &a) -> Value {
-		needWindow("SetTextLineSpacing", a.line, a.col);
+	bindAs(m, "SetTextLineSpacing", {{"spacing", "int"}}, "None", "Set vertical line spacing when drawing with line-breaks", [](Args &a) -> Value {
+		needWindow("Raylib.set_text_line_spacing", a.line, a.col);
 		::SetTextLineSpacing((int)a.i(0));
 		return Value::None();
 	});
-	m.fn("MeasureText", {{"text", "str"}, {"fontSize", "int"}}, "int", "Measure string width for default font", [](Args &a) -> Value {
-		needWindow("MeasureText", a.line, a.col);
+	bindAs(m, "MeasureText", {{"text", "str"}, {"fontSize", "int"}}, "int", "Measure string width for default font", [](Args &a) -> Value {
+		needWindow("Raylib.measure_text", a.line, a.col);
 		std::string s0 = a.s(0);
 		long long r = (long long)::MeasureText(s0.c_str(), (int)a.i(1));
 		return Value::Int(r);
 	});
-	m.fn("MeasureTextEx", {{"font", "Font"}, {"text", "str"}, {"fontSize", "float"}, {"spacing", "float"}}, "Vector2", "Measure string size for Font", [](Args &a) -> Value {
-		needWindow("MeasureTextEx", a.line, a.col);
+	bindAs(m, "MeasureTextEx", {{"font", "Font"}, {"text", "str"}, {"fontSize", "float"}, {"spacing", "float"}}, "Vector2", "Measure string size for Font", [](Args &a) -> Value {
+		needWindow("Font.measure", a.line, a.col);
 		Font p0 = *Font_ptr(a.v(0), a.line, a.col);
 		std::string s1 = a.s(1);
 		Vector2 r = ::MeasureTextEx(p0, s1.c_str(), (float)a.f(2), (float)a.f(3));
 		return Vector2_out(r);
 	});
-	m.fn("MeasureTextCodepoints", {{"font", "Font"}, {"codepoints", "list[int]"}, {"fontSize", "float"}, {"spacing", "float"}}, "Vector2", "Measure string size for an existing array of codepoints for Font", [](Args &a) -> Value {
-		needWindow("MeasureTextCodepoints", a.line, a.col);
+	bindAs(m, "MeasureTextCodepoints", {{"font", "Font"}, {"codepoints", "list[int]"}, {"fontSize", "float"}, {"spacing", "float"}}, "Vector2", "Measure string size for an existing array of codepoints for Font", [](Args &a) -> Value {
+		needWindow("Font.measure_codepoints", a.line, a.col);
 		Font p0 = *Font_ptr(a.v(0), a.line, a.col);
 		auto p1 = intsOf(a.v(1), "codepoints", a.line, a.col);
 		Vector2 r = ::MeasureTextCodepoints(p0, p1.data(), (int)p1.size(), (float)a.f(2), (float)a.f(3));
 		return Vector2_out(r);
 	});
-	m.fn("GetGlyphIndex", {{"font", "Font"}, {"codepoint", "int"}}, "int", "Get glyph index position in font for a codepoint (unicode character), fallback to '?' if not found", [](Args &a) -> Value {
+	bindAs(m, "GetGlyphIndex", {{"font", "Font"}, {"codepoint", "int"}}, "int", "Get glyph index position in font for a codepoint (unicode character), fallback to '?' if not found", [](Args &a) -> Value {
 		Font p0 = *Font_ptr(a.v(0), a.line, a.col);
 		long long r = (long long)::GetGlyphIndex(p0, (int)a.i(1));
 		return Value::Int(r);
 	});
-	m.fn("GetGlyphAtlasRec", {{"font", "Font"}, {"codepoint", "int"}}, "Rectangle", "Get glyph rectangle in font atlas for a codepoint (unicode character), fallback to '?' if not found", [](Args &a) -> Value {
+	bindAs(m, "GetGlyphAtlasRec", {{"font", "Font"}, {"codepoint", "int"}}, "Rectangle", "Get glyph rectangle in font atlas for a codepoint (unicode character), fallback to '?' if not found", [](Args &a) -> Value {
 		Font p0 = *Font_ptr(a.v(0), a.line, a.col);
 		Rectangle r = ::GetGlyphAtlasRec(p0, (int)a.i(1));
 		return Rectangle_out(r);
 	});
-	m.fn("GetCodepointCount", {{"text", "str"}}, "int", "Get total number of codepoints in a UTF-8 encoded string", [](Args &a) -> Value {
+	bindAs(m, "GetCodepointCount", {{"text", "str"}}, "int", "Get total number of codepoints in a UTF-8 encoded string", [](Args &a) -> Value {
 		std::string s0 = a.s(0);
 		long long r = (long long)::GetCodepointCount(s0.c_str());
 		return Value::Int(r);
 	});
-	m.fn("TextLength", {{"text", "str"}}, "int", "Get text length, checks for '\\0' ending", [](Args &a) -> Value {
+	bindAs(m, "TextLength", {{"text", "str"}}, "int", "Get text length, checks for '\\0' ending", [](Args &a) -> Value {
 		std::string s0 = a.s(0);
 		long long r = (long long)::TextLength(s0.c_str());
 		return Value::Int(r);
 	});
-	m.fn("TextSubtext", {{"text", "str"}, {"position", "int"}, {"length", "int"}}, "str", "Get a piece of a text string", [](Args &a) -> Value {
+	bindAs(m, "TextSubtext", {{"text", "str"}, {"position", "int"}, {"length", "int"}}, "str", "Get a piece of a text string", [](Args &a) -> Value {
 		std::string s0 = a.s(0);
 		const char *r = ::TextSubtext(s0.c_str(), (int)a.i(1), (int)a.i(2));
 		std::string s = r ? r : "";
 		return Value::String(s);
 	});
-	m.fn("TextRemoveSpaces", {{"text", "str"}}, "str", "Remove text spaces, concat words", [](Args &a) -> Value {
+	bindAs(m, "TextRemoveSpaces", {{"text", "str"}}, "str", "Remove text spaces, concat words", [](Args &a) -> Value {
 		std::string s0 = a.s(0);
 		const char *r = ::TextRemoveSpaces(s0.c_str());
 		std::string s = r ? r : "";
 		return Value::String(s);
 	});
-	m.fn("GetTextBetween", {{"text", "str"}, {"begin", "str"}, {"end", "str"}}, "str", "Get text between two strings", [](Args &a) -> Value {
+	bindAs(m, "GetTextBetween", {{"text", "str"}, {"begin", "str"}, {"end", "str"}}, "str", "Get text between two strings", [](Args &a) -> Value {
 		std::string s0 = a.s(0);
 		std::string s1 = a.s(1);
 		std::string s2 = a.s(2);
@@ -1230,7 +1230,7 @@ void registerGenerated1(Module &m) {
 		std::string s = r ? r : "";
 		return Value::String(s);
 	});
-	m.fn("TextReplace", {{"text", "str"}, {"search", "str"}, {"replacement", "str"}}, "str", "Replace text string with new string", [](Args &a) -> Value {
+	bindAs(m, "TextReplace", {{"text", "str"}, {"search", "str"}, {"replacement", "str"}}, "str", "Replace text string with new string", [](Args &a) -> Value {
 		std::string s0 = a.s(0);
 		std::string s1 = a.s(1);
 		std::string s2 = a.s(2);
@@ -1239,7 +1239,7 @@ void registerGenerated1(Module &m) {
 		MemFree((void *)r);
 		return Value::String(s);
 	});
-	m.fn("TextReplaceBetween", {{"text", "str"}, {"begin", "str"}, {"end", "str"}, {"replacement", "str"}}, "str", "Replace text between two specific strings", [](Args &a) -> Value {
+	bindAs(m, "TextReplaceBetween", {{"text", "str"}, {"begin", "str"}, {"end", "str"}, {"replacement", "str"}}, "str", "Replace text between two specific strings", [](Args &a) -> Value {
 		std::string s0 = a.s(0);
 		std::string s1 = a.s(1);
 		std::string s2 = a.s(2);
@@ -1249,7 +1249,7 @@ void registerGenerated1(Module &m) {
 		MemFree((void *)r);
 		return Value::String(s);
 	});
-	m.fn("TextInsert", {{"text", "str"}, {"insert", "str"}, {"position", "int"}}, "str", "Insert text in a defined byte position", [](Args &a) -> Value {
+	bindAs(m, "TextInsert", {{"text", "str"}, {"insert", "str"}, {"position", "int"}}, "str", "Insert text in a defined byte position", [](Args &a) -> Value {
 		std::string s0 = a.s(0);
 		std::string s1 = a.s(1);
 		const char *r = ::TextInsertAlloc(s0.c_str(), s1.c_str(), (int)a.i(2));
@@ -1257,77 +1257,77 @@ void registerGenerated1(Module &m) {
 		MemFree((void *)r);
 		return Value::String(s);
 	});
-	m.fn("TextFindIndex", {{"text", "str"}, {"search", "str"}}, "int", "Find first text occurrence within a string, -1 if not found", [](Args &a) -> Value {
+	bindAs(m, "TextFindIndex", {{"text", "str"}, {"search", "str"}}, "int", "Find first text occurrence within a string, -1 if not found", [](Args &a) -> Value {
 		std::string s0 = a.s(0);
 		std::string s1 = a.s(1);
 		long long r = (long long)::TextFindIndex(s0.c_str(), s1.c_str());
 		return Value::Int(r);
 	});
-	m.fn("TextToUpper", {{"text", "str"}}, "str", "Get upper case version of provided string", [](Args &a) -> Value {
+	bindAs(m, "TextToUpper", {{"text", "str"}}, "str", "Get upper case version of provided string", [](Args &a) -> Value {
 		std::string s0 = a.s(0);
 		const char *r = ::TextToUpper(s0.c_str());
 		std::string s = r ? r : "";
 		return Value::String(s);
 	});
-	m.fn("TextToLower", {{"text", "str"}}, "str", "Get lower case version of provided string", [](Args &a) -> Value {
+	bindAs(m, "TextToLower", {{"text", "str"}}, "str", "Get lower case version of provided string", [](Args &a) -> Value {
 		std::string s0 = a.s(0);
 		const char *r = ::TextToLower(s0.c_str());
 		std::string s = r ? r : "";
 		return Value::String(s);
 	});
-	m.fn("TextToPascal", {{"text", "str"}}, "str", "Get Pascal case notation version of provided string", [](Args &a) -> Value {
+	bindAs(m, "TextToPascal", {{"text", "str"}}, "str", "Get Pascal case notation version of provided string", [](Args &a) -> Value {
 		std::string s0 = a.s(0);
 		const char *r = ::TextToPascal(s0.c_str());
 		std::string s = r ? r : "";
 		return Value::String(s);
 	});
-	m.fn("TextToSnake", {{"text", "str"}}, "str", "Get Snake case notation version of provided string", [](Args &a) -> Value {
+	bindAs(m, "TextToSnake", {{"text", "str"}}, "str", "Get Snake case notation version of provided string", [](Args &a) -> Value {
 		std::string s0 = a.s(0);
 		const char *r = ::TextToSnake(s0.c_str());
 		std::string s = r ? r : "";
 		return Value::String(s);
 	});
-	m.fn("TextToCamel", {{"text", "str"}}, "str", "Get Camel case notation version of provided string", [](Args &a) -> Value {
+	bindAs(m, "TextToCamel", {{"text", "str"}}, "str", "Get Camel case notation version of provided string", [](Args &a) -> Value {
 		std::string s0 = a.s(0);
 		const char *r = ::TextToCamel(s0.c_str());
 		std::string s = r ? r : "";
 		return Value::String(s);
 	});
-	m.fn("TextToInteger", {{"text", "str"}}, "int", "Get integer value from text", [](Args &a) -> Value {
+	bindAs(m, "TextToInteger", {{"text", "str"}}, "int", "Get integer value from text", [](Args &a) -> Value {
 		std::string s0 = a.s(0);
 		long long r = (long long)::TextToInteger(s0.c_str());
 		return Value::Int(r);
 	});
-	m.fn("TextToFloat", {{"text", "str"}}, "float", "Get float value from text", [](Args &a) -> Value {
+	bindAs(m, "TextToFloat", {{"text", "str"}}, "float", "Get float value from text", [](Args &a) -> Value {
 		std::string s0 = a.s(0);
 		double r = ::TextToFloat(s0.c_str());
 		return Value::Float(r);
 	});
-	m.fn("DrawLine3D", {{"startPos", "Vector3 | list"}, {"endPos", "Vector3 | list"}, {"color", "Color | list"}}, "None", "Draw a line in 3D world space", [](Args &a) -> Value {
-		needWindow("DrawLine3D", a.line, a.col);
+	bindAs(m, "DrawLine3D", {{"startPos", "Vector3 | vector | list"}, {"endPos", "Vector3 | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw a line in 3D world space", [](Args &a) -> Value {
+		needWindow("Window.draw_line3d", a.line, a.col);
 		Vector3 p0 = Vector3_in(a.v(0), "startPos", a.line, a.col);
 		Vector3 p1 = Vector3_in(a.v(1), "endPos", a.line, a.col);
 		Color p2 = Color_in(a.v(2), "color", a.line, a.col);
 		::DrawLine3D(p0, p1, p2);
 		return Value::None();
 	});
-	m.fn("DrawPoint3D", {{"position", "Vector3 | list"}, {"color", "Color | list"}}, "None", "Draw a point in 3D space, actually a small line", [](Args &a) -> Value {
-		needWindow("DrawPoint3D", a.line, a.col);
+	bindAs(m, "DrawPoint3D", {{"position", "Vector3 | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw a point in 3D space, actually a small line", [](Args &a) -> Value {
+		needWindow("Window.draw_point3d", a.line, a.col);
 		Vector3 p0 = Vector3_in(a.v(0), "position", a.line, a.col);
 		Color p1 = Color_in(a.v(1), "color", a.line, a.col);
 		::DrawPoint3D(p0, p1);
 		return Value::None();
 	});
-	m.fn("DrawCircle3D", {{"center", "Vector3 | list"}, {"radius", "float"}, {"rotationAxis", "Vector3 | list"}, {"rotationAngle", "float"}, {"color", "Color | list"}}, "None", "Draw a circle in 3D world space", [](Args &a) -> Value {
-		needWindow("DrawCircle3D", a.line, a.col);
+	bindAs(m, "DrawCircle3D", {{"center", "Vector3 | vector | list"}, {"radius", "float"}, {"rotationAxis", "Vector3 | vector | list"}, {"rotationAngle", "float"}, {"color", "Color | vector | list"}}, "None", "Draw a circle in 3D world space", [](Args &a) -> Value {
+		needWindow("Window.draw_circle3d", a.line, a.col);
 		Vector3 p0 = Vector3_in(a.v(0), "center", a.line, a.col);
 		Vector3 p2 = Vector3_in(a.v(2), "rotationAxis", a.line, a.col);
 		Color p4 = Color_in(a.v(4), "color", a.line, a.col);
 		::DrawCircle3D(p0, (float)a.f(1), p2, (float)a.f(3), p4);
 		return Value::None();
 	});
-	m.fn("DrawTriangle3D", {{"v1", "Vector3 | list"}, {"v2", "Vector3 | list"}, {"v3", "Vector3 | list"}, {"color", "Color | list"}}, "None", "Draw a color-filled triangle, counter-clockwise vertex order", [](Args &a) -> Value {
-		needWindow("DrawTriangle3D", a.line, a.col);
+	bindAs(m, "DrawTriangle3D", {{"v1", "Vector3 | vector | list"}, {"v2", "Vector3 | vector | list"}, {"v3", "Vector3 | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw a color-filled triangle, counter-clockwise vertex order", [](Args &a) -> Value {
+		needWindow("Window.draw_triangle3d", a.line, a.col);
 		Vector3 p0 = Vector3_in(a.v(0), "v1", a.line, a.col);
 		Vector3 p1 = Vector3_in(a.v(1), "v2", a.line, a.col);
 		Vector3 p2 = Vector3_in(a.v(2), "v3", a.line, a.col);
@@ -1335,112 +1335,112 @@ void registerGenerated1(Module &m) {
 		::DrawTriangle3D(p0, p1, p2, p3);
 		return Value::None();
 	});
-	m.fn("DrawTriangleStrip3D", {{"points", "list[Vector3] | list"}, {"color", "Color | list"}}, "None", "Draw a triangle strip defined by points", [](Args &a) -> Value {
-		needWindow("DrawTriangleStrip3D", a.line, a.col);
+	bindAs(m, "DrawTriangleStrip3D", {{"points", "list"}, {"color", "Color | vector | list"}}, "None", "Draw a triangle strip defined by points", [](Args &a) -> Value {
+		needWindow("Window.draw_triangle_strip3d", a.line, a.col);
 		std::vector<Vector3> p0; for (const auto &e : listOf(a.v(0), "points", a.line, a.col)) p0.push_back(Vector3_in(e, "points", a.line, a.col));
 		Color p2 = Color_in(a.v(1), "color", a.line, a.col);
 		::DrawTriangleStrip3D(p0.data(), (int)p0.size(), p2);
 		return Value::None();
 	});
-	m.fn("DrawCube", {{"position", "Vector3 | list"}, {"width", "float"}, {"height", "float"}, {"length", "float"}, {"color", "Color | list"}}, "None", "Draw cube", [](Args &a) -> Value {
-		needWindow("DrawCube", a.line, a.col);
+	bindAs(m, "DrawCube", {{"position", "Vector3 | vector | list"}, {"width", "float"}, {"height", "float"}, {"length", "float"}, {"color", "Color | vector | list"}}, "None", "Draw cube", [](Args &a) -> Value {
+		needWindow("Window.draw_cube", a.line, a.col);
 		Vector3 p0 = Vector3_in(a.v(0), "position", a.line, a.col);
 		Color p4 = Color_in(a.v(4), "color", a.line, a.col);
 		::DrawCube(p0, (float)a.f(1), (float)a.f(2), (float)a.f(3), p4);
 		return Value::None();
 	});
-	m.fn("DrawCubeV", {{"position", "Vector3 | list"}, {"size", "Vector3 | list"}, {"color", "Color | list"}}, "None", "Draw cube (Vector version)", [](Args &a) -> Value {
-		needWindow("DrawCubeV", a.line, a.col);
+	bindAs(m, "DrawCubeV", {{"position", "Vector3 | vector | list"}, {"size", "Vector3 | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw cube (Vector version)", [](Args &a) -> Value {
+		needWindow("Window.draw_cube_v", a.line, a.col);
 		Vector3 p0 = Vector3_in(a.v(0), "position", a.line, a.col);
 		Vector3 p1 = Vector3_in(a.v(1), "size", a.line, a.col);
 		Color p2 = Color_in(a.v(2), "color", a.line, a.col);
 		::DrawCubeV(p0, p1, p2);
 		return Value::None();
 	});
-	m.fn("DrawCubeWires", {{"position", "Vector3 | list"}, {"width", "float"}, {"height", "float"}, {"length", "float"}, {"color", "Color | list"}}, "None", "Draw cube wires", [](Args &a) -> Value {
-		needWindow("DrawCubeWires", a.line, a.col);
+	bindAs(m, "DrawCubeWires", {{"position", "Vector3 | vector | list"}, {"width", "float"}, {"height", "float"}, {"length", "float"}, {"color", "Color | vector | list"}}, "None", "Draw cube wires", [](Args &a) -> Value {
+		needWindow("Window.draw_cube_wires", a.line, a.col);
 		Vector3 p0 = Vector3_in(a.v(0), "position", a.line, a.col);
 		Color p4 = Color_in(a.v(4), "color", a.line, a.col);
 		::DrawCubeWires(p0, (float)a.f(1), (float)a.f(2), (float)a.f(3), p4);
 		return Value::None();
 	});
-	m.fn("DrawCubeWiresV", {{"position", "Vector3 | list"}, {"size", "Vector3 | list"}, {"color", "Color | list"}}, "None", "Draw cube wires (Vector version)", [](Args &a) -> Value {
-		needWindow("DrawCubeWiresV", a.line, a.col);
+	bindAs(m, "DrawCubeWiresV", {{"position", "Vector3 | vector | list"}, {"size", "Vector3 | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw cube wires (Vector version)", [](Args &a) -> Value {
+		needWindow("Window.draw_cube_wires_v", a.line, a.col);
 		Vector3 p0 = Vector3_in(a.v(0), "position", a.line, a.col);
 		Vector3 p1 = Vector3_in(a.v(1), "size", a.line, a.col);
 		Color p2 = Color_in(a.v(2), "color", a.line, a.col);
 		::DrawCubeWiresV(p0, p1, p2);
 		return Value::None();
 	});
-	m.fn("DrawSphere", {{"centerPos", "Vector3 | list"}, {"radius", "float"}, {"color", "Color | list"}}, "None", "Draw sphere", [](Args &a) -> Value {
-		needWindow("DrawSphere", a.line, a.col);
+	bindAs(m, "DrawSphere", {{"centerPos", "Vector3 | vector | list"}, {"radius", "float"}, {"color", "Color | vector | list"}}, "None", "Draw sphere", [](Args &a) -> Value {
+		needWindow("Window.draw_sphere", a.line, a.col);
 		Vector3 p0 = Vector3_in(a.v(0), "centerPos", a.line, a.col);
 		Color p2 = Color_in(a.v(2), "color", a.line, a.col);
 		::DrawSphere(p0, (float)a.f(1), p2);
 		return Value::None();
 	});
-	m.fn("DrawSphereEx", {{"centerPos", "Vector3 | list"}, {"radius", "float"}, {"rings", "int"}, {"slices", "int"}, {"color", "Color | list"}}, "None", "Draw sphere with defined rings and slices", [](Args &a) -> Value {
-		needWindow("DrawSphereEx", a.line, a.col);
+	bindAs(m, "DrawSphereEx", {{"centerPos", "Vector3 | vector | list"}, {"radius", "float"}, {"rings", "int"}, {"slices", "int"}, {"color", "Color | vector | list"}}, "None", "Draw sphere with defined rings and slices", [](Args &a) -> Value {
+		needWindow("Window.draw_sphere_ex", a.line, a.col);
 		Vector3 p0 = Vector3_in(a.v(0), "centerPos", a.line, a.col);
 		Color p4 = Color_in(a.v(4), "color", a.line, a.col);
 		::DrawSphereEx(p0, (float)a.f(1), (int)a.i(2), (int)a.i(3), p4);
 		return Value::None();
 	});
-	m.fn("DrawSphereWires", {{"centerPos", "Vector3 | list"}, {"radius", "float"}, {"rings", "int"}, {"slices", "int"}, {"color", "Color | list"}}, "None", "Draw sphere wires", [](Args &a) -> Value {
-		needWindow("DrawSphereWires", a.line, a.col);
+	bindAs(m, "DrawSphereWires", {{"centerPos", "Vector3 | vector | list"}, {"radius", "float"}, {"rings", "int"}, {"slices", "int"}, {"color", "Color | vector | list"}}, "None", "Draw sphere wires", [](Args &a) -> Value {
+		needWindow("Window.draw_sphere_wires", a.line, a.col);
 		Vector3 p0 = Vector3_in(a.v(0), "centerPos", a.line, a.col);
 		Color p4 = Color_in(a.v(4), "color", a.line, a.col);
 		::DrawSphereWires(p0, (float)a.f(1), (int)a.i(2), (int)a.i(3), p4);
 		return Value::None();
 	});
-	m.fn("DrawCylinder", {{"position", "Vector3 | list"}, {"radiusTop", "float"}, {"radiusBottom", "float"}, {"height", "float"}, {"sides", "int"}, {"color", "Color | list"}}, "None", "Draw a cylinder/cone", [](Args &a) -> Value {
-		needWindow("DrawCylinder", a.line, a.col);
+	bindAs(m, "DrawCylinder", {{"position", "Vector3 | vector | list"}, {"radiusTop", "float"}, {"radiusBottom", "float"}, {"height", "float"}, {"sides", "int"}, {"color", "Color | vector | list"}}, "None", "Draw a cylinder/cone", [](Args &a) -> Value {
+		needWindow("Window.draw_cylinder", a.line, a.col);
 		Vector3 p0 = Vector3_in(a.v(0), "position", a.line, a.col);
 		Color p5 = Color_in(a.v(5), "color", a.line, a.col);
 		::DrawCylinder(p0, (float)a.f(1), (float)a.f(2), (float)a.f(3), (int)a.i(4), p5);
 		return Value::None();
 	});
-	m.fn("DrawCylinderEx", {{"startPos", "Vector3 | list"}, {"endPos", "Vector3 | list"}, {"startRadius", "float"}, {"endRadius", "float"}, {"sides", "int"}, {"color", "Color | list"}}, "None", "Draw a cylinder with base at startPos and top at endPos", [](Args &a) -> Value {
-		needWindow("DrawCylinderEx", a.line, a.col);
+	bindAs(m, "DrawCylinderEx", {{"startPos", "Vector3 | vector | list"}, {"endPos", "Vector3 | vector | list"}, {"startRadius", "float"}, {"endRadius", "float"}, {"sides", "int"}, {"color", "Color | vector | list"}}, "None", "Draw a cylinder with base at startPos and top at endPos", [](Args &a) -> Value {
+		needWindow("Window.draw_cylinder_ex", a.line, a.col);
 		Vector3 p0 = Vector3_in(a.v(0), "startPos", a.line, a.col);
 		Vector3 p1 = Vector3_in(a.v(1), "endPos", a.line, a.col);
 		Color p5 = Color_in(a.v(5), "color", a.line, a.col);
 		::DrawCylinderEx(p0, p1, (float)a.f(2), (float)a.f(3), (int)a.i(4), p5);
 		return Value::None();
 	});
-	m.fn("DrawCylinderWires", {{"position", "Vector3 | list"}, {"radiusTop", "float"}, {"radiusBottom", "float"}, {"height", "float"}, {"sides", "int"}, {"color", "Color | list"}}, "None", "Draw a cylinder/cone wires", [](Args &a) -> Value {
-		needWindow("DrawCylinderWires", a.line, a.col);
+	bindAs(m, "DrawCylinderWires", {{"position", "Vector3 | vector | list"}, {"radiusTop", "float"}, {"radiusBottom", "float"}, {"height", "float"}, {"sides", "int"}, {"color", "Color | vector | list"}}, "None", "Draw a cylinder/cone wires", [](Args &a) -> Value {
+		needWindow("Window.draw_cylinder_wires", a.line, a.col);
 		Vector3 p0 = Vector3_in(a.v(0), "position", a.line, a.col);
 		Color p5 = Color_in(a.v(5), "color", a.line, a.col);
 		::DrawCylinderWires(p0, (float)a.f(1), (float)a.f(2), (float)a.f(3), (int)a.i(4), p5);
 		return Value::None();
 	});
-	m.fn("DrawCylinderWiresEx", {{"startPos", "Vector3 | list"}, {"endPos", "Vector3 | list"}, {"startRadius", "float"}, {"endRadius", "float"}, {"sides", "int"}, {"color", "Color | list"}}, "None", "Draw a cylinder wires with base at startPos and top at endPos", [](Args &a) -> Value {
-		needWindow("DrawCylinderWiresEx", a.line, a.col);
+	bindAs(m, "DrawCylinderWiresEx", {{"startPos", "Vector3 | vector | list"}, {"endPos", "Vector3 | vector | list"}, {"startRadius", "float"}, {"endRadius", "float"}, {"sides", "int"}, {"color", "Color | vector | list"}}, "None", "Draw a cylinder wires with base at startPos and top at endPos", [](Args &a) -> Value {
+		needWindow("Window.draw_cylinder_wires_ex", a.line, a.col);
 		Vector3 p0 = Vector3_in(a.v(0), "startPos", a.line, a.col);
 		Vector3 p1 = Vector3_in(a.v(1), "endPos", a.line, a.col);
 		Color p5 = Color_in(a.v(5), "color", a.line, a.col);
 		::DrawCylinderWiresEx(p0, p1, (float)a.f(2), (float)a.f(3), (int)a.i(4), p5);
 		return Value::None();
 	});
-	m.fn("DrawCapsule", {{"startPos", "Vector3 | list"}, {"endPos", "Vector3 | list"}, {"radius", "float"}, {"rings", "int"}, {"slices", "int"}, {"color", "Color | list"}}, "None", "Draw a capsule with the center of its sphere caps at startPos and endPos", [](Args &a) -> Value {
-		needWindow("DrawCapsule", a.line, a.col);
+	bindAs(m, "DrawCapsule", {{"startPos", "Vector3 | vector | list"}, {"endPos", "Vector3 | vector | list"}, {"radius", "float"}, {"rings", "int"}, {"slices", "int"}, {"color", "Color | vector | list"}}, "None", "Draw a capsule with the center of its sphere caps at startPos and endPos", [](Args &a) -> Value {
+		needWindow("Window.draw_capsule", a.line, a.col);
 		Vector3 p0 = Vector3_in(a.v(0), "startPos", a.line, a.col);
 		Vector3 p1 = Vector3_in(a.v(1), "endPos", a.line, a.col);
 		Color p5 = Color_in(a.v(5), "color", a.line, a.col);
 		::DrawCapsule(p0, p1, (float)a.f(2), (int)a.i(3), (int)a.i(4), p5);
 		return Value::None();
 	});
-	m.fn("DrawCapsuleWires", {{"startPos", "Vector3 | list"}, {"endPos", "Vector3 | list"}, {"radius", "float"}, {"rings", "int"}, {"slices", "int"}, {"color", "Color | list"}}, "None", "Draw capsule wireframe with the center of its sphere caps at startPos and endPos", [](Args &a) -> Value {
-		needWindow("DrawCapsuleWires", a.line, a.col);
+	bindAs(m, "DrawCapsuleWires", {{"startPos", "Vector3 | vector | list"}, {"endPos", "Vector3 | vector | list"}, {"radius", "float"}, {"rings", "int"}, {"slices", "int"}, {"color", "Color | vector | list"}}, "None", "Draw capsule wireframe with the center of its sphere caps at startPos and endPos", [](Args &a) -> Value {
+		needWindow("Window.draw_capsule_wires", a.line, a.col);
 		Vector3 p0 = Vector3_in(a.v(0), "startPos", a.line, a.col);
 		Vector3 p1 = Vector3_in(a.v(1), "endPos", a.line, a.col);
 		Color p5 = Color_in(a.v(5), "color", a.line, a.col);
 		::DrawCapsuleWires(p0, p1, (float)a.f(2), (int)a.i(3), (int)a.i(4), p5);
 		return Value::None();
 	});
-	m.fn("DrawPlane", {{"centerPos", "Vector3 | list"}, {"size", "Vector2 | list"}, {"color", "Color | list"}}, "None", "Draw a plane XZ", [](Args &a) -> Value {
-		needWindow("DrawPlane", a.line, a.col);
+	bindAs(m, "DrawPlane", {{"centerPos", "Vector3 | vector | list"}, {"size", "Vector2 | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw a plane XZ", [](Args &a) -> Value {
+		needWindow("Window.draw_plane", a.line, a.col);
 		Vector3 p0 = Vector3_in(a.v(0), "centerPos", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "size", a.line, a.col);
 		Color p2 = Color_in(a.v(2), "color", a.line, a.col);

@@ -8,6 +8,6 @@ true true false
 8000 16 true
 true
 false 800
-LoadSound: no file 'missing.wav'
-UpdateAudioStream: the number of samples is not a multiple of the channels (2)
+Raylib.Sound: no file 'missing.wav'
+AudioStream.update: the number of samples is not a multiple of the channels (2)
 false

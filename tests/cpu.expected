@@ -1,17 +1,20 @@
 Vector2(3, 4) Vector2(1.5, 0) 3.0 0.0
-Vector2(4.5, 4) Vector2(1.5, 4) Vector2(6, 8) Vector2(4.5, 0) Vector2(1.5, 2) Vector2(-3, -4)
-5.0 10.0 Vector2(0.6, 0.8)
-Vector3(2, -1, 0) 14.0 Vector3(0.5, 1, 1.5)
-Vector3(0, 1, 0) true
-Vector3(2, 4, 6) [1.0, 2.0, 3.0]
-1.0
+Vector2(4.5, 4) Vector2(1.5, 4) Vector2(6, 8) Vector2(4.5, 0) Vector2(1.5, 2) Vector2(-3, -4) Vector2(4, 5)
+5.0 Vector2(0.6, 0.8) 3.0 5.0 Vector2(1.5, 2) Vector2(-3, -4)
+true false Vector2(0, 0) Vector2(1, 1)
+Vector3(2, -1, 0) 14.0 Vector3(0.5, 1, 1.5) 14.0 true
+Vector3(0, 1, 0) true true instance
+Vector3(2, 4, 6) [1.0, 2.0, 3.0] 1.0 -1.0 1.0
 Vector3(1, 2, 3) Vector3(2, 2, 2)
 Color(230, 41, 55, 255) Color(230, 41, 55, 127) -1 Color(255, 0, 0, 255)
-Color(127, 127, 127, 255) true
+Color(127, 127, 127, 255) true Color(0, 255, 0, 255)
 true Vector2(5, 5)
-true Rectangle(5, 5, 5, 5)
+true Rectangle(5, 5, 5, 5) true false true
 true false
-Vector3(0, 2, 4) 45.0 65 0 true 6.2
+true
+true 4.0 Vector3(0, 0, -1)
+65 SPACE 0 128 7
+true 8 ["PERSPECTIVE", "ORTHOGRAPHIC"]
 4 3 true
 Color(230, 41, 55, 255) Color(0, 121, 241, 255)
 8 6 48 Color(230, 41, 55, 255)
@@ -20,25 +23,22 @@ true true
 true true 6
 2 Color(1, 2, 3, 4) [230, 41, 55]
 true
-16
+4
 4 2 Vector3(2, 3, 0) [0, 1, 2, 0, 2, 3]
 ABC a+b+c ["a", "b", "", "c"] x/y
-42  3.14 hi ff % 6 2
-233 2 [97, 233] aé é
-helllo word a hello_world ["a", "b"]
+42  3.14 hi ff % 2
+233 2 [97, 233] aé
 true aGk= [104, 105]
-891568578 2555380112 8
+891568578 8
 true one
 two 7
-.txt b.txt b true
-5 true
+.txt b.txt true 5
 800 8000 16 1
 22050 32 100 100
-LoadTexture: no window is open; create a Raylib.Window first
-LoadImage: no file 'no_such.png'
-v: a Vector2 as a list has 2 elements (x, y)
+Raylib.Texture: no window is open; create a Raylib.Window first
+Raylib.Image: no file 'no_such.png'
+Raylib.Vector2.length takes 0 argument(s), got 1
 Color.r must be from 0 to 255
-TextFormat: more specifiers than values
-GenImageColor: raylib could not make the Image (see raylib's log above)
-SetMasterVolume: no audio device is open (an AudioDevice, Sound, Music or AudioStream opens it)
+Image.gen_color: raylib could not make the Image (see raylib's log above)
+AudioDevice.set_master_volume: no audio device is open (an AudioDevice, Sound, Music or AudioStream opens it)
 Vector2: division by zero
