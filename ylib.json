@@ -1,0 +1,9 @@
+{
+  "name": "Raylib",
+  "description": "raylib: windows, 2D and 3D drawing, input, audio, raygui.",
+  "version": "0.1.0",
+  "kind": "cpp",
+  "entry": "liby-raylib.so",
+  "abi": 1,
+  "dependencies": {}
+}
