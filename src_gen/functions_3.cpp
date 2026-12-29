@@ -4,90 +4,90 @@
 
 namespace yray {
 void registerGenerated3(Module &m) {
-	bindAs(m, "MatrixLookAt", {{"eye", "Vector3 | vector | list"}, {"target", "Vector3 | vector | list"}, {"up", "Vector3 | vector | list"}}, "Matrix", "", [](Args &a) -> Value {
+	bindAs(m, "MatrixLookAt", {{"eye", "Vector3 | vector | list"}, {"target", "Vector3 | vector | list"}, {"up", "Vector3 | vector | list"}}, "Matrix", "", []([[maybe_unused]] Args &a) -> Value {
 		Vector3 p0 = Vector3_in(a.v(0), "eye", a.line, a.col);
 		Vector3 p1 = Vector3_in(a.v(1), "target", a.line, a.col);
 		Vector3 p2 = Vector3_in(a.v(2), "up", a.line, a.col);
 		Matrix r = ::MatrixLookAt(p0, p1, p2);
 		return Matrix_out(r);
 	});
-	bindAs(m, "QuaternionAdd", {{"q1", "Quaternion | vector | list"}, {"q2", "Quaternion | vector | list"}}, "Quaternion", "", [](Args &a) -> Value {
+	bindAs(m, "QuaternionAdd", {{"q1", "Quaternion | vector | list"}, {"q2", "Quaternion | vector | list"}}, "Quaternion", "", []([[maybe_unused]] Args &a) -> Value {
 		Quaternion p0 = Quaternion_in(a.v(0), "q1", a.line, a.col);
 		Quaternion p1 = Quaternion_in(a.v(1), "q2", a.line, a.col);
 		Quaternion r = ::QuaternionAdd(p0, p1);
 		return Quaternion_out(r);
 	});
-	bindAs(m, "QuaternionAddValue", {{"q", "Quaternion | vector | list"}, {"add", "float"}}, "Quaternion", "", [](Args &a) -> Value {
+	bindAs(m, "QuaternionAddValue", {{"q", "Quaternion | vector | list"}, {"add", "float"}}, "Quaternion", "", []([[maybe_unused]] Args &a) -> Value {
 		Quaternion p0 = Quaternion_in(a.v(0), "q", a.line, a.col);
 		Quaternion r = ::QuaternionAddValue(p0, (float)a.f(1));
 		return Quaternion_out(r);
 	});
-	bindAs(m, "QuaternionSubtract", {{"q1", "Quaternion | vector | list"}, {"q2", "Quaternion | vector | list"}}, "Quaternion", "", [](Args &a) -> Value {
+	bindAs(m, "QuaternionSubtract", {{"q1", "Quaternion | vector | list"}, {"q2", "Quaternion | vector | list"}}, "Quaternion", "", []([[maybe_unused]] Args &a) -> Value {
 		Quaternion p0 = Quaternion_in(a.v(0), "q1", a.line, a.col);
 		Quaternion p1 = Quaternion_in(a.v(1), "q2", a.line, a.col);
 		Quaternion r = ::QuaternionSubtract(p0, p1);
 		return Quaternion_out(r);
 	});
-	bindAs(m, "QuaternionSubtractValue", {{"q", "Quaternion | vector | list"}, {"sub", "float"}}, "Quaternion", "", [](Args &a) -> Value {
+	bindAs(m, "QuaternionSubtractValue", {{"q", "Quaternion | vector | list"}, {"sub", "float"}}, "Quaternion", "", []([[maybe_unused]] Args &a) -> Value {
 		Quaternion p0 = Quaternion_in(a.v(0), "q", a.line, a.col);
 		Quaternion r = ::QuaternionSubtractValue(p0, (float)a.f(1));
 		return Quaternion_out(r);
 	});
-	bindAs(m, "QuaternionIdentity", {}, "Quaternion", "", [](Args &a) -> Value {
+	bindAs(m, "QuaternionIdentity", {}, "Quaternion", "", []([[maybe_unused]] Args &a) -> Value {
 		Quaternion r = ::QuaternionIdentity();
 		return Quaternion_out(r);
 	});
-	bindAs(m, "QuaternionLength", {{"q", "Quaternion | vector | list"}}, "float", "", [](Args &a) -> Value {
+	bindAs(m, "QuaternionLength", {{"q", "Quaternion | vector | list"}}, "float", "", []([[maybe_unused]] Args &a) -> Value {
 		Quaternion p0 = Quaternion_in(a.v(0), "q", a.line, a.col);
 		double r = ::QuaternionLength(p0);
 		return Value::Float(r);
 	});
-	bindAs(m, "QuaternionNormalize", {{"q", "Quaternion | vector | list"}}, "Quaternion", "", [](Args &a) -> Value {
+	bindAs(m, "QuaternionNormalize", {{"q", "Quaternion | vector | list"}}, "Quaternion", "", []([[maybe_unused]] Args &a) -> Value {
 		Quaternion p0 = Quaternion_in(a.v(0), "q", a.line, a.col);
 		Quaternion r = ::QuaternionNormalize(p0);
 		return Quaternion_out(r);
 	});
-	bindAs(m, "QuaternionInvert", {{"q", "Quaternion | vector | list"}}, "Quaternion", "", [](Args &a) -> Value {
+	bindAs(m, "QuaternionInvert", {{"q", "Quaternion | vector | list"}}, "Quaternion", "", []([[maybe_unused]] Args &a) -> Value {
 		Quaternion p0 = Quaternion_in(a.v(0), "q", a.line, a.col);
 		Quaternion r = ::QuaternionInvert(p0);
 		return Quaternion_out(r);
 	});
-	bindAs(m, "QuaternionMultiply", {{"q1", "Quaternion | vector | list"}, {"q2", "Quaternion | vector | list"}}, "Quaternion", "", [](Args &a) -> Value {
+	bindAs(m, "QuaternionMultiply", {{"q1", "Quaternion | vector | list"}, {"q2", "Quaternion | vector | list"}}, "Quaternion", "", []([[maybe_unused]] Args &a) -> Value {
 		Quaternion p0 = Quaternion_in(a.v(0), "q1", a.line, a.col);
 		Quaternion p1 = Quaternion_in(a.v(1), "q2", a.line, a.col);
 		Quaternion r = ::QuaternionMultiply(p0, p1);
 		return Quaternion_out(r);
 	});
-	bindAs(m, "QuaternionScale", {{"q", "Quaternion | vector | list"}, {"mul", "float"}}, "Quaternion", "", [](Args &a) -> Value {
+	bindAs(m, "QuaternionScale", {{"q", "Quaternion | vector | list"}, {"mul", "float"}}, "Quaternion", "", []([[maybe_unused]] Args &a) -> Value {
 		Quaternion p0 = Quaternion_in(a.v(0), "q", a.line, a.col);
 		Quaternion r = ::QuaternionScale(p0, (float)a.f(1));
 		return Quaternion_out(r);
 	});
-	bindAs(m, "QuaternionDivide", {{"q1", "Quaternion | vector | list"}, {"q2", "Quaternion | vector | list"}}, "Quaternion", "", [](Args &a) -> Value {
+	bindAs(m, "QuaternionDivide", {{"q1", "Quaternion | vector | list"}, {"q2", "Quaternion | vector | list"}}, "Quaternion", "", []([[maybe_unused]] Args &a) -> Value {
 		Quaternion p0 = Quaternion_in(a.v(0), "q1", a.line, a.col);
 		Quaternion p1 = Quaternion_in(a.v(1), "q2", a.line, a.col);
 		Quaternion r = ::QuaternionDivide(p0, p1);
 		return Quaternion_out(r);
 	});
-	bindAs(m, "QuaternionLerp", {{"q1", "Quaternion | vector | list"}, {"q2", "Quaternion | vector | list"}, {"amount", "float"}}, "Quaternion", "", [](Args &a) -> Value {
+	bindAs(m, "QuaternionLerp", {{"q1", "Quaternion | vector | list"}, {"q2", "Quaternion | vector | list"}, {"amount", "float"}}, "Quaternion", "", []([[maybe_unused]] Args &a) -> Value {
 		Quaternion p0 = Quaternion_in(a.v(0), "q1", a.line, a.col);
 		Quaternion p1 = Quaternion_in(a.v(1), "q2", a.line, a.col);
 		Quaternion r = ::QuaternionLerp(p0, p1, (float)a.f(2));
 		return Quaternion_out(r);
 	});
-	bindAs(m, "QuaternionNlerp", {{"q1", "Quaternion | vector | list"}, {"q2", "Quaternion | vector | list"}, {"amount", "float"}}, "Quaternion", "", [](Args &a) -> Value {
+	bindAs(m, "QuaternionNlerp", {{"q1", "Quaternion | vector | list"}, {"q2", "Quaternion | vector | list"}, {"amount", "float"}}, "Quaternion", "", []([[maybe_unused]] Args &a) -> Value {
 		Quaternion p0 = Quaternion_in(a.v(0), "q1", a.line, a.col);
 		Quaternion p1 = Quaternion_in(a.v(1), "q2", a.line, a.col);
 		Quaternion r = ::QuaternionNlerp(p0, p1, (float)a.f(2));
 		return Quaternion_out(r);
 	});
-	bindAs(m, "QuaternionSlerp", {{"q1", "Quaternion | vector | list"}, {"q2", "Quaternion | vector | list"}, {"amount", "float"}}, "Quaternion", "", [](Args &a) -> Value {
+	bindAs(m, "QuaternionSlerp", {{"q1", "Quaternion | vector | list"}, {"q2", "Quaternion | vector | list"}, {"amount", "float"}}, "Quaternion", "", []([[maybe_unused]] Args &a) -> Value {
 		Quaternion p0 = Quaternion_in(a.v(0), "q1", a.line, a.col);
 		Quaternion p1 = Quaternion_in(a.v(1), "q2", a.line, a.col);
 		Quaternion r = ::QuaternionSlerp(p0, p1, (float)a.f(2));
 		return Quaternion_out(r);
 	});
-	bindAs(m, "QuaternionCubicHermiteSpline", {{"q1", "Quaternion | vector | list"}, {"outTangent1", "Quaternion | vector | list"}, {"q2", "Quaternion | vector | list"}, {"inTangent2", "Quaternion | vector | list"}, {"t", "float"}}, "Quaternion", "", [](Args &a) -> Value {
+	bindAs(m, "QuaternionCubicHermiteSpline", {{"q1", "Quaternion | vector | list"}, {"outTangent1", "Quaternion | vector | list"}, {"q2", "Quaternion | vector | list"}, {"inTangent2", "Quaternion | vector | list"}, {"t", "float"}}, "Quaternion", "", []([[maybe_unused]] Args &a) -> Value {
 		Quaternion p0 = Quaternion_in(a.v(0), "q1", a.line, a.col);
 		Quaternion p1 = Quaternion_in(a.v(1), "outTangent1", a.line, a.col);
 		Quaternion p2 = Quaternion_in(a.v(2), "q2", a.line, a.col);
@@ -95,56 +95,56 @@ void registerGenerated3(Module &m) {
 		Quaternion r = ::QuaternionCubicHermiteSpline(p0, p1, p2, p3, (float)a.f(4));
 		return Quaternion_out(r);
 	});
-	bindAs(m, "QuaternionFromVector3ToVector3", {{"from", "Vector3 | vector | list"}, {"to", "Vector3 | vector | list"}}, "Quaternion", "", [](Args &a) -> Value {
+	bindAs(m, "QuaternionFromVector3ToVector3", {{"from", "Vector3 | vector | list"}, {"to", "Vector3 | vector | list"}}, "Quaternion", "", []([[maybe_unused]] Args &a) -> Value {
 		Vector3 p0 = Vector3_in(a.v(0), "from", a.line, a.col);
 		Vector3 p1 = Vector3_in(a.v(1), "to", a.line, a.col);
 		Quaternion r = ::QuaternionFromVector3ToVector3(p0, p1);
 		return Quaternion_out(r);
 	});
-	bindAs(m, "QuaternionFromMatrix", {{"mat", "Matrix | vector | list"}}, "Quaternion", "", [](Args &a) -> Value {
+	bindAs(m, "QuaternionFromMatrix", {{"mat", "Matrix | vector | list"}}, "Quaternion", "", []([[maybe_unused]] Args &a) -> Value {
 		Matrix p0 = Matrix_in(a.v(0), "mat", a.line, a.col);
 		Quaternion r = ::QuaternionFromMatrix(p0);
 		return Quaternion_out(r);
 	});
-	bindAs(m, "QuaternionToMatrix", {{"q", "Quaternion | vector | list"}}, "Matrix", "", [](Args &a) -> Value {
+	bindAs(m, "QuaternionToMatrix", {{"q", "Quaternion | vector | list"}}, "Matrix", "", []([[maybe_unused]] Args &a) -> Value {
 		Quaternion p0 = Quaternion_in(a.v(0), "q", a.line, a.col);
 		Matrix r = ::QuaternionToMatrix(p0);
 		return Matrix_out(r);
 	});
-	bindAs(m, "QuaternionFromAxisAngle", {{"axis", "Vector3 | vector | list"}, {"angle", "float"}}, "Quaternion", "", [](Args &a) -> Value {
+	bindAs(m, "QuaternionFromAxisAngle", {{"axis", "Vector3 | vector | list"}, {"angle", "float"}}, "Quaternion", "", []([[maybe_unused]] Args &a) -> Value {
 		Vector3 p0 = Vector3_in(a.v(0), "axis", a.line, a.col);
 		Quaternion r = ::QuaternionFromAxisAngle(p0, (float)a.f(1));
 		return Quaternion_out(r);
 	});
-	bindAs(m, "QuaternionFromEuler", {{"pitch", "float"}, {"yaw", "float"}, {"roll", "float"}}, "Quaternion", "", [](Args &a) -> Value {
+	bindAs(m, "QuaternionFromEuler", {{"pitch", "float"}, {"yaw", "float"}, {"roll", "float"}}, "Quaternion", "", []([[maybe_unused]] Args &a) -> Value {
 		Quaternion r = ::QuaternionFromEuler((float)a.f(0), (float)a.f(1), (float)a.f(2));
 		return Quaternion_out(r);
 	});
-	bindAs(m, "QuaternionToEuler", {{"q", "Quaternion | vector | list"}}, "Vector3", "", [](Args &a) -> Value {
+	bindAs(m, "QuaternionToEuler", {{"q", "Quaternion | vector | list"}}, "Vector3", "", []([[maybe_unused]] Args &a) -> Value {
 		Quaternion p0 = Quaternion_in(a.v(0), "q", a.line, a.col);
 		Vector3 r = ::QuaternionToEuler(p0);
 		return Vector3_out(r);
 	});
-	bindAs(m, "QuaternionTransform", {{"q", "Quaternion | vector | list"}, {"mat", "Matrix | vector | list"}}, "Quaternion", "", [](Args &a) -> Value {
+	bindAs(m, "QuaternionTransform", {{"q", "Quaternion | vector | list"}, {"mat", "Matrix | vector | list"}}, "Quaternion", "", []([[maybe_unused]] Args &a) -> Value {
 		Quaternion p0 = Quaternion_in(a.v(0), "q", a.line, a.col);
 		Matrix p1 = Matrix_in(a.v(1), "mat", a.line, a.col);
 		Quaternion r = ::QuaternionTransform(p0, p1);
 		return Quaternion_out(r);
 	});
-	bindAs(m, "QuaternionEquals", {{"p", "Quaternion | vector | list"}, {"q", "Quaternion | vector | list"}}, "int", "", [](Args &a) -> Value {
+	bindAs(m, "QuaternionEquals", {{"p", "Quaternion | vector | list"}, {"q", "Quaternion | vector | list"}}, "int", "", []([[maybe_unused]] Args &a) -> Value {
 		Quaternion p0 = Quaternion_in(a.v(0), "p", a.line, a.col);
 		Quaternion p1 = Quaternion_in(a.v(1), "q", a.line, a.col);
 		long long r = (long long)::QuaternionEquals(p0, p1);
 		return Value::Int(r);
 	});
-	bindAs(m, "MatrixCompose", {{"translation", "Vector3 | vector | list"}, {"rotation", "Quaternion | vector | list"}, {"scale", "Vector3 | vector | list"}}, "Matrix", "", [](Args &a) -> Value {
+	bindAs(m, "MatrixCompose", {{"translation", "Vector3 | vector | list"}, {"rotation", "Quaternion | vector | list"}, {"scale", "Vector3 | vector | list"}}, "Matrix", "", []([[maybe_unused]] Args &a) -> Value {
 		Vector3 p0 = Vector3_in(a.v(0), "translation", a.line, a.col);
 		Quaternion p1 = Quaternion_in(a.v(1), "rotation", a.line, a.col);
 		Vector3 p2 = Vector3_in(a.v(2), "scale", a.line, a.col);
 		Matrix r = ::MatrixCompose(p0, p1, p2);
 		return Matrix_out(r);
 	});
-	bindAs(m, "MatrixDecompose", {{"mat", "Matrix | vector | list"}, {"translation", "Vector3"}, {"rotation", "Quaternion"}, {"scale", "Vector3"}}, "None", "", [](Args &a) -> Value {
+	bindAs(m, "MatrixDecompose", {{"mat", "Matrix | vector | list"}, {"translation", "Vector3"}, {"rotation", "Quaternion"}, {"scale", "Vector3"}}, "None", "", []([[maybe_unused]] Args &a) -> Value {
 		Matrix p0 = Matrix_in(a.v(0), "mat", a.line, a.col);
 		Vector3 p1 = Vector3_in(a.v(1), "translation", a.line, a.col);
 		Quaternion p2 = Quaternion_in(a.v(2), "rotation", a.line, a.col);
@@ -155,107 +155,107 @@ void registerGenerated3(Module &m) {
 		Vector3_back(a.v(3), p3);
 		return Value::None();
 	});
-	bindAs(m, "rlMatrixMode", {{"mode", "int"}}, "None", "Choose the current matrix to be transformed", [](Args &a) -> Value {
+	bindAs(m, "rlMatrixMode", {{"mode", "int"}}, "None", "Choose the current matrix to be transformed", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.matrix_mode", a.line, a.col);
 		::rlMatrixMode((int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlPushMatrix", {}, "None", "Push the current matrix to stack", [](Args &a) -> Value {
+	bindAs(m, "rlPushMatrix", {}, "None", "Push the current matrix to stack", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.push_matrix", a.line, a.col);
 		::rlPushMatrix();
 		return Value::None();
 	});
-	bindAs(m, "rlPopMatrix", {}, "None", "Pop latest inserted matrix from stack", [](Args &a) -> Value {
+	bindAs(m, "rlPopMatrix", {}, "None", "Pop latest inserted matrix from stack", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.pop_matrix", a.line, a.col);
 		::rlPopMatrix();
 		return Value::None();
 	});
-	bindAs(m, "rlLoadIdentity", {}, "None", "Reset current matrix to identity matrix", [](Args &a) -> Value {
+	bindAs(m, "rlLoadIdentity", {}, "None", "Reset current matrix to identity matrix", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.load_identity", a.line, a.col);
 		::rlLoadIdentity();
 		return Value::None();
 	});
-	bindAs(m, "rlTranslatef", {{"x", "float"}, {"y", "float"}, {"z", "float"}}, "None", "Multiply the current matrix by a translation matrix", [](Args &a) -> Value {
+	bindAs(m, "rlTranslatef", {{"x", "float"}, {"y", "float"}, {"z", "float"}}, "None", "Multiply the current matrix by a translation matrix", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.translatef", a.line, a.col);
 		::rlTranslatef((float)a.f(0), (float)a.f(1), (float)a.f(2));
 		return Value::None();
 	});
-	bindAs(m, "rlRotatef", {{"angle", "float"}, {"x", "float"}, {"y", "float"}, {"z", "float"}}, "None", "Multiply the current matrix by a rotation matrix", [](Args &a) -> Value {
+	bindAs(m, "rlRotatef", {{"angle", "float"}, {"x", "float"}, {"y", "float"}, {"z", "float"}}, "None", "Multiply the current matrix by a rotation matrix", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.rotatef", a.line, a.col);
 		::rlRotatef((float)a.f(0), (float)a.f(1), (float)a.f(2), (float)a.f(3));
 		return Value::None();
 	});
-	bindAs(m, "rlScalef", {{"x", "float"}, {"y", "float"}, {"z", "float"}}, "None", "Multiply the current matrix by a scaling matrix", [](Args &a) -> Value {
+	bindAs(m, "rlScalef", {{"x", "float"}, {"y", "float"}, {"z", "float"}}, "None", "Multiply the current matrix by a scaling matrix", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.scalef", a.line, a.col);
 		::rlScalef((float)a.f(0), (float)a.f(1), (float)a.f(2));
 		return Value::None();
 	});
-	bindAs(m, "rlFrustum", {{"left", "float"}, {"right", "float"}, {"bottom", "float"}, {"top", "float"}, {"znear", "float"}, {"zfar", "float"}}, "None", "", [](Args &a) -> Value {
+	bindAs(m, "rlFrustum", {{"left", "float"}, {"right", "float"}, {"bottom", "float"}, {"top", "float"}, {"znear", "float"}, {"zfar", "float"}}, "None", "", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.frustum", a.line, a.col);
 		::rlFrustum((double)a.f(0), (double)a.f(1), (double)a.f(2), (double)a.f(3), (double)a.f(4), (double)a.f(5));
 		return Value::None();
 	});
-	bindAs(m, "rlOrtho", {{"left", "float"}, {"right", "float"}, {"bottom", "float"}, {"top", "float"}, {"znear", "float"}, {"zfar", "float"}}, "None", "", [](Args &a) -> Value {
+	bindAs(m, "rlOrtho", {{"left", "float"}, {"right", "float"}, {"bottom", "float"}, {"top", "float"}, {"znear", "float"}, {"zfar", "float"}}, "None", "", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.ortho", a.line, a.col);
 		::rlOrtho((double)a.f(0), (double)a.f(1), (double)a.f(2), (double)a.f(3), (double)a.f(4), (double)a.f(5));
 		return Value::None();
 	});
-	bindAs(m, "rlViewport", {{"x", "int"}, {"y", "int"}, {"width", "int"}, {"height", "int"}}, "None", "Set the viewport area", [](Args &a) -> Value {
+	bindAs(m, "rlViewport", {{"x", "int"}, {"y", "int"}, {"width", "int"}, {"height", "int"}}, "None", "Set the viewport area", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.viewport", a.line, a.col);
 		::rlViewport((int)a.i(0), (int)a.i(1), (int)a.i(2), (int)a.i(3));
 		return Value::None();
 	});
-	bindAs(m, "rlSetClipPlanes", {{"nearPlane", "float"}, {"farPlane", "float"}}, "None", "Set clip planes distances", [](Args &a) -> Value {
+	bindAs(m, "rlSetClipPlanes", {{"nearPlane", "float"}, {"farPlane", "float"}}, "None", "Set clip planes distances", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.set_clip_planes", a.line, a.col);
 		::rlSetClipPlanes((double)a.f(0), (double)a.f(1));
 		return Value::None();
 	});
-	bindAs(m, "rlGetCullDistanceNear", {}, "float", "Get cull plane distance near", [](Args &a) -> Value {
+	bindAs(m, "rlGetCullDistanceNear", {}, "float", "Get cull plane distance near", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.cull_distance_near", a.line, a.col);
 		double r = ::rlGetCullDistanceNear();
 		return Value::Float(r);
 	});
-	bindAs(m, "rlGetCullDistanceFar", {}, "float", "Get cull plane distance far", [](Args &a) -> Value {
+	bindAs(m, "rlGetCullDistanceFar", {}, "float", "Get cull plane distance far", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.cull_distance_far", a.line, a.col);
 		double r = ::rlGetCullDistanceFar();
 		return Value::Float(r);
 	});
-	bindAs(m, "rlBegin", {{"mode", "int"}}, "None", "Initialize drawing mode (how to organize vertex)", [](Args &a) -> Value {
+	bindAs(m, "rlBegin", {{"mode", "int"}}, "None", "Initialize drawing mode (how to organize vertex)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.begin", a.line, a.col);
 		::rlBegin((int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlEnd", {}, "None", "Finish vertex providing", [](Args &a) -> Value {
+	bindAs(m, "rlEnd", {}, "None", "Finish vertex providing", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.end", a.line, a.col);
 		::rlEnd();
 		return Value::None();
 	});
-	bindAs(m, "rlVertex2i", {{"x", "int"}, {"y", "int"}}, "None", "Define one vertex (position) - 2 int", [](Args &a) -> Value {
+	bindAs(m, "rlVertex2i", {{"x", "int"}, {"y", "int"}}, "None", "Define one vertex (position) - 2 int", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.vertex2i", a.line, a.col);
 		::rlVertex2i((int)a.i(0), (int)a.i(1));
 		return Value::None();
 	});
-	bindAs(m, "rlVertex2f", {{"x", "float"}, {"y", "float"}}, "None", "Define one vertex (position) - 2 float", [](Args &a) -> Value {
+	bindAs(m, "rlVertex2f", {{"x", "float"}, {"y", "float"}}, "None", "Define one vertex (position) - 2 float", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.vertex2f", a.line, a.col);
 		::rlVertex2f((float)a.f(0), (float)a.f(1));
 		return Value::None();
 	});
-	bindAs(m, "rlVertex3f", {{"x", "float"}, {"y", "float"}, {"z", "float"}}, "None", "Define one vertex (position) - 3 float", [](Args &a) -> Value {
+	bindAs(m, "rlVertex3f", {{"x", "float"}, {"y", "float"}, {"z", "float"}}, "None", "Define one vertex (position) - 3 float", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.vertex3f", a.line, a.col);
 		::rlVertex3f((float)a.f(0), (float)a.f(1), (float)a.f(2));
 		return Value::None();
 	});
-	bindAs(m, "rlTexCoord2f", {{"x", "float"}, {"y", "float"}}, "None", "Define one vertex (texture coordinate) - 2 float", [](Args &a) -> Value {
+	bindAs(m, "rlTexCoord2f", {{"x", "float"}, {"y", "float"}}, "None", "Define one vertex (texture coordinate) - 2 float", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.tex_coord2f", a.line, a.col);
 		::rlTexCoord2f((float)a.f(0), (float)a.f(1));
 		return Value::None();
 	});
-	bindAs(m, "rlNormal3f", {{"x", "float"}, {"y", "float"}, {"z", "float"}}, "None", "Define one vertex (normal) - 3 float", [](Args &a) -> Value {
+	bindAs(m, "rlNormal3f", {{"x", "float"}, {"y", "float"}, {"z", "float"}}, "None", "Define one vertex (normal) - 3 float", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.normal3f", a.line, a.col);
 		::rlNormal3f((float)a.f(0), (float)a.f(1), (float)a.f(2));
 		return Value::None();
 	});
-	bindAs(m, "rlColor4ub", {{"r", "int"}, {"g", "int"}, {"b", "int"}, {"a", "int"}}, "None", "Define one vertex (color) - 4 byte", [](Args &a) -> Value {
+	bindAs(m, "rlColor4ub", {{"r", "int"}, {"g", "int"}, {"b", "int"}, {"a", "int"}}, "None", "Define one vertex (color) - 4 byte", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.color4ub", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 255) throw ValueError("Rlgl.color4ub: r must be from 0 to " + std::string("255").substr(0, std::string("255").find("L")), a.line, a.col);
 		if (a.i(1) < 0 || a.i(1) > 255) throw ValueError("Rlgl.color4ub: g must be from 0 to " + std::string("255").substr(0, std::string("255").find("L")), a.line, a.col);
@@ -264,280 +264,280 @@ void registerGenerated3(Module &m) {
 		::rlColor4ub((unsigned char)a.i(0), (unsigned char)a.i(1), (unsigned char)a.i(2), (unsigned char)a.i(3));
 		return Value::None();
 	});
-	bindAs(m, "rlColor3f", {{"x", "float"}, {"y", "float"}, {"z", "float"}}, "None", "Define one vertex (color) - 3 float", [](Args &a) -> Value {
+	bindAs(m, "rlColor3f", {{"x", "float"}, {"y", "float"}, {"z", "float"}}, "None", "Define one vertex (color) - 3 float", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.color3f", a.line, a.col);
 		::rlColor3f((float)a.f(0), (float)a.f(1), (float)a.f(2));
 		return Value::None();
 	});
-	bindAs(m, "rlColor4f", {{"x", "float"}, {"y", "float"}, {"z", "float"}, {"w", "float"}}, "None", "Define one vertex (color) - 4 float", [](Args &a) -> Value {
+	bindAs(m, "rlColor4f", {{"x", "float"}, {"y", "float"}, {"z", "float"}, {"w", "float"}}, "None", "Define one vertex (color) - 4 float", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.color4f", a.line, a.col);
 		::rlColor4f((float)a.f(0), (float)a.f(1), (float)a.f(2), (float)a.f(3));
 		return Value::None();
 	});
-	bindAs(m, "rlEnableVertexArray", {{"vaoId", "int"}}, "bool", "Enable vertex array (VAO, if supported)", [](Args &a) -> Value {
+	bindAs(m, "rlEnableVertexArray", {{"vaoId", "int"}}, "bool", "Enable vertex array (VAO, if supported)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.enable_vertex_array", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.enable_vertex_array: vaoId must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		bool r = ::rlEnableVertexArray((unsigned int)a.i(0));
 		return Value::Bool(r);
 	});
-	bindAs(m, "rlDisableVertexArray", {}, "None", "Disable vertex array (VAO, if supported)", [](Args &a) -> Value {
+	bindAs(m, "rlDisableVertexArray", {}, "None", "Disable vertex array (VAO, if supported)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.disable_vertex_array", a.line, a.col);
 		::rlDisableVertexArray();
 		return Value::None();
 	});
-	bindAs(m, "rlEnableVertexBuffer", {{"id", "int"}}, "None", "Enable vertex buffer (VBO)", [](Args &a) -> Value {
+	bindAs(m, "rlEnableVertexBuffer", {{"id", "int"}}, "None", "Enable vertex buffer (VBO)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.enable_vertex_buffer", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.enable_vertex_buffer: id must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlEnableVertexBuffer((unsigned int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlDisableVertexBuffer", {}, "None", "Disable vertex buffer (VBO)", [](Args &a) -> Value {
+	bindAs(m, "rlDisableVertexBuffer", {}, "None", "Disable vertex buffer (VBO)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.disable_vertex_buffer", a.line, a.col);
 		::rlDisableVertexBuffer();
 		return Value::None();
 	});
-	bindAs(m, "rlEnableVertexBufferElement", {{"id", "int"}}, "None", "Enable vertex buffer element (VBO element)", [](Args &a) -> Value {
+	bindAs(m, "rlEnableVertexBufferElement", {{"id", "int"}}, "None", "Enable vertex buffer element (VBO element)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.enable_vertex_buffer_element", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.enable_vertex_buffer_element: id must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlEnableVertexBufferElement((unsigned int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlDisableVertexBufferElement", {}, "None", "Disable vertex buffer element (VBO element)", [](Args &a) -> Value {
+	bindAs(m, "rlDisableVertexBufferElement", {}, "None", "Disable vertex buffer element (VBO element)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.disable_vertex_buffer_element", a.line, a.col);
 		::rlDisableVertexBufferElement();
 		return Value::None();
 	});
-	bindAs(m, "rlEnableVertexAttribute", {{"index", "int"}}, "None", "Enable vertex attribute index", [](Args &a) -> Value {
+	bindAs(m, "rlEnableVertexAttribute", {{"index", "int"}}, "None", "Enable vertex attribute index", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.enable_vertex_attribute", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.enable_vertex_attribute: index must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlEnableVertexAttribute((unsigned int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlDisableVertexAttribute", {{"index", "int"}}, "None", "Disable vertex attribute index", [](Args &a) -> Value {
+	bindAs(m, "rlDisableVertexAttribute", {{"index", "int"}}, "None", "Disable vertex attribute index", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.disable_vertex_attribute", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.disable_vertex_attribute: index must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlDisableVertexAttribute((unsigned int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlDisableStatePointer", {{"vertexAttribType", "int"}}, "None", "Disable attribute state pointer", [](Args &a) -> Value {
+	bindAs(m, "rlDisableStatePointer", {{"vertexAttribType", "int"}}, "None", "Disable attribute state pointer", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.disable_state_pointer", a.line, a.col);
 		::rlDisableStatePointer((int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlActiveTextureSlot", {{"slot", "int"}}, "None", "Select and active a texture slot", [](Args &a) -> Value {
+	bindAs(m, "rlActiveTextureSlot", {{"slot", "int"}}, "None", "Select and active a texture slot", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.active_texture_slot", a.line, a.col);
 		::rlActiveTextureSlot((int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlEnableTexture", {{"id", "int"}}, "None", "Enable texture", [](Args &a) -> Value {
+	bindAs(m, "rlEnableTexture", {{"id", "int"}}, "None", "Enable texture", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.enable_texture", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.enable_texture: id must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlEnableTexture((unsigned int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlDisableTexture", {}, "None", "Disable texture", [](Args &a) -> Value {
+	bindAs(m, "rlDisableTexture", {}, "None", "Disable texture", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.disable_texture", a.line, a.col);
 		::rlDisableTexture();
 		return Value::None();
 	});
-	bindAs(m, "rlEnableTextureCubemap", {{"id", "int"}}, "None", "Enable texture cubemap", [](Args &a) -> Value {
+	bindAs(m, "rlEnableTextureCubemap", {{"id", "int"}}, "None", "Enable texture cubemap", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.enable_texture_cubemap", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.enable_texture_cubemap: id must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlEnableTextureCubemap((unsigned int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlDisableTextureCubemap", {}, "None", "Disable texture cubemap", [](Args &a) -> Value {
+	bindAs(m, "rlDisableTextureCubemap", {}, "None", "Disable texture cubemap", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.disable_texture_cubemap", a.line, a.col);
 		::rlDisableTextureCubemap();
 		return Value::None();
 	});
-	bindAs(m, "rlTextureParameters", {{"id", "int"}, {"param", "int"}, {"value", "int"}}, "None", "Set texture parameters (filter, wrap)", [](Args &a) -> Value {
+	bindAs(m, "rlTextureParameters", {{"id", "int"}, {"param", "int"}, {"value", "int"}}, "None", "Set texture parameters (filter, wrap)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.texture_parameters", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.texture_parameters: id must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlTextureParameters((unsigned int)a.i(0), (int)a.i(1), (int)a.i(2));
 		return Value::None();
 	});
-	bindAs(m, "rlCubemapParameters", {{"id", "int"}, {"param", "int"}, {"value", "int"}}, "None", "Set cubemap parameters (filter, wrap)", [](Args &a) -> Value {
+	bindAs(m, "rlCubemapParameters", {{"id", "int"}, {"param", "int"}, {"value", "int"}}, "None", "Set cubemap parameters (filter, wrap)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.cubemap_parameters", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.cubemap_parameters: id must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlCubemapParameters((unsigned int)a.i(0), (int)a.i(1), (int)a.i(2));
 		return Value::None();
 	});
-	bindAs(m, "rlEnableShader", {{"id", "int"}}, "None", "Enable shader program", [](Args &a) -> Value {
+	bindAs(m, "rlEnableShader", {{"id", "int"}}, "None", "Enable shader program", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.enable_shader", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.enable_shader: id must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlEnableShader((unsigned int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlDisableShader", {}, "None", "Disable shader program", [](Args &a) -> Value {
+	bindAs(m, "rlDisableShader", {}, "None", "Disable shader program", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.disable_shader", a.line, a.col);
 		::rlDisableShader();
 		return Value::None();
 	});
-	bindAs(m, "rlEnableFramebuffer", {{"id", "int"}}, "None", "Enable render texture (fbo)", [](Args &a) -> Value {
+	bindAs(m, "rlEnableFramebuffer", {{"id", "int"}}, "None", "Enable render texture (fbo)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.enable_framebuffer", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.enable_framebuffer: id must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlEnableFramebuffer((unsigned int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlDisableFramebuffer", {}, "None", "Disable render texture (fbo), return to default framebuffer", [](Args &a) -> Value {
+	bindAs(m, "rlDisableFramebuffer", {}, "None", "Disable render texture (fbo), return to default framebuffer", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.disable_framebuffer", a.line, a.col);
 		::rlDisableFramebuffer();
 		return Value::None();
 	});
-	bindAs(m, "rlGetActiveFramebuffer", {}, "int", "Get the currently active render texture (fbo), 0 for default framebuffer", [](Args &a) -> Value {
+	bindAs(m, "rlGetActiveFramebuffer", {}, "int", "Get the currently active render texture (fbo), 0 for default framebuffer", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.active_framebuffer", a.line, a.col);
 		long long r = (long long)::rlGetActiveFramebuffer();
 		return Value::Int(r);
 	});
-	bindAs(m, "rlActiveDrawBuffers", {{"count", "int"}}, "None", "Activate multiple draw color buffers", [](Args &a) -> Value {
+	bindAs(m, "rlActiveDrawBuffers", {{"count", "int"}}, "None", "Activate multiple draw color buffers", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.active_draw_buffers", a.line, a.col);
 		::rlActiveDrawBuffers((int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlBlitFramebuffer", {{"srcX", "int"}, {"srcY", "int"}, {"srcWidth", "int"}, {"srcHeight", "int"}, {"dstX", "int"}, {"dstY", "int"}, {"dstWidth", "int"}, {"dstHeight", "int"}, {"bufferMask", "int"}}, "None", "Blit active framebuffer to main framebuffer", [](Args &a) -> Value {
+	bindAs(m, "rlBlitFramebuffer", {{"srcX", "int"}, {"srcY", "int"}, {"srcWidth", "int"}, {"srcHeight", "int"}, {"dstX", "int"}, {"dstY", "int"}, {"dstWidth", "int"}, {"dstHeight", "int"}, {"bufferMask", "int"}}, "None", "Blit active framebuffer to main framebuffer", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.blit_framebuffer", a.line, a.col);
 		::rlBlitFramebuffer((int)a.i(0), (int)a.i(1), (int)a.i(2), (int)a.i(3), (int)a.i(4), (int)a.i(5), (int)a.i(6), (int)a.i(7), (int)a.i(8));
 		return Value::None();
 	});
-	bindAs(m, "rlBindFramebuffer", {{"target", "int"}, {"framebuffer", "int"}}, "None", "Bind framebuffer (FBO)", [](Args &a) -> Value {
+	bindAs(m, "rlBindFramebuffer", {{"target", "int"}, {"framebuffer", "int"}}, "None", "Bind framebuffer (FBO)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.bind_framebuffer", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.bind_framebuffer: target must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		if (a.i(1) < 0 || a.i(1) > 4294967295LL) throw ValueError("Rlgl.bind_framebuffer: framebuffer must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlBindFramebuffer((unsigned int)a.i(0), (unsigned int)a.i(1));
 		return Value::None();
 	});
-	bindAs(m, "rlEnableColorBlend", {}, "None", "Enable color blending", [](Args &a) -> Value {
+	bindAs(m, "rlEnableColorBlend", {}, "None", "Enable color blending", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.enable_color_blend", a.line, a.col);
 		::rlEnableColorBlend();
 		return Value::None();
 	});
-	bindAs(m, "rlDisableColorBlend", {}, "None", "Disable color blending", [](Args &a) -> Value {
+	bindAs(m, "rlDisableColorBlend", {}, "None", "Disable color blending", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.disable_color_blend", a.line, a.col);
 		::rlDisableColorBlend();
 		return Value::None();
 	});
-	bindAs(m, "rlEnableDepthTest", {}, "None", "Enable depth test", [](Args &a) -> Value {
+	bindAs(m, "rlEnableDepthTest", {}, "None", "Enable depth test", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.enable_depth_test", a.line, a.col);
 		::rlEnableDepthTest();
 		return Value::None();
 	});
-	bindAs(m, "rlDisableDepthTest", {}, "None", "Disable depth test", [](Args &a) -> Value {
+	bindAs(m, "rlDisableDepthTest", {}, "None", "Disable depth test", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.disable_depth_test", a.line, a.col);
 		::rlDisableDepthTest();
 		return Value::None();
 	});
-	bindAs(m, "rlEnableDepthMask", {}, "None", "Enable depth write", [](Args &a) -> Value {
+	bindAs(m, "rlEnableDepthMask", {}, "None", "Enable depth write", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.enable_depth_mask", a.line, a.col);
 		::rlEnableDepthMask();
 		return Value::None();
 	});
-	bindAs(m, "rlDisableDepthMask", {}, "None", "Disable depth write", [](Args &a) -> Value {
+	bindAs(m, "rlDisableDepthMask", {}, "None", "Disable depth write", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.disable_depth_mask", a.line, a.col);
 		::rlDisableDepthMask();
 		return Value::None();
 	});
-	bindAs(m, "rlEnableBackfaceCulling", {}, "None", "Enable backface culling", [](Args &a) -> Value {
+	bindAs(m, "rlEnableBackfaceCulling", {}, "None", "Enable backface culling", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.enable_backface_culling", a.line, a.col);
 		::rlEnableBackfaceCulling();
 		return Value::None();
 	});
-	bindAs(m, "rlDisableBackfaceCulling", {}, "None", "Disable backface culling", [](Args &a) -> Value {
+	bindAs(m, "rlDisableBackfaceCulling", {}, "None", "Disable backface culling", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.disable_backface_culling", a.line, a.col);
 		::rlDisableBackfaceCulling();
 		return Value::None();
 	});
-	bindAs(m, "rlColorMask", {{"r", "bool"}, {"g", "bool"}, {"b", "bool"}, {"a", "bool"}}, "None", "Color mask control", [](Args &a) -> Value {
+	bindAs(m, "rlColorMask", {{"r", "bool"}, {"g", "bool"}, {"b", "bool"}, {"a", "bool"}}, "None", "Color mask control", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.color_mask", a.line, a.col);
 		::rlColorMask(a.b(0), a.b(1), a.b(2), a.b(3));
 		return Value::None();
 	});
-	bindAs(m, "rlSetCullFace", {{"mode", "rlCullMode"}}, "None", "Set face culling mode", [](Args &a) -> Value {
+	bindAs(m, "rlSetCullFace", {{"mode", "rlCullMode"}}, "None", "Set face culling mode", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.set_cull_face", a.line, a.col);
 		::rlSetCullFace((int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlEnableScissorTest", {}, "None", "Enable scissor test", [](Args &a) -> Value {
+	bindAs(m, "rlEnableScissorTest", {}, "None", "Enable scissor test", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.enable_scissor_test", a.line, a.col);
 		::rlEnableScissorTest();
 		return Value::None();
 	});
-	bindAs(m, "rlDisableScissorTest", {}, "None", "Disable scissor test", [](Args &a) -> Value {
+	bindAs(m, "rlDisableScissorTest", {}, "None", "Disable scissor test", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.disable_scissor_test", a.line, a.col);
 		::rlDisableScissorTest();
 		return Value::None();
 	});
-	bindAs(m, "rlScissor", {{"x", "int"}, {"y", "int"}, {"width", "int"}, {"height", "int"}}, "None", "Scissor test", [](Args &a) -> Value {
+	bindAs(m, "rlScissor", {{"x", "int"}, {"y", "int"}, {"width", "int"}, {"height", "int"}}, "None", "Scissor test", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.scissor", a.line, a.col);
 		::rlScissor((int)a.i(0), (int)a.i(1), (int)a.i(2), (int)a.i(3));
 		return Value::None();
 	});
-	bindAs(m, "rlEnablePointMode", {}, "None", "Enable point mode", [](Args &a) -> Value {
+	bindAs(m, "rlEnablePointMode", {}, "None", "Enable point mode", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.enable_point_mode", a.line, a.col);
 		::rlEnablePointMode();
 		return Value::None();
 	});
-	bindAs(m, "rlDisablePointMode", {}, "None", "Disable point mode", [](Args &a) -> Value {
+	bindAs(m, "rlDisablePointMode", {}, "None", "Disable point mode", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.disable_point_mode", a.line, a.col);
 		::rlDisablePointMode();
 		return Value::None();
 	});
-	bindAs(m, "rlSetPointSize", {{"size", "float"}}, "None", "Set the point drawing size", [](Args &a) -> Value {
+	bindAs(m, "rlSetPointSize", {{"size", "float"}}, "None", "Set the point drawing size", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.set_point_size", a.line, a.col);
 		::rlSetPointSize((float)a.f(0));
 		return Value::None();
 	});
-	bindAs(m, "rlGetPointSize", {}, "float", "Get the point drawing size", [](Args &a) -> Value {
+	bindAs(m, "rlGetPointSize", {}, "float", "Get the point drawing size", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.point_size", a.line, a.col);
 		double r = ::rlGetPointSize();
 		return Value::Float(r);
 	});
-	bindAs(m, "rlEnableWireMode", {}, "None", "Enable wire mode", [](Args &a) -> Value {
+	bindAs(m, "rlEnableWireMode", {}, "None", "Enable wire mode", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.enable_wire_mode", a.line, a.col);
 		::rlEnableWireMode();
 		return Value::None();
 	});
-	bindAs(m, "rlDisableWireMode", {}, "None", "Disable wire mode", [](Args &a) -> Value {
+	bindAs(m, "rlDisableWireMode", {}, "None", "Disable wire mode", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.disable_wire_mode", a.line, a.col);
 		::rlDisableWireMode();
 		return Value::None();
 	});
-	bindAs(m, "rlSetLineWidth", {{"width", "float"}}, "None", "Set the line drawing width", [](Args &a) -> Value {
+	bindAs(m, "rlSetLineWidth", {{"width", "float"}}, "None", "Set the line drawing width", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.set_line_width", a.line, a.col);
 		::rlSetLineWidth((float)a.f(0));
 		return Value::None();
 	});
-	bindAs(m, "rlGetLineWidth", {}, "float", "Get the line drawing width", [](Args &a) -> Value {
+	bindAs(m, "rlGetLineWidth", {}, "float", "Get the line drawing width", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.line_width", a.line, a.col);
 		double r = ::rlGetLineWidth();
 		return Value::Float(r);
 	});
-	bindAs(m, "rlEnableSmoothLines", {}, "None", "Enable line aliasing", [](Args &a) -> Value {
+	bindAs(m, "rlEnableSmoothLines", {}, "None", "Enable line aliasing", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.enable_smooth_lines", a.line, a.col);
 		::rlEnableSmoothLines();
 		return Value::None();
 	});
-	bindAs(m, "rlDisableSmoothLines", {}, "None", "Disable line aliasing", [](Args &a) -> Value {
+	bindAs(m, "rlDisableSmoothLines", {}, "None", "Disable line aliasing", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.disable_smooth_lines", a.line, a.col);
 		::rlDisableSmoothLines();
 		return Value::None();
 	});
-	bindAs(m, "rlEnableStereoRender", {}, "None", "Enable stereo rendering", [](Args &a) -> Value {
+	bindAs(m, "rlEnableStereoRender", {}, "None", "Enable stereo rendering", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.enable_stereo_render", a.line, a.col);
 		::rlEnableStereoRender();
 		return Value::None();
 	});
-	bindAs(m, "rlDisableStereoRender", {}, "None", "Disable stereo rendering", [](Args &a) -> Value {
+	bindAs(m, "rlDisableStereoRender", {}, "None", "Disable stereo rendering", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.disable_stereo_render", a.line, a.col);
 		::rlDisableStereoRender();
 		return Value::None();
 	});
-	bindAs(m, "rlIsStereoRenderEnabled", {}, "bool", "Check if stereo render is enabled", [](Args &a) -> Value {
+	bindAs(m, "rlIsStereoRenderEnabled", {}, "bool", "Check if stereo render is enabled", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.is_stereo_render_enabled", a.line, a.col);
 		bool r = ::rlIsStereoRenderEnabled();
 		return Value::Bool(r);
 	});
-	bindAs(m, "rlClearColor", {{"r", "int"}, {"g", "int"}, {"b", "int"}, {"a", "int"}}, "None", "Clear color buffer with color", [](Args &a) -> Value {
+	bindAs(m, "rlClearColor", {{"r", "int"}, {"g", "int"}, {"b", "int"}, {"a", "int"}}, "None", "Clear color buffer with color", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.clear_color", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 255) throw ValueError("Rlgl.clear_color: r must be from 0 to " + std::string("255").substr(0, std::string("255").find("L")), a.line, a.col);
 		if (a.i(1) < 0 || a.i(1) > 255) throw ValueError("Rlgl.clear_color: g must be from 0 to " + std::string("255").substr(0, std::string("255").find("L")), a.line, a.col);
@@ -546,239 +546,239 @@ void registerGenerated3(Module &m) {
 		::rlClearColor((unsigned char)a.i(0), (unsigned char)a.i(1), (unsigned char)a.i(2), (unsigned char)a.i(3));
 		return Value::None();
 	});
-	bindAs(m, "rlClearScreenBuffers", {}, "None", "Clear used screen buffers (color and depth)", [](Args &a) -> Value {
+	bindAs(m, "rlClearScreenBuffers", {}, "None", "Clear used screen buffers (color and depth)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.clear_screen_buffers", a.line, a.col);
 		::rlClearScreenBuffers();
 		return Value::None();
 	});
-	bindAs(m, "rlCheckErrors", {}, "None", "Check and log OpenGL error codes", [](Args &a) -> Value {
+	bindAs(m, "rlCheckErrors", {}, "None", "Check and log OpenGL error codes", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.check_errors", a.line, a.col);
 		::rlCheckErrors();
 		return Value::None();
 	});
-	bindAs(m, "rlSetBlendMode", {{"mode", "rlBlendMode"}}, "None", "Set blending mode", [](Args &a) -> Value {
+	bindAs(m, "rlSetBlendMode", {{"mode", "rlBlendMode"}}, "None", "Set blending mode", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.set_blend_mode", a.line, a.col);
 		::rlSetBlendMode((int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlSetBlendFactors", {{"glSrcFactor", "int"}, {"glDstFactor", "int"}, {"glEquation", "int"}}, "None", "Set blending mode factor and equation (using OpenGL factors)", [](Args &a) -> Value {
+	bindAs(m, "rlSetBlendFactors", {{"glSrcFactor", "int"}, {"glDstFactor", "int"}, {"glEquation", "int"}}, "None", "Set blending mode factor and equation (using OpenGL factors)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.set_blend_factors", a.line, a.col);
 		::rlSetBlendFactors((int)a.i(0), (int)a.i(1), (int)a.i(2));
 		return Value::None();
 	});
-	bindAs(m, "rlSetBlendFactorsSeparate", {{"glSrcRGB", "int"}, {"glDstRGB", "int"}, {"glSrcAlpha", "int"}, {"glDstAlpha", "int"}, {"glEqRGB", "int"}, {"glEqAlpha", "int"}}, "None", "Set blending mode factors and equations separately (using OpenGL factors)", [](Args &a) -> Value {
+	bindAs(m, "rlSetBlendFactorsSeparate", {{"glSrcRGB", "int"}, {"glDstRGB", "int"}, {"glSrcAlpha", "int"}, {"glDstAlpha", "int"}, {"glEqRGB", "int"}, {"glEqAlpha", "int"}}, "None", "Set blending mode factors and equations separately (using OpenGL factors)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.set_blend_factors_separate", a.line, a.col);
 		::rlSetBlendFactorsSeparate((int)a.i(0), (int)a.i(1), (int)a.i(2), (int)a.i(3), (int)a.i(4), (int)a.i(5));
 		return Value::None();
 	});
-	bindAs(m, "rlGetVersion", {}, "int", "Get current OpenGL version", [](Args &a) -> Value {
+	bindAs(m, "rlGetVersion", {}, "int", "Get current OpenGL version", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.version", a.line, a.col);
 		long long r = (long long)::rlGetVersion();
 		return Value::Int(r);
 	});
-	bindAs(m, "rlSetFramebufferWidth", {{"width", "int"}}, "None", "Set current framebuffer width", [](Args &a) -> Value {
+	bindAs(m, "rlSetFramebufferWidth", {{"width", "int"}}, "None", "Set current framebuffer width", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.set_framebuffer_width", a.line, a.col);
 		::rlSetFramebufferWidth((int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlGetFramebufferWidth", {}, "int", "Get default framebuffer width", [](Args &a) -> Value {
+	bindAs(m, "rlGetFramebufferWidth", {}, "int", "Get default framebuffer width", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.framebuffer_width", a.line, a.col);
 		long long r = (long long)::rlGetFramebufferWidth();
 		return Value::Int(r);
 	});
-	bindAs(m, "rlSetFramebufferHeight", {{"height", "int"}}, "None", "Set current framebuffer height", [](Args &a) -> Value {
+	bindAs(m, "rlSetFramebufferHeight", {{"height", "int"}}, "None", "Set current framebuffer height", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.set_framebuffer_height", a.line, a.col);
 		::rlSetFramebufferHeight((int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlGetFramebufferHeight", {}, "int", "Get default framebuffer height", [](Args &a) -> Value {
+	bindAs(m, "rlGetFramebufferHeight", {}, "int", "Get default framebuffer height", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.framebuffer_height", a.line, a.col);
 		long long r = (long long)::rlGetFramebufferHeight();
 		return Value::Int(r);
 	});
-	bindAs(m, "rlGetTextureIdDefault", {}, "int", "Get default texture id", [](Args &a) -> Value {
+	bindAs(m, "rlGetTextureIdDefault", {}, "int", "Get default texture id", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.texture_id_default", a.line, a.col);
 		long long r = (long long)::rlGetTextureIdDefault();
 		return Value::Int(r);
 	});
-	bindAs(m, "rlGetShaderIdDefault", {}, "int", "Get default shader id", [](Args &a) -> Value {
+	bindAs(m, "rlGetShaderIdDefault", {}, "int", "Get default shader id", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.shader_id_default", a.line, a.col);
 		long long r = (long long)::rlGetShaderIdDefault();
 		return Value::Int(r);
 	});
-	bindAs(m, "rlDrawRenderBatchActive", {}, "None", "Update and draw internal render batch", [](Args &a) -> Value {
+	bindAs(m, "rlDrawRenderBatchActive", {}, "None", "Update and draw internal render batch", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.draw_render_batch_active", a.line, a.col);
 		::rlDrawRenderBatchActive();
 		return Value::None();
 	});
-	bindAs(m, "rlCheckRenderBatchLimit", {{"vCount", "int"}}, "bool", "Check internal buffer overflow for a given number of vertex", [](Args &a) -> Value {
+	bindAs(m, "rlCheckRenderBatchLimit", {{"vCount", "int"}}, "bool", "Check internal buffer overflow for a given number of vertex", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.check_render_batch_limit", a.line, a.col);
 		bool r = ::rlCheckRenderBatchLimit((int)a.i(0));
 		return Value::Bool(r);
 	});
-	bindAs(m, "rlSetTexture", {{"id", "int"}}, "None", "Set current texture for render batch and check buffers limits", [](Args &a) -> Value {
+	bindAs(m, "rlSetTexture", {{"id", "int"}}, "None", "Set current texture for render batch and check buffers limits", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.set_texture", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.set_texture: id must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlSetTexture((unsigned int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlLoadVertexArray", {}, "int", "Load vertex array (vao) if supported", [](Args &a) -> Value {
+	bindAs(m, "rlLoadVertexArray", {}, "int", "Load vertex array (vao) if supported", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.load_vertex_array", a.line, a.col);
 		long long r = (long long)::rlLoadVertexArray();
 		return Value::Int(r);
 	});
-	bindAs(m, "rlUnloadVertexArray", {{"vaoId", "int"}}, "None", "Unload vertex array (vao)", [](Args &a) -> Value {
+	bindAs(m, "rlUnloadVertexArray", {{"vaoId", "int"}}, "None", "Unload vertex array (vao)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.unload_vertex_array", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.unload_vertex_array: vaoId must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlUnloadVertexArray((unsigned int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlUnloadVertexBuffer", {{"vboId", "int"}}, "None", "Unload vertex buffer object", [](Args &a) -> Value {
+	bindAs(m, "rlUnloadVertexBuffer", {{"vboId", "int"}}, "None", "Unload vertex buffer object", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.unload_vertex_buffer", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.unload_vertex_buffer: vboId must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlUnloadVertexBuffer((unsigned int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlSetVertexAttribute", {{"index", "int"}, {"compSize", "int"}, {"type", "int"}, {"normalized", "bool"}, {"stride", "int"}, {"offset", "int"}}, "None", "Set vertex attribute data configuration", [](Args &a) -> Value {
+	bindAs(m, "rlSetVertexAttribute", {{"index", "int"}, {"compSize", "int"}, {"type", "int"}, {"normalized", "bool"}, {"stride", "int"}, {"offset", "int"}}, "None", "Set vertex attribute data configuration", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.set_vertex_attribute", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.set_vertex_attribute: index must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlSetVertexAttribute((unsigned int)a.i(0), (int)a.i(1), (int)a.i(2), a.b(3), (int)a.i(4), (int)a.i(5));
 		return Value::None();
 	});
-	bindAs(m, "rlSetVertexAttributeDivisor", {{"index", "int"}, {"divisor", "int"}}, "None", "Set vertex attribute data divisor", [](Args &a) -> Value {
+	bindAs(m, "rlSetVertexAttributeDivisor", {{"index", "int"}, {"divisor", "int"}}, "None", "Set vertex attribute data divisor", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.set_vertex_attribute_divisor", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.set_vertex_attribute_divisor: index must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlSetVertexAttributeDivisor((unsigned int)a.i(0), (int)a.i(1));
 		return Value::None();
 	});
-	bindAs(m, "rlDrawVertexArray", {{"offset", "int"}, {"count", "int"}}, "None", "Draw vertex array (currently active vao)", [](Args &a) -> Value {
+	bindAs(m, "rlDrawVertexArray", {{"offset", "int"}, {"count", "int"}}, "None", "Draw vertex array (currently active vao)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.draw_vertex_array", a.line, a.col);
 		::rlDrawVertexArray((int)a.i(0), (int)a.i(1));
 		return Value::None();
 	});
-	bindAs(m, "rlDrawVertexArrayInstanced", {{"offset", "int"}, {"count", "int"}, {"instances", "int"}}, "None", "Draw vertex array (currently active vao) with instancing", [](Args &a) -> Value {
+	bindAs(m, "rlDrawVertexArrayInstanced", {{"offset", "int"}, {"count", "int"}, {"instances", "int"}}, "None", "Draw vertex array (currently active vao) with instancing", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.draw_vertex_array_instanced", a.line, a.col);
 		::rlDrawVertexArrayInstanced((int)a.i(0), (int)a.i(1), (int)a.i(2));
 		return Value::None();
 	});
-	bindAs(m, "rlLoadTextureDepth", {{"width", "int"}, {"height", "int"}, {"useRenderBuffer", "bool"}}, "int", "Load depth texture/renderbuffer (to be attached to fbo)", [](Args &a) -> Value {
+	bindAs(m, "rlLoadTextureDepth", {{"width", "int"}, {"height", "int"}, {"useRenderBuffer", "bool"}}, "int", "Load depth texture/renderbuffer (to be attached to fbo)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.load_texture_depth", a.line, a.col);
 		long long r = (long long)::rlLoadTextureDepth((int)a.i(0), (int)a.i(1), a.b(2));
 		return Value::Int(r);
 	});
-	bindAs(m, "rlGetPixelFormatName", {{"format", "int"}}, "str", "Get name string for pixel format", [](Args &a) -> Value {
+	bindAs(m, "rlGetPixelFormatName", {{"format", "int"}}, "str", "Get name string for pixel format", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.pixel_format_name", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.pixel_format_name: format must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		const char *r = ::rlGetPixelFormatName((unsigned int)a.i(0));
 		std::string s = r ? r : "";
 		return Value::String(s);
 	});
-	bindAs(m, "rlUnloadTexture", {{"id", "int"}}, "None", "Unload texture from GPU memory", [](Args &a) -> Value {
+	bindAs(m, "rlUnloadTexture", {{"id", "int"}}, "None", "Unload texture from GPU memory", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.unload_texture", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.unload_texture: id must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlUnloadTexture((unsigned int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlLoadFramebuffer", {}, "int", "Load an empty framebuffer", [](Args &a) -> Value {
+	bindAs(m, "rlLoadFramebuffer", {}, "int", "Load an empty framebuffer", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.load_framebuffer", a.line, a.col);
 		long long r = (long long)::rlLoadFramebuffer();
 		return Value::Int(r);
 	});
-	bindAs(m, "rlFramebufferAttach", {{"id", "int"}, {"texId", "int"}, {"attachType", "rlFramebufferAttachType"}, {"texType", "rlFramebufferAttachTextureType"}, {"mipLevel", "int"}}, "None", "Attach texture/renderbuffer to a framebuffer", [](Args &a) -> Value {
+	bindAs(m, "rlFramebufferAttach", {{"id", "int"}, {"texId", "int"}, {"attachType", "rlFramebufferAttachType"}, {"texType", "rlFramebufferAttachTextureType"}, {"mipLevel", "int"}}, "None", "Attach texture/renderbuffer to a framebuffer", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.framebuffer_attach", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.framebuffer_attach: id must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		if (a.i(1) < 0 || a.i(1) > 4294967295LL) throw ValueError("Rlgl.framebuffer_attach: texId must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlFramebufferAttach((unsigned int)a.i(0), (unsigned int)a.i(1), (int)a.i(2), (int)a.i(3), (int)a.i(4));
 		return Value::None();
 	});
-	bindAs(m, "rlFramebufferComplete", {{"id", "int"}}, "bool", "Verify framebuffer is complete", [](Args &a) -> Value {
+	bindAs(m, "rlFramebufferComplete", {{"id", "int"}}, "bool", "Verify framebuffer is complete", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.framebuffer_complete", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.framebuffer_complete: id must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		bool r = ::rlFramebufferComplete((unsigned int)a.i(0));
 		return Value::Bool(r);
 	});
-	bindAs(m, "rlUnloadFramebuffer", {{"id", "int"}}, "None", "Delete framebuffer from GPU", [](Args &a) -> Value {
+	bindAs(m, "rlUnloadFramebuffer", {{"id", "int"}}, "None", "Delete framebuffer from GPU", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.unload_framebuffer", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.unload_framebuffer: id must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlUnloadFramebuffer((unsigned int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlResizeFramebuffer", {{"width", "int"}, {"height", "int"}}, "None", "Resize internal framebuffer", [](Args &a) -> Value {
+	bindAs(m, "rlResizeFramebuffer", {{"width", "int"}, {"height", "int"}}, "None", "Resize internal framebuffer", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.resize_framebuffer", a.line, a.col);
 		::rlResizeFramebuffer((int)a.i(0), (int)a.i(1));
 		return Value::None();
 	});
-	bindAs(m, "rlLoadShader", {{"code", "str"}, {"type", "int"}}, "int", "Load (compile) shader and return shader id (type: RL_VERTEX_SHADER, RL_FRAGMENT_SHADER, RL_COMPUTE_SHADER)", [](Args &a) -> Value {
+	bindAs(m, "rlLoadShader", {{"code", "str"}, {"type", "int"}}, "int", "Load (compile) shader and return shader id (type: RL_VERTEX_SHADER, RL_FRAGMENT_SHADER, RL_COMPUTE_SHADER)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.load_shader", a.line, a.col);
 		std::string s0 = a.s(0);
 		long long r = (long long)::rlLoadShader(s0.c_str(), (int)a.i(1));
 		return Value::Int(r);
 	});
-	bindAs(m, "rlLoadShaderProgram", {{"vsCode", "str | None"}, {"fsCode", "str | None"}}, "int", "Load shader from code strings", [](Args &a) -> Value {
+	bindAs(m, "rlLoadShaderProgram", {{"vsCode", "str | None"}, {"fsCode", "str | None"}}, "int", "Load shader from code strings", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.load_shader_program", a.line, a.col);
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		long long r = (long long)::rlLoadShaderProgram((a.has(0) ? s0.c_str() : nullptr), (a.has(1) ? s1.c_str() : nullptr));
 		return Value::Int(r);
 	});
-	bindAs(m, "rlLoadShaderProgramEx", {{"vsId", "int"}, {"fsId", "int"}}, "int", "Load shader program, using already loaded shader ids", [](Args &a) -> Value {
+	bindAs(m, "rlLoadShaderProgramEx", {{"vsId", "int"}, {"fsId", "int"}}, "int", "Load shader program, using already loaded shader ids", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.load_shader_program_ex", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.load_shader_program_ex: vsId must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		if (a.i(1) < 0 || a.i(1) > 4294967295LL) throw ValueError("Rlgl.load_shader_program_ex: fsId must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		long long r = (long long)::rlLoadShaderProgramEx((unsigned int)a.i(0), (unsigned int)a.i(1));
 		return Value::Int(r);
 	});
-	bindAs(m, "rlLoadShaderProgramCompute", {{"csId", "int"}}, "int", "Load compute shader program", [](Args &a) -> Value {
+	bindAs(m, "rlLoadShaderProgramCompute", {{"csId", "int"}}, "int", "Load compute shader program", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.load_shader_program_compute", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.load_shader_program_compute: csId must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		long long r = (long long)::rlLoadShaderProgramCompute((unsigned int)a.i(0));
 		return Value::Int(r);
 	});
-	bindAs(m, "rlUnloadShader", {{"id", "int"}}, "None", "Unload shader, loaded with rlLoadShader()", [](Args &a) -> Value {
+	bindAs(m, "rlUnloadShader", {{"id", "int"}}, "None", "Unload shader, loaded with rlLoadShader()", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.unload_shader", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.unload_shader: id must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlUnloadShader((unsigned int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlUnloadShaderProgram", {{"id", "int"}}, "None", "Unload shader program", [](Args &a) -> Value {
+	bindAs(m, "rlUnloadShaderProgram", {{"id", "int"}}, "None", "Unload shader program", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.unload_shader_program", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.unload_shader_program: id must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlUnloadShaderProgram((unsigned int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlGetLocationUniform", {{"id", "int"}, {"uniformName", "str"}}, "int", "Get shader location uniform, requires shader program id", [](Args &a) -> Value {
+	bindAs(m, "rlGetLocationUniform", {{"id", "int"}, {"uniformName", "str"}}, "int", "Get shader location uniform, requires shader program id", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.location_uniform", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.location_uniform: id must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		std::string s1 = a.s(1);
 		long long r = (long long)::rlGetLocationUniform((unsigned int)a.i(0), s1.c_str());
 		return Value::Int(r);
 	});
-	bindAs(m, "rlGetLocationAttrib", {{"id", "int"}, {"attribName", "str"}}, "int", "Get shader location attribute, requires shader program id", [](Args &a) -> Value {
+	bindAs(m, "rlGetLocationAttrib", {{"id", "int"}, {"attribName", "str"}}, "int", "Get shader location attribute, requires shader program id", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.location_attrib", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.location_attrib: id must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		std::string s1 = a.s(1);
 		long long r = (long long)::rlGetLocationAttrib((unsigned int)a.i(0), s1.c_str());
 		return Value::Int(r);
 	});
-	bindAs(m, "rlSetUniformMatrix", {{"locIndex", "int"}, {"mat", "Matrix | vector | list"}}, "None", "Set shader value matrix", [](Args &a) -> Value {
+	bindAs(m, "rlSetUniformMatrix", {{"locIndex", "int"}, {"mat", "Matrix | vector | list"}}, "None", "Set shader value matrix", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.set_uniform_matrix", a.line, a.col);
 		Matrix p1 = Matrix_in(a.v(1), "mat", a.line, a.col);
 		::rlSetUniformMatrix((int)a.i(0), p1);
 		return Value::None();
 	});
-	bindAs(m, "rlSetUniformMatrices", {{"locIndex", "int"}, {"mat", "list"}}, "None", "Set shader value matrices", [](Args &a) -> Value {
+	bindAs(m, "rlSetUniformMatrices", {{"locIndex", "int"}, {"mat", "list"}}, "None", "Set shader value matrices", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.set_uniform_matrices", a.line, a.col);
 		std::vector<Matrix> p1; for (const auto &e : listOf(a.v(1), "mat", a.line, a.col)) p1.push_back(Matrix_in(e, "mat", a.line, a.col));
 		::rlSetUniformMatrices((int)a.i(0), p1.data(), (int)p1.size());
 		return Value::None();
 	});
-	bindAs(m, "rlSetUniformSampler", {{"locIndex", "int"}, {"textureId", "int"}}, "None", "Set shader value sampler", [](Args &a) -> Value {
+	bindAs(m, "rlSetUniformSampler", {{"locIndex", "int"}, {"textureId", "int"}}, "None", "Set shader value sampler", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.set_uniform_sampler", a.line, a.col);
 		if (a.i(1) < 0 || a.i(1) > 4294967295LL) throw ValueError("Rlgl.set_uniform_sampler: textureId must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlSetUniformSampler((int)a.i(0), (unsigned int)a.i(1));
 		return Value::None();
 	});
-	bindAs(m, "rlComputeShaderDispatch", {{"groupX", "int"}, {"groupY", "int"}, {"groupZ", "int"}}, "None", "Dispatch compute shader (equivalent to *draw* for graphics pipeline)", [](Args &a) -> Value {
+	bindAs(m, "rlComputeShaderDispatch", {{"groupX", "int"}, {"groupY", "int"}, {"groupZ", "int"}}, "None", "Dispatch compute shader (equivalent to *draw* for graphics pipeline)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.compute_shader_dispatch", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.compute_shader_dispatch: groupX must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		if (a.i(1) < 0 || a.i(1) > 4294967295LL) throw ValueError("Rlgl.compute_shader_dispatch: groupY must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
@@ -786,20 +786,20 @@ void registerGenerated3(Module &m) {
 		::rlComputeShaderDispatch((unsigned int)a.i(0), (unsigned int)a.i(1), (unsigned int)a.i(2));
 		return Value::None();
 	});
-	bindAs(m, "rlUnloadShaderBuffer", {{"ssboId", "int"}}, "None", "Unload shader storage buffer object (SSBO)", [](Args &a) -> Value {
+	bindAs(m, "rlUnloadShaderBuffer", {{"ssboId", "int"}}, "None", "Unload shader storage buffer object (SSBO)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.unload_shader_buffer", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.unload_shader_buffer: ssboId must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlUnloadShaderBuffer((unsigned int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "rlBindShaderBuffer", {{"id", "int"}, {"index", "int"}}, "None", "Bind SSBO buffer", [](Args &a) -> Value {
+	bindAs(m, "rlBindShaderBuffer", {{"id", "int"}, {"index", "int"}}, "None", "Bind SSBO buffer", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.bind_shader_buffer", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.bind_shader_buffer: id must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		if (a.i(1) < 0 || a.i(1) > 4294967295LL) throw ValueError("Rlgl.bind_shader_buffer: index must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlBindShaderBuffer((unsigned int)a.i(0), (unsigned int)a.i(1));
 		return Value::None();
 	});
-	bindAs(m, "rlCopyShaderBuffer", {{"destId", "int"}, {"srcId", "int"}, {"destOffset", "int"}, {"srcOffset", "int"}, {"count", "int"}}, "None", "Copy SSBO data between buffers", [](Args &a) -> Value {
+	bindAs(m, "rlCopyShaderBuffer", {{"destId", "int"}, {"srcId", "int"}, {"destOffset", "int"}, {"srcOffset", "int"}, {"count", "int"}}, "None", "Copy SSBO data between buffers", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.copy_shader_buffer", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.copy_shader_buffer: destId must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		if (a.i(1) < 0 || a.i(1) > 4294967295LL) throw ValueError("Rlgl.copy_shader_buffer: srcId must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
@@ -809,216 +809,216 @@ void registerGenerated3(Module &m) {
 		::rlCopyShaderBuffer((unsigned int)a.i(0), (unsigned int)a.i(1), (unsigned int)a.i(2), (unsigned int)a.i(3), (unsigned int)a.i(4));
 		return Value::None();
 	});
-	bindAs(m, "rlGetShaderBufferSize", {{"id", "int"}}, "int", "Get SSBO buffer size", [](Args &a) -> Value {
+	bindAs(m, "rlGetShaderBufferSize", {{"id", "int"}}, "int", "Get SSBO buffer size", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.shader_buffer_size", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.shader_buffer_size: id must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		long long r = (long long)::rlGetShaderBufferSize((unsigned int)a.i(0));
 		return Value::Int(r);
 	});
-	bindAs(m, "rlBindImageTexture", {{"id", "int"}, {"index", "int"}, {"format", "rlPixelFormat"}, {"readonly", "bool"}}, "None", "Bind image texture", [](Args &a) -> Value {
+	bindAs(m, "rlBindImageTexture", {{"id", "int"}, {"index", "int"}, {"format", "rlPixelFormat"}, {"readonly", "bool"}}, "None", "Bind image texture", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.bind_image_texture", a.line, a.col);
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Rlgl.bind_image_texture: id must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		if (a.i(1) < 0 || a.i(1) > 4294967295LL) throw ValueError("Rlgl.bind_image_texture: index must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::rlBindImageTexture((unsigned int)a.i(0), (unsigned int)a.i(1), (int)a.i(2), a.b(3));
 		return Value::None();
 	});
-	bindAs(m, "rlGetMatrixModelview", {}, "Matrix", "Get internal modelview matrix", [](Args &a) -> Value {
+	bindAs(m, "rlGetMatrixModelview", {}, "Matrix", "Get internal modelview matrix", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.matrix_modelview", a.line, a.col);
 		Matrix r = ::rlGetMatrixModelview();
 		return Matrix_out(r);
 	});
-	bindAs(m, "rlGetMatrixProjection", {}, "Matrix", "Get internal projection matrix", [](Args &a) -> Value {
+	bindAs(m, "rlGetMatrixProjection", {}, "Matrix", "Get internal projection matrix", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.matrix_projection", a.line, a.col);
 		Matrix r = ::rlGetMatrixProjection();
 		return Matrix_out(r);
 	});
-	bindAs(m, "rlGetMatrixTransform", {}, "Matrix", "Get internal accumulated transform matrix", [](Args &a) -> Value {
+	bindAs(m, "rlGetMatrixTransform", {}, "Matrix", "Get internal accumulated transform matrix", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.matrix_transform", a.line, a.col);
 		Matrix r = ::rlGetMatrixTransform();
 		return Matrix_out(r);
 	});
-	bindAs(m, "rlGetMatrixProjectionStereo", {{"eye", "int"}}, "Matrix", "Get internal projection matrix for stereo render (selected eye)", [](Args &a) -> Value {
+	bindAs(m, "rlGetMatrixProjectionStereo", {{"eye", "int"}}, "Matrix", "Get internal projection matrix for stereo render (selected eye)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.matrix_projection_stereo", a.line, a.col);
 		Matrix r = ::rlGetMatrixProjectionStereo((int)a.i(0));
 		return Matrix_out(r);
 	});
-	bindAs(m, "rlGetMatrixViewOffsetStereo", {{"eye", "int"}}, "Matrix", "Get internal view offset matrix for stereo render (selected eye)", [](Args &a) -> Value {
+	bindAs(m, "rlGetMatrixViewOffsetStereo", {{"eye", "int"}}, "Matrix", "Get internal view offset matrix for stereo render (selected eye)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.matrix_view_offset_stereo", a.line, a.col);
 		Matrix r = ::rlGetMatrixViewOffsetStereo((int)a.i(0));
 		return Matrix_out(r);
 	});
-	bindAs(m, "rlSetMatrixProjection", {{"proj", "Matrix | vector | list"}}, "None", "Set a custom projection matrix (replaces internal projection matrix)", [](Args &a) -> Value {
+	bindAs(m, "rlSetMatrixProjection", {{"proj", "Matrix | vector | list"}}, "None", "Set a custom projection matrix (replaces internal projection matrix)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.set_matrix_projection", a.line, a.col);
 		Matrix p0 = Matrix_in(a.v(0), "proj", a.line, a.col);
 		::rlSetMatrixProjection(p0);
 		return Value::None();
 	});
-	bindAs(m, "rlSetMatrixModelview", {{"view", "Matrix | vector | list"}}, "None", "Set a custom modelview matrix (replaces internal modelview matrix)", [](Args &a) -> Value {
+	bindAs(m, "rlSetMatrixModelview", {{"view", "Matrix | vector | list"}}, "None", "Set a custom modelview matrix (replaces internal modelview matrix)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.set_matrix_modelview", a.line, a.col);
 		Matrix p0 = Matrix_in(a.v(0), "view", a.line, a.col);
 		::rlSetMatrixModelview(p0);
 		return Value::None();
 	});
-	bindAs(m, "rlSetMatrixProjectionStereo", {{"right", "Matrix | vector | list"}, {"left", "Matrix | vector | list"}}, "None", "Set eyes projection matrices for stereo rendering", [](Args &a) -> Value {
+	bindAs(m, "rlSetMatrixProjectionStereo", {{"right", "Matrix | vector | list"}, {"left", "Matrix | vector | list"}}, "None", "Set eyes projection matrices for stereo rendering", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.set_matrix_projection_stereo", a.line, a.col);
 		Matrix p0 = Matrix_in(a.v(0), "right", a.line, a.col);
 		Matrix p1 = Matrix_in(a.v(1), "left", a.line, a.col);
 		::rlSetMatrixProjectionStereo(p0, p1);
 		return Value::None();
 	});
-	bindAs(m, "rlSetMatrixViewOffsetStereo", {{"right", "Matrix | vector | list"}, {"left", "Matrix | vector | list"}}, "None", "Set eyes view offsets matrices for stereo rendering", [](Args &a) -> Value {
+	bindAs(m, "rlSetMatrixViewOffsetStereo", {{"right", "Matrix | vector | list"}, {"left", "Matrix | vector | list"}}, "None", "Set eyes view offsets matrices for stereo rendering", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.set_matrix_view_offset_stereo", a.line, a.col);
 		Matrix p0 = Matrix_in(a.v(0), "right", a.line, a.col);
 		Matrix p1 = Matrix_in(a.v(1), "left", a.line, a.col);
 		::rlSetMatrixViewOffsetStereo(p0, p1);
 		return Value::None();
 	});
-	bindAs(m, "rlLoadDrawCube", {}, "None", "Load and draw a cube", [](Args &a) -> Value {
+	bindAs(m, "rlLoadDrawCube", {}, "None", "Load and draw a cube", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.load_draw_cube", a.line, a.col);
 		::rlLoadDrawCube();
 		return Value::None();
 	});
-	bindAs(m, "rlLoadDrawQuad", {}, "None", "Load and draw a quad", [](Args &a) -> Value {
+	bindAs(m, "rlLoadDrawQuad", {}, "None", "Load and draw a quad", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Rlgl.load_draw_quad", a.line, a.col);
 		::rlLoadDrawQuad();
 		return Value::None();
 	});
-	bindAs(m, "GuiEnable", {}, "None", "Enable gui controls (global state)", [](Args &a) -> Value {
+	bindAs(m, "GuiEnable", {}, "None", "Enable gui controls (global state)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.enable", a.line, a.col);
 		::GuiEnable();
 		return Value::None();
 	});
-	bindAs(m, "GuiDisable", {}, "None", "Disable gui controls (global state)", [](Args &a) -> Value {
+	bindAs(m, "GuiDisable", {}, "None", "Disable gui controls (global state)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.disable", a.line, a.col);
 		::GuiDisable();
 		return Value::None();
 	});
-	bindAs(m, "GuiLock", {}, "None", "Lock gui controls (global state)", [](Args &a) -> Value {
+	bindAs(m, "GuiLock", {}, "None", "Lock gui controls (global state)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.lock", a.line, a.col);
 		::GuiLock();
 		return Value::None();
 	});
-	bindAs(m, "GuiUnlock", {}, "None", "Unlock gui controls (global state)", [](Args &a) -> Value {
+	bindAs(m, "GuiUnlock", {}, "None", "Unlock gui controls (global state)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.unlock", a.line, a.col);
 		::GuiUnlock();
 		return Value::None();
 	});
-	bindAs(m, "GuiIsLocked", {}, "bool", "Check if gui is locked (global state)", [](Args &a) -> Value {
+	bindAs(m, "GuiIsLocked", {}, "bool", "Check if gui is locked (global state)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.is_locked", a.line, a.col);
 		bool r = ::GuiIsLocked();
 		return Value::Bool(r);
 	});
-	bindAs(m, "GuiSetAlpha", {{"alpha", "float"}}, "None", "Set gui controls alpha (global state), alpha goes from 0.0f to 1.0f", [](Args &a) -> Value {
+	bindAs(m, "GuiSetAlpha", {{"alpha", "float"}}, "None", "Set gui controls alpha (global state), alpha goes from 0.0f to 1.0f", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.set_alpha", a.line, a.col);
 		::GuiSetAlpha((float)a.f(0));
 		return Value::None();
 	});
-	bindAs(m, "GuiSetState", {{"state", "GuiState"}}, "None", "Set gui state (global state)", [](Args &a) -> Value {
+	bindAs(m, "GuiSetState", {{"state", "GuiState"}}, "None", "Set gui state (global state)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.set_state", a.line, a.col);
 		::GuiSetState((int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "GuiGetState", {}, "GuiState", "Get gui state (global state)", [](Args &a) -> Value {
+	bindAs(m, "GuiGetState", {}, "GuiState", "Get gui state (global state)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.state", a.line, a.col);
 		long long r = (long long)::GuiGetState();
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiSetStyle", {{"control", "GuiControl"}, {"property", "int"}, {"value", "int"}}, "None", "Set one style property", [](Args &a) -> Value {
+	bindAs(m, "GuiSetStyle", {{"control", "GuiControl"}, {"property", "int"}, {"value", "int"}}, "None", "Set one style property", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.set_style", a.line, a.col);
 		::GuiSetStyle((int)a.i(0), (int)a.i(1), (int)a.i(2));
 		return Value::None();
 	});
-	bindAs(m, "GuiGetStyle", {{"control", "GuiControl"}, {"property", "int"}}, "int", "Get one style property", [](Args &a) -> Value {
+	bindAs(m, "GuiGetStyle", {{"control", "GuiControl"}, {"property", "int"}}, "int", "Get one style property", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.style", a.line, a.col);
 		long long r = (long long)::GuiGetStyle((int)a.i(0), (int)a.i(1));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiLoadStyle", {{"fileName", "str | None"}}, "None", "Load style file over global style variable (.rgs)", [](Args &a) -> Value {
+	bindAs(m, "GuiLoadStyle", {{"fileName", "str | None"}}, "None", "Load style file over global style variable (.rgs)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.load_style", a.line, a.col);
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
 		::GuiLoadStyle((a.has(0) ? s0.c_str() : nullptr));
 		return Value::None();
 	});
-	bindAs(m, "GuiLoadStyleFromMemory", {{"fileData", "list[int] | str"}}, "None", "Load style from memory (binary only)", [](Args &a) -> Value {
+	bindAs(m, "GuiLoadStyleFromMemory", {{"fileData", "list[int] | str"}}, "None", "Load style from memory (binary only)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.load_style_from_memory", a.line, a.col);
 		std::string p0 = bytesArg(a.v(0), "fileData", a.line, a.col);
 		::GuiLoadStyleFromMemory((const unsigned char *)p0.data(), (int)p0.size());
 		return Value::None();
 	});
-	bindAs(m, "GuiLoadStyleDefault", {}, "None", "Load style default over global style", [](Args &a) -> Value {
+	bindAs(m, "GuiLoadStyleDefault", {}, "None", "Load style default over global style", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.load_style_default", a.line, a.col);
 		::GuiLoadStyleDefault();
 		return Value::None();
 	});
-	bindAs(m, "GuiEnableTooltip", {}, "None", "Enable gui tooltips (global state)", [](Args &a) -> Value {
+	bindAs(m, "GuiEnableTooltip", {}, "None", "Enable gui tooltips (global state)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.enable_tooltip", a.line, a.col);
 		::GuiEnableTooltip();
 		return Value::None();
 	});
-	bindAs(m, "GuiDisableTooltip", {}, "None", "Disable gui tooltips (global state)", [](Args &a) -> Value {
+	bindAs(m, "GuiDisableTooltip", {}, "None", "Disable gui tooltips (global state)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.disable_tooltip", a.line, a.col);
 		::GuiDisableTooltip();
 		return Value::None();
 	});
-	bindAs(m, "GuiSetTooltip", {{"tooltip", "str | None"}}, "None", "Set tooltip string", [](Args &a) -> Value {
+	bindAs(m, "GuiSetTooltip", {{"tooltip", "str | None"}}, "None", "Set tooltip string", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.set_tooltip", a.line, a.col);
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
 		::GuiSetTooltip((a.has(0) ? s0.c_str() : nullptr));
 		return Value::None();
 	});
-	bindAs(m, "GuiIconText", {{"iconId", "GuiIconName"}, {"text", "str | None"}}, "str", "Get text with icon id prepended (if supported)", [](Args &a) -> Value {
+	bindAs(m, "GuiIconText", {{"iconId", "GuiIconName"}, {"text", "str | None"}}, "str", "Get text with icon id prepended (if supported)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.icon_text", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		const char *r = ::GuiIconText((int)a.i(0), (a.has(1) ? s1.c_str() : nullptr));
 		std::string s = r ? r : "";
 		return Value::String(s);
 	});
-	bindAs(m, "GuiSetIconScale", {{"scale", "int"}}, "None", "Set default icon drawing size", [](Args &a) -> Value {
+	bindAs(m, "GuiSetIconScale", {{"scale", "int"}}, "None", "Set default icon drawing size", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.set_icon_scale", a.line, a.col);
 		::GuiSetIconScale((int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "GuiDrawIcon", {{"iconId", "GuiIconName"}, {"posX", "int"}, {"posY", "int"}, {"pixelSize", "int"}, {"color", "Color | vector | list"}}, "None", "Draw icon using pixel size at specified position", [](Args &a) -> Value {
+	bindAs(m, "GuiDrawIcon", {{"iconId", "GuiIconName"}, {"posX", "int"}, {"posY", "int"}, {"pixelSize", "int"}, {"color", "Color | vector | list"}}, "None", "Draw icon using pixel size at specified position", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.draw_icon", a.line, a.col);
 		Color p4 = Color_in(a.v(4), "color", a.line, a.col);
 		::GuiDrawIcon((int)a.i(0), (int)a.i(1), (int)a.i(2), (int)a.i(3), p4);
 		return Value::None();
 	});
-	bindAs(m, "GuiGetTextWidth", {{"text", "str | None"}}, "int", "Get text width considering gui style and icon size (if required)", [](Args &a) -> Value {
+	bindAs(m, "GuiGetTextWidth", {{"text", "str | None"}}, "int", "Get text width considering gui style and icon size (if required)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.text_width", a.line, a.col);
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
 		long long r = (long long)::GuiGetTextWidth((a.has(0) ? s0.c_str() : nullptr));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiWindowBox", {{"bounds", "Rectangle | vector | list"}, {"title", "str | None"}}, "int", "Window Box control, shows a window that can be closed", [](Args &a) -> Value {
+	bindAs(m, "GuiWindowBox", {{"bounds", "Rectangle | vector | list"}, {"title", "str | None"}}, "int", "Window Box control, shows a window that can be closed", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.window_box", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		long long r = (long long)::GuiWindowBox(p0, (a.has(1) ? s1.c_str() : nullptr));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiGroupBox", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}}, "int", "Group Box control with text name", [](Args &a) -> Value {
+	bindAs(m, "GuiGroupBox", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}}, "int", "Group Box control with text name", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.group_box", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		long long r = (long long)::GuiGroupBox(p0, (a.has(1) ? s1.c_str() : nullptr));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiLine", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}}, "int", "Line separator control, could contain text", [](Args &a) -> Value {
+	bindAs(m, "GuiLine", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}}, "int", "Line separator control, could contain text", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.line", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		long long r = (long long)::GuiLine(p0, (a.has(1) ? s1.c_str() : nullptr));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiPanel", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}}, "int", "Panel control, useful to group controls", [](Args &a) -> Value {
+	bindAs(m, "GuiPanel", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}}, "int", "Panel control, useful to group controls", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.panel", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		long long r = (long long)::GuiPanel(p0, (a.has(1) ? s1.c_str() : nullptr));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiScrollPanel", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"content", "Rectangle | vector | list"}, {"scroll", "Vector2"}, {"view", "Rectangle"}}, "int", "Scroll Panel control", [](Args &a) -> Value {
+	bindAs(m, "GuiScrollPanel", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"content", "Rectangle | vector | list"}, {"scroll", "Vector2"}, {"view", "Rectangle"}}, "int", "Scroll Panel control", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.scroll_panel", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
@@ -1030,28 +1030,28 @@ void registerGenerated3(Module &m) {
 		Rectangle_back(a.v(4), p4);
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiLabel", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}}, "int", "Label control", [](Args &a) -> Value {
+	bindAs(m, "GuiLabel", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}}, "int", "Label control", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.label", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		long long r = (long long)::GuiLabel(p0, (a.has(1) ? s1.c_str() : nullptr));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiButton", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}}, "int", "Button control, returns true when clicked", [](Args &a) -> Value {
+	bindAs(m, "GuiButton", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}}, "int", "Button control, returns true when clicked", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.button", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		long long r = (long long)::GuiButton(p0, (a.has(1) ? s1.c_str() : nullptr));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiLabelButton", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}}, "int", "Label button control, returns true when clicked", [](Args &a) -> Value {
+	bindAs(m, "GuiLabelButton", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}}, "int", "Label button control, returns true when clicked", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.label_button", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		long long r = (long long)::GuiLabelButton(p0, (a.has(1) ? s1.c_str() : nullptr));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiToggle", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"active", "any"}}, "int", "Toggle Button control", [](Args &a) -> Value {
+	bindAs(m, "GuiToggle", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"active", "any"}}, "int", "Toggle Button control", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.toggle", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
@@ -1060,7 +1060,7 @@ void registerGenerated3(Module &m) {
 		writeBack(a.v(2), Value::Bool(p2));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiToggleGroup", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"active", "any"}}, "int", "Toggle Group control", [](Args &a) -> Value {
+	bindAs(m, "GuiToggleGroup", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"active", "any"}}, "int", "Toggle Group control", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.toggle_group", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
@@ -1069,7 +1069,7 @@ void registerGenerated3(Module &m) {
 		writeBack(a.v(2), Value::Int(p2));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiToggleSlider", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"active", "any"}}, "int", "Toggle Slider control", [](Args &a) -> Value {
+	bindAs(m, "GuiToggleSlider", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"active", "any"}}, "int", "Toggle Slider control", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.toggle_slider", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
@@ -1078,7 +1078,7 @@ void registerGenerated3(Module &m) {
 		writeBack(a.v(2), Value::Int(p2));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiCheckBox", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"checked", "any"}}, "int", "Check Box control, returns true when active", [](Args &a) -> Value {
+	bindAs(m, "GuiCheckBox", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"checked", "any"}}, "int", "Check Box control, returns true when active", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.check_box", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
@@ -1087,7 +1087,7 @@ void registerGenerated3(Module &m) {
 		writeBack(a.v(2), Value::Bool(p2));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiComboBox", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"active", "any"}}, "int", "Combo Box control", [](Args &a) -> Value {
+	bindAs(m, "GuiComboBox", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"active", "any"}}, "int", "Combo Box control", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.combo_box", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
@@ -1096,7 +1096,7 @@ void registerGenerated3(Module &m) {
 		writeBack(a.v(2), Value::Int(p2));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiDropdownBox", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"active", "any"}, {"editMode", "bool"}}, "int", "Dropdown Box control", [](Args &a) -> Value {
+	bindAs(m, "GuiDropdownBox", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"active", "any"}, {"editMode", "bool"}}, "int", "Dropdown Box control", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.dropdown_box", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
@@ -1105,7 +1105,7 @@ void registerGenerated3(Module &m) {
 		writeBack(a.v(2), Value::Int(p2));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiSpinner", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"value", "any"}, {"minValue", "int"}, {"maxValue", "int"}, {"editMode", "bool"}}, "int", "Spinner control", [](Args &a) -> Value {
+	bindAs(m, "GuiSpinner", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"value", "any"}, {"minValue", "int"}, {"maxValue", "int"}, {"editMode", "bool"}}, "int", "Spinner control", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.spinner", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
@@ -1114,7 +1114,7 @@ void registerGenerated3(Module &m) {
 		writeBack(a.v(2), Value::Int(p2));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiValueBox", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"value", "any"}, {"minValue", "int"}, {"maxValue", "int"}, {"editMode", "bool"}}, "int", "Value Box control, updates input text with numbers", [](Args &a) -> Value {
+	bindAs(m, "GuiValueBox", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"value", "any"}, {"minValue", "int"}, {"maxValue", "int"}, {"editMode", "bool"}}, "int", "Value Box control, updates input text with numbers", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.value_box", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
@@ -1123,7 +1123,7 @@ void registerGenerated3(Module &m) {
 		writeBack(a.v(2), Value::Int(p2));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiSlider", {{"bounds", "Rectangle | vector | list"}, {"textLeft", "str | None"}, {"textRight", "str | None"}, {"value", "any"}, {"minValue", "float"}, {"maxValue", "float"}}, "int", "Slider control", [](Args &a) -> Value {
+	bindAs(m, "GuiSlider", {{"bounds", "Rectangle | vector | list"}, {"textLeft", "str | None"}, {"textRight", "str | None"}, {"value", "any"}, {"minValue", "float"}, {"maxValue", "float"}}, "int", "Slider control", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.slider", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
@@ -1133,7 +1133,7 @@ void registerGenerated3(Module &m) {
 		writeBack(a.v(3), Value::Float(p3));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiSliderBar", {{"bounds", "Rectangle | vector | list"}, {"textLeft", "str | None"}, {"textRight", "str | None"}, {"value", "any"}, {"minValue", "float"}, {"maxValue", "float"}}, "int", "Slider Bar control", [](Args &a) -> Value {
+	bindAs(m, "GuiSliderBar", {{"bounds", "Rectangle | vector | list"}, {"textLeft", "str | None"}, {"textRight", "str | None"}, {"value", "any"}, {"minValue", "float"}, {"maxValue", "float"}}, "int", "Slider Bar control", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.slider_bar", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
@@ -1143,7 +1143,7 @@ void registerGenerated3(Module &m) {
 		writeBack(a.v(3), Value::Float(p3));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiProgressBar", {{"bounds", "Rectangle | vector | list"}, {"textLeft", "str | None"}, {"textRight", "str | None"}, {"value", "any"}, {"minValue", "float"}, {"maxValue", "float"}}, "int", "Progress Bar control", [](Args &a) -> Value {
+	bindAs(m, "GuiProgressBar", {{"bounds", "Rectangle | vector | list"}, {"textLeft", "str | None"}, {"textRight", "str | None"}, {"value", "any"}, {"minValue", "float"}, {"maxValue", "float"}}, "int", "Progress Bar control", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.progress_bar", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
@@ -1153,21 +1153,21 @@ void registerGenerated3(Module &m) {
 		writeBack(a.v(3), Value::Float(p3));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiStatusBar", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}}, "int", "Status Bar control, shows info text", [](Args &a) -> Value {
+	bindAs(m, "GuiStatusBar", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}}, "int", "Status Bar control, shows info text", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.status_bar", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		long long r = (long long)::GuiStatusBar(p0, (a.has(1) ? s1.c_str() : nullptr));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiDummyRec", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}}, "int", "Dummy control for placeholders", [](Args &a) -> Value {
+	bindAs(m, "GuiDummyRec", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}}, "int", "Dummy control for placeholders", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.dummy_rec", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		long long r = (long long)::GuiDummyRec(p0, (a.has(1) ? s1.c_str() : nullptr));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiGrid", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"spacing", "float"}, {"subdivs", "int"}, {"mouseCell", "Vector2"}}, "int", "Grid control", [](Args &a) -> Value {
+	bindAs(m, "GuiGrid", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"spacing", "float"}, {"subdivs", "int"}, {"mouseCell", "Vector2"}}, "int", "Grid control", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.grid", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
@@ -1176,7 +1176,7 @@ void registerGenerated3(Module &m) {
 		Vector2_back(a.v(4), p4);
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiListView", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"scrollIndex", "any"}, {"active", "any"}}, "int", "List View control", [](Args &a) -> Value {
+	bindAs(m, "GuiListView", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"scrollIndex", "any"}, {"active", "any"}}, "int", "List View control", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.list_view", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
@@ -1187,7 +1187,7 @@ void registerGenerated3(Module &m) {
 		writeBack(a.v(3), Value::Int(p3));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiTabBar", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"hscroll", "any"}, {"active", "any"}}, "int", "Tab Bar control", [](Args &a) -> Value {
+	bindAs(m, "GuiTabBar", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"hscroll", "any"}, {"active", "any"}}, "int", "Tab Bar control", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.tab_bar", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
@@ -1198,7 +1198,7 @@ void registerGenerated3(Module &m) {
 		writeBack(a.v(3), Value::Int(p3));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiMessageBox", {{"bounds", "Rectangle | vector | list"}, {"title", "str | None"}, {"message", "str | None"}, {"btnText", "str | None"}, {"btnActive", "any"}}, "int", "Message Box control, displays a message", [](Args &a) -> Value {
+	bindAs(m, "GuiMessageBox", {{"bounds", "Rectangle | vector | list"}, {"title", "str | None"}, {"message", "str | None"}, {"btnText", "str | None"}, {"btnActive", "any"}}, "int", "Message Box control, displays a message", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.message_box", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
@@ -1209,7 +1209,7 @@ void registerGenerated3(Module &m) {
 		writeBack(a.v(4), Value::Int(p4));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiColorPicker", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"color", "Color"}}, "int", "Color Picker control, includes Color bar controls", [](Args &a) -> Value {
+	bindAs(m, "GuiColorPicker", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"color", "Color"}}, "int", "Color Picker control, includes Color bar controls", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.color_picker", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
@@ -1218,7 +1218,7 @@ void registerGenerated3(Module &m) {
 		Color_back(a.v(2), p2);
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiColorPanel", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"color", "Color"}}, "int", "Color Panel control", [](Args &a) -> Value {
+	bindAs(m, "GuiColorPanel", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"color", "Color"}}, "int", "Color Panel control", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.color_panel", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
@@ -1227,7 +1227,7 @@ void registerGenerated3(Module &m) {
 		Color_back(a.v(2), p2);
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiColorBarAlpha", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"alpha", "any"}}, "int", "Color Bar Alpha control", [](Args &a) -> Value {
+	bindAs(m, "GuiColorBarAlpha", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"alpha", "any"}}, "int", "Color Bar Alpha control", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.color_bar_alpha", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
@@ -1236,7 +1236,7 @@ void registerGenerated3(Module &m) {
 		writeBack(a.v(2), Value::Float(p2));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiColorBarHue", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"value", "any"}}, "int", "Color Bar Hue control", [](Args &a) -> Value {
+	bindAs(m, "GuiColorBarHue", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"value", "any"}}, "int", "Color Bar Hue control", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.color_bar_hue", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
@@ -1245,7 +1245,7 @@ void registerGenerated3(Module &m) {
 		writeBack(a.v(2), Value::Float(p2));
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiColorPickerHSV", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"colorHsv", "Vector3"}}, "int", "Color Picker control, using Hue-Saturation-Value color data, includes Color bar controls", [](Args &a) -> Value {
+	bindAs(m, "GuiColorPickerHSV", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"colorHsv", "Vector3"}}, "int", "Color Picker control, using Hue-Saturation-Value color data, includes Color bar controls", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.color_picker_hsv", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
@@ -1254,7 +1254,7 @@ void registerGenerated3(Module &m) {
 		Vector3_back(a.v(2), p2);
 		return Value::Int(r);
 	});
-	bindAs(m, "GuiColorPanelHSV", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"colorHsv", "Vector3"}}, "int", "Color Panel control, using Hue-Saturation-Value color data", [](Args &a) -> Value {
+	bindAs(m, "GuiColorPanelHSV", {{"bounds", "Rectangle | vector | list"}, {"text", "str | None"}, {"colorHsv", "Vector3"}}, "int", "Color Panel control, using Hue-Saturation-Value color data", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gui.color_panel_hsv", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "bounds", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();

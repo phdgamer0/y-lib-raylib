@@ -4,367 +4,367 @@
 
 namespace yray {
 void registerGenerated0(Module &m) {
-	bindAs(m, "WindowShouldClose", {}, "bool", "Check if application should close (KEY_ESCAPE pressed or windows close icon clicked)", [](Args &a) -> Value {
+	bindAs(m, "WindowShouldClose", {}, "bool", "Check if application should close (KEY_ESCAPE pressed or windows close icon clicked)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.should_close", a.line, a.col);
 		bool r = ::WindowShouldClose();
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsWindowReady", {}, "bool", "Check if window has been initialized successfully", [](Args &a) -> Value {
+	bindAs(m, "IsWindowReady", {}, "bool", "Check if window has been initialized successfully", []([[maybe_unused]] Args &a) -> Value {
 		bool r = ::IsWindowReady();
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsWindowFullscreen", {}, "bool", "Check if window is currently fullscreen", [](Args &a) -> Value {
+	bindAs(m, "IsWindowFullscreen", {}, "bool", "Check if window is currently fullscreen", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.is_fullscreen", a.line, a.col);
 		bool r = ::IsWindowFullscreen();
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsWindowHidden", {}, "bool", "Check if window is currently hidden", [](Args &a) -> Value {
+	bindAs(m, "IsWindowHidden", {}, "bool", "Check if window is currently hidden", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.is_hidden", a.line, a.col);
 		bool r = ::IsWindowHidden();
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsWindowMinimized", {}, "bool", "Check if window is currently minimized", [](Args &a) -> Value {
+	bindAs(m, "IsWindowMinimized", {}, "bool", "Check if window is currently minimized", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.is_minimized", a.line, a.col);
 		bool r = ::IsWindowMinimized();
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsWindowMaximized", {}, "bool", "Check if window is currently maximized", [](Args &a) -> Value {
+	bindAs(m, "IsWindowMaximized", {}, "bool", "Check if window is currently maximized", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.is_maximized", a.line, a.col);
 		bool r = ::IsWindowMaximized();
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsWindowFocused", {}, "bool", "Check if window is currently focused", [](Args &a) -> Value {
+	bindAs(m, "IsWindowFocused", {}, "bool", "Check if window is currently focused", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.is_focused", a.line, a.col);
 		bool r = ::IsWindowFocused();
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsWindowResized", {}, "bool", "Check if window has been resized last frame", [](Args &a) -> Value {
+	bindAs(m, "IsWindowResized", {}, "bool", "Check if window has been resized last frame", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.is_resized", a.line, a.col);
 		bool r = ::IsWindowResized();
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsWindowState", {{"*flag", "Flag | list | int"}}, "bool", "Check if one specific window flag is enabled", [](Args &a) -> Value {
+	bindAs(m, "IsWindowState", {{"*flag", "Flag | list | int"}}, "bool", "Check if one specific window flag is enabled", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.is_state", a.line, a.col);
 		bool r = ::IsWindowState((unsigned int)a.flags(0, "flag"));
 		return Value::Bool(r);
 	});
-	bindAs(m, "SetWindowState", {{"*flags", "Flag | list | int"}}, "None", "Set window configuration state using flags", [](Args &a) -> Value {
+	bindAs(m, "SetWindowState", {{"*flags", "Flag | list | int"}}, "None", "Set window configuration state using flags", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.set_state", a.line, a.col);
 		::SetWindowState((unsigned int)a.flags(0, "flags"));
 		return Value::None();
 	});
-	bindAs(m, "ClearWindowState", {{"*flags", "Flag | list | int"}}, "None", "Clear window configuration state flags", [](Args &a) -> Value {
+	bindAs(m, "ClearWindowState", {{"*flags", "Flag | list | int"}}, "None", "Clear window configuration state flags", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.clear_state", a.line, a.col);
 		::ClearWindowState((unsigned int)a.flags(0, "flags"));
 		return Value::None();
 	});
-	bindAs(m, "ToggleFullscreen", {}, "None", "Toggle window state: fullscreen/windowed, resizes monitor to match window resolution", [](Args &a) -> Value {
+	bindAs(m, "ToggleFullscreen", {}, "None", "Toggle window state: fullscreen/windowed, resizes monitor to match window resolution", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.toggle_fullscreen", a.line, a.col);
 		::ToggleFullscreen();
 		return Value::None();
 	});
-	bindAs(m, "ToggleBorderlessWindowed", {}, "None", "Toggle window state: borderless windowed, resizes window to match monitor resolution", [](Args &a) -> Value {
+	bindAs(m, "ToggleBorderlessWindowed", {}, "None", "Toggle window state: borderless windowed, resizes window to match monitor resolution", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.toggle_borderless_windowed", a.line, a.col);
 		::ToggleBorderlessWindowed();
 		return Value::None();
 	});
-	bindAs(m, "MaximizeWindow", {}, "None", "Set window state: maximized, if resizable", [](Args &a) -> Value {
+	bindAs(m, "MaximizeWindow", {}, "None", "Set window state: maximized, if resizable", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.maximize", a.line, a.col);
 		::MaximizeWindow();
 		return Value::None();
 	});
-	bindAs(m, "MinimizeWindow", {}, "None", "Set window state: minimized, if resizable", [](Args &a) -> Value {
+	bindAs(m, "MinimizeWindow", {}, "None", "Set window state: minimized, if resizable", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.minimize", a.line, a.col);
 		::MinimizeWindow();
 		return Value::None();
 	});
-	bindAs(m, "RestoreWindow", {}, "None", "Restore window from being minimized/maximized", [](Args &a) -> Value {
+	bindAs(m, "RestoreWindow", {}, "None", "Restore window from being minimized/maximized", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.restore", a.line, a.col);
 		::RestoreWindow();
 		return Value::None();
 	});
-	bindAs(m, "SetWindowIcon", {{"image", "Image"}}, "None", "Set icon for window (single image, RGBA 32bit)", [](Args &a) -> Value {
+	bindAs(m, "SetWindowIcon", {{"image", "Image"}}, "None", "Set icon for window (single image, RGBA 32bit)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.set_icon", a.line, a.col);
 		Image p0 = *Image_ptr(a.v(0), a.line, a.col);
 		::SetWindowIcon(p0);
 		return Value::None();
 	});
-	bindAs(m, "SetWindowIcons", {{"images", "Image"}, {"count", "int"}}, "None", "Set icon for window (multiple images, RGBA 32bit)", [](Args &a) -> Value {
+	bindAs(m, "SetWindowIcons", {{"images", "Image"}, {"count", "int"}}, "None", "Set icon for window (multiple images, RGBA 32bit)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.set_icons", a.line, a.col);
 		Image *p0 = Image_ptr(a.v(0), a.line, a.col);
 		::SetWindowIcons(p0, (int)a.i(1));
 		Image_out(a.v(0));
 		return Value::None();
 	});
-	bindAs(m, "SetWindowTitle", {{"title", "str"}}, "None", "Set title for window", [](Args &a) -> Value {
+	bindAs(m, "SetWindowTitle", {{"title", "str"}}, "None", "Set title for window", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.set_title", a.line, a.col);
 		std::string s0 = a.s(0);
 		::SetWindowTitle(s0.c_str());
 		return Value::None();
 	});
-	bindAs(m, "SetWindowPosition", {{"x", "int"}, {"y", "int"}}, "None", "Set window position on screen", [](Args &a) -> Value {
+	bindAs(m, "SetWindowPosition", {{"x", "int"}, {"y", "int"}}, "None", "Set window position on screen", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.set_position", a.line, a.col);
 		::SetWindowPosition((int)a.i(0), (int)a.i(1));
 		return Value::None();
 	});
-	bindAs(m, "SetWindowMonitor", {{"monitor", "int"}}, "None", "Set monitor for the current window", [](Args &a) -> Value {
+	bindAs(m, "SetWindowMonitor", {{"monitor", "int"}}, "None", "Set monitor for the current window", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.set_monitor", a.line, a.col);
 		::SetWindowMonitor((int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "SetWindowMinSize", {{"width", "int"}, {"height", "int"}}, "None", "Set window minimum dimensions (for FLAG_WINDOW_RESIZABLE)", [](Args &a) -> Value {
+	bindAs(m, "SetWindowMinSize", {{"width", "int"}, {"height", "int"}}, "None", "Set window minimum dimensions (for FLAG_WINDOW_RESIZABLE)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.set_min_size", a.line, a.col);
 		::SetWindowMinSize((int)a.i(0), (int)a.i(1));
 		return Value::None();
 	});
-	bindAs(m, "SetWindowMaxSize", {{"width", "int"}, {"height", "int"}}, "None", "Set window maximum dimensions (for FLAG_WINDOW_RESIZABLE)", [](Args &a) -> Value {
+	bindAs(m, "SetWindowMaxSize", {{"width", "int"}, {"height", "int"}}, "None", "Set window maximum dimensions (for FLAG_WINDOW_RESIZABLE)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.set_max_size", a.line, a.col);
 		::SetWindowMaxSize((int)a.i(0), (int)a.i(1));
 		return Value::None();
 	});
-	bindAs(m, "SetWindowSize", {{"width", "int"}, {"height", "int"}}, "None", "Set window dimensions", [](Args &a) -> Value {
+	bindAs(m, "SetWindowSize", {{"width", "int"}, {"height", "int"}}, "None", "Set window dimensions", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.set_size", a.line, a.col);
 		::SetWindowSize((int)a.i(0), (int)a.i(1));
 		return Value::None();
 	});
-	bindAs(m, "SetWindowOpacity", {{"opacity", "float"}}, "None", "Set window opacity [0.0f..1.0f]", [](Args &a) -> Value {
+	bindAs(m, "SetWindowOpacity", {{"opacity", "float"}}, "None", "Set window opacity [0.0f..1.0f]", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.set_opacity", a.line, a.col);
 		::SetWindowOpacity((float)a.f(0));
 		return Value::None();
 	});
-	bindAs(m, "SetWindowFocused", {}, "None", "Set window focused", [](Args &a) -> Value {
+	bindAs(m, "SetWindowFocused", {}, "None", "Set window focused", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.set_focused", a.line, a.col);
 		::SetWindowFocused();
 		return Value::None();
 	});
-	bindAs(m, "GetScreenWidth", {}, "int", "Get current screen width", [](Args &a) -> Value {
+	bindAs(m, "GetScreenWidth", {}, "int", "Get current screen width", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.screen_width", a.line, a.col);
 		long long r = (long long)::GetScreenWidth();
 		return Value::Int(r);
 	});
-	bindAs(m, "GetScreenHeight", {}, "int", "Get current screen height", [](Args &a) -> Value {
+	bindAs(m, "GetScreenHeight", {}, "int", "Get current screen height", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.screen_height", a.line, a.col);
 		long long r = (long long)::GetScreenHeight();
 		return Value::Int(r);
 	});
-	bindAs(m, "GetRenderWidth", {}, "int", "Get current render width (it considers HiDPI)", [](Args &a) -> Value {
+	bindAs(m, "GetRenderWidth", {}, "int", "Get current render width (it considers HiDPI)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.render_width", a.line, a.col);
 		long long r = (long long)::GetRenderWidth();
 		return Value::Int(r);
 	});
-	bindAs(m, "GetRenderHeight", {}, "int", "Get current render height (it considers HiDPI)", [](Args &a) -> Value {
+	bindAs(m, "GetRenderHeight", {}, "int", "Get current render height (it considers HiDPI)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.render_height", a.line, a.col);
 		long long r = (long long)::GetRenderHeight();
 		return Value::Int(r);
 	});
-	bindAs(m, "GetMonitorCount", {}, "int", "Get number of connected monitors", [](Args &a) -> Value {
+	bindAs(m, "GetMonitorCount", {}, "int", "Get number of connected monitors", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Monitor.count", a.line, a.col);
 		long long r = (long long)::GetMonitorCount();
 		return Value::Int(r);
 	});
-	bindAs(m, "GetCurrentMonitor", {}, "int", "Get current monitor where window is placed", [](Args &a) -> Value {
+	bindAs(m, "GetCurrentMonitor", {}, "int", "Get current monitor where window is placed", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Monitor.current", a.line, a.col);
 		long long r = (long long)::GetCurrentMonitor();
 		return Value::Int(r);
 	});
-	bindAs(m, "GetMonitorPosition", {{"monitor", "int"}}, "Vector2", "Get specified monitor position", [](Args &a) -> Value {
+	bindAs(m, "GetMonitorPosition", {{"monitor", "int"}}, "Vector2", "Get specified monitor position", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Monitor.position", a.line, a.col);
 		Vector2 r = ::GetMonitorPosition((int)a.i(0));
 		return Vector2_out(r);
 	});
-	bindAs(m, "GetMonitorWidth", {{"monitor", "int"}}, "int", "Get specified monitor width (current video mode used by monitor)", [](Args &a) -> Value {
+	bindAs(m, "GetMonitorWidth", {{"monitor", "int"}}, "int", "Get specified monitor width (current video mode used by monitor)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Monitor.width", a.line, a.col);
 		long long r = (long long)::GetMonitorWidth((int)a.i(0));
 		return Value::Int(r);
 	});
-	bindAs(m, "GetMonitorHeight", {{"monitor", "int"}}, "int", "Get specified monitor height (current video mode used by monitor)", [](Args &a) -> Value {
+	bindAs(m, "GetMonitorHeight", {{"monitor", "int"}}, "int", "Get specified monitor height (current video mode used by monitor)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Monitor.height", a.line, a.col);
 		long long r = (long long)::GetMonitorHeight((int)a.i(0));
 		return Value::Int(r);
 	});
-	bindAs(m, "GetMonitorPhysicalWidth", {{"monitor", "int"}}, "int", "Get specified monitor physical width in millimetres", [](Args &a) -> Value {
+	bindAs(m, "GetMonitorPhysicalWidth", {{"monitor", "int"}}, "int", "Get specified monitor physical width in millimetres", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Monitor.physical_width", a.line, a.col);
 		long long r = (long long)::GetMonitorPhysicalWidth((int)a.i(0));
 		return Value::Int(r);
 	});
-	bindAs(m, "GetMonitorPhysicalHeight", {{"monitor", "int"}}, "int", "Get specified monitor physical height in millimetres", [](Args &a) -> Value {
+	bindAs(m, "GetMonitorPhysicalHeight", {{"monitor", "int"}}, "int", "Get specified monitor physical height in millimetres", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Monitor.physical_height", a.line, a.col);
 		long long r = (long long)::GetMonitorPhysicalHeight((int)a.i(0));
 		return Value::Int(r);
 	});
-	bindAs(m, "GetMonitorRefreshRate", {{"monitor", "int"}}, "int", "Get specified monitor refresh rate", [](Args &a) -> Value {
+	bindAs(m, "GetMonitorRefreshRate", {{"monitor", "int"}}, "int", "Get specified monitor refresh rate", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Monitor.refresh_rate", a.line, a.col);
 		long long r = (long long)::GetMonitorRefreshRate((int)a.i(0));
 		return Value::Int(r);
 	});
-	bindAs(m, "GetWindowPosition", {}, "Vector2", "Get window position XY on monitor", [](Args &a) -> Value {
+	bindAs(m, "GetWindowPosition", {}, "Vector2", "Get window position XY on monitor", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.position", a.line, a.col);
 		Vector2 r = ::GetWindowPosition();
 		return Vector2_out(r);
 	});
-	bindAs(m, "GetWindowScaleDPI", {}, "Vector2", "Get window scale DPI factor", [](Args &a) -> Value {
+	bindAs(m, "GetWindowScaleDPI", {}, "Vector2", "Get window scale DPI factor", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.scale_dpi", a.line, a.col);
 		Vector2 r = ::GetWindowScaleDPI();
 		return Vector2_out(r);
 	});
-	bindAs(m, "GetMonitorName", {{"monitor", "int"}}, "str", "Get the human-readable, UTF-8 encoded name of the specified monitor", [](Args &a) -> Value {
+	bindAs(m, "GetMonitorName", {{"monitor", "int"}}, "str", "Get the human-readable, UTF-8 encoded name of the specified monitor", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Monitor.name", a.line, a.col);
 		const char *r = ::GetMonitorName((int)a.i(0));
 		std::string s = r ? r : "";
 		return Value::String(s);
 	});
-	bindAs(m, "SetClipboardText", {{"text", "str"}}, "None", "Set clipboard text content", [](Args &a) -> Value {
+	bindAs(m, "SetClipboardText", {{"text", "str"}}, "None", "Set clipboard text content", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.set_clipboard_text", a.line, a.col);
 		std::string s0 = a.s(0);
 		::SetClipboardText(s0.c_str());
 		return Value::None();
 	});
-	bindAs(m, "GetClipboardText", {}, "str", "Get clipboard text content", [](Args &a) -> Value {
+	bindAs(m, "GetClipboardText", {}, "str", "Get clipboard text content", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.clipboard_text", a.line, a.col);
 		const char *r = ::GetClipboardText();
 		std::string s = r ? r : "";
 		return Value::String(s);
 	});
-	bindAs(m, "GetClipboardImage", {}, "Image", "Get clipboard image content", [](Args &a) -> Value {
+	bindAs(m, "GetClipboardImage", {}, "Image", "Get clipboard image content", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.clipboard_image", a.line, a.col);
 		Image r = ::GetClipboardImage();
 		return Image_new(r, "Window.clipboard_image", a.line, a.col);
 	});
-	bindAs(m, "EnableEventWaiting", {}, "None", "Enable waiting for events on EndDrawing(), no automatic event polling", [](Args &a) -> Value {
+	bindAs(m, "EnableEventWaiting", {}, "None", "Enable waiting for events on EndDrawing(), no automatic event polling", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.enable_event_waiting", a.line, a.col);
 		::EnableEventWaiting();
 		return Value::None();
 	});
-	bindAs(m, "DisableEventWaiting", {}, "None", "Disable waiting for events on EndDrawing(), automatic events polling", [](Args &a) -> Value {
+	bindAs(m, "DisableEventWaiting", {}, "None", "Disable waiting for events on EndDrawing(), automatic events polling", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.disable_event_waiting", a.line, a.col);
 		::DisableEventWaiting();
 		return Value::None();
 	});
-	bindAs(m, "ShowCursor", {}, "None", "Show cursor", [](Args &a) -> Value {
+	bindAs(m, "ShowCursor", {}, "None", "Show cursor", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.show_cursor", a.line, a.col);
 		::ShowCursor();
 		return Value::None();
 	});
-	bindAs(m, "HideCursor", {}, "None", "Hide cursor", [](Args &a) -> Value {
+	bindAs(m, "HideCursor", {}, "None", "Hide cursor", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.hide_cursor", a.line, a.col);
 		::HideCursor();
 		return Value::None();
 	});
-	bindAs(m, "IsCursorHidden", {}, "bool", "Check if cursor is not visible", [](Args &a) -> Value {
+	bindAs(m, "IsCursorHidden", {}, "bool", "Check if cursor is not visible", []([[maybe_unused]] Args &a) -> Value {
 		bool r = ::IsCursorHidden();
 		return Value::Bool(r);
 	});
-	bindAs(m, "EnableCursor", {}, "None", "Enable cursor (unlock cursor)", [](Args &a) -> Value {
+	bindAs(m, "EnableCursor", {}, "None", "Enable cursor (unlock cursor)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.enable_cursor", a.line, a.col);
 		::EnableCursor();
 		return Value::None();
 	});
-	bindAs(m, "DisableCursor", {}, "None", "Disable cursor (lock cursor)", [](Args &a) -> Value {
+	bindAs(m, "DisableCursor", {}, "None", "Disable cursor (lock cursor)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.disable_cursor", a.line, a.col);
 		::DisableCursor();
 		return Value::None();
 	});
-	bindAs(m, "IsCursorOnScreen", {}, "bool", "Check if cursor is on the screen", [](Args &a) -> Value {
+	bindAs(m, "IsCursorOnScreen", {}, "bool", "Check if cursor is on the screen", []([[maybe_unused]] Args &a) -> Value {
 		bool r = ::IsCursorOnScreen();
 		return Value::Bool(r);
 	});
-	bindAs(m, "ClearBackground", {{"color", "Color | vector | list"}}, "None", "Clear background (framebuffer) to color", [](Args &a) -> Value {
+	bindAs(m, "ClearBackground", {{"color", "Color | vector | list"}}, "None", "Clear background (framebuffer) to color", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.clear", a.line, a.col);
 		Color p0 = Color_in(a.v(0), "color", a.line, a.col);
 		::ClearBackground(p0);
 		return Value::None();
 	});
-	bindAs(m, "BeginDrawing", {}, "None", "Begin canvas (framebuffer) drawing", [](Args &a) -> Value {
+	bindAs(m, "BeginDrawing", {}, "None", "Begin canvas (framebuffer) drawing", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.begin_drawing", a.line, a.col);
 		::BeginDrawing();
 		return Value::None();
 	});
-	bindAs(m, "EndDrawing", {}, "None", "End canvas (framebuffer) drawing and swap buffers (double buffering)", [](Args &a) -> Value {
+	bindAs(m, "EndDrawing", {}, "None", "End canvas (framebuffer) drawing and swap buffers (double buffering)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.end_drawing", a.line, a.col);
 		::EndDrawing();
 		return Value::None();
 	});
-	bindAs(m, "BeginMode2D", {{"camera", "Camera2D | vector | list"}}, "None", "Begin 2D mode with custom camera (2D)", [](Args &a) -> Value {
+	bindAs(m, "BeginMode2D", {{"camera", "Camera2D | vector | list"}}, "None", "Begin 2D mode with custom camera (2D)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Camera2D.begin", a.line, a.col);
 		Camera2D p0 = Camera2D_in(a.v(0), "camera", a.line, a.col);
 		::BeginMode2D(p0);
 		return Value::None();
 	});
-	bindAs(m, "EndMode2D", {}, "None", "End 2D mode with custom camera", [](Args &a) -> Value {
+	bindAs(m, "EndMode2D", {}, "None", "End 2D mode with custom camera", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Camera2D.end", a.line, a.col);
 		::EndMode2D();
 		return Value::None();
 	});
-	bindAs(m, "BeginMode3D", {{"camera", "Camera3D | vector | list"}}, "None", "Begin 3D mode with custom camera (3D)", [](Args &a) -> Value {
+	bindAs(m, "BeginMode3D", {{"camera", "Camera3D | vector | list"}}, "None", "Begin 3D mode with custom camera (3D)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Camera3D.begin", a.line, a.col);
 		Camera3D p0 = Camera3D_in(a.v(0), "camera", a.line, a.col);
 		::BeginMode3D(p0);
 		return Value::None();
 	});
-	bindAs(m, "EndMode3D", {}, "None", "End 3D mode and returns to default 2D orthographic mode", [](Args &a) -> Value {
+	bindAs(m, "EndMode3D", {}, "None", "End 3D mode and returns to default 2D orthographic mode", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Camera3D.end", a.line, a.col);
 		::EndMode3D();
 		return Value::None();
 	});
-	bindAs(m, "BeginTextureMode", {{"target", "RenderTexture"}}, "None", "Begin drawing to render texture", [](Args &a) -> Value {
+	bindAs(m, "BeginTextureMode", {{"target", "RenderTexture"}}, "None", "Begin drawing to render texture", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("RenderTexture.begin", a.line, a.col);
 		RenderTexture p0 = *RenderTexture_ptr(a.v(0), a.line, a.col);
 		::BeginTextureMode(p0);
 		return Value::None();
 	});
-	bindAs(m, "EndTextureMode", {}, "None", "End drawing to render texture", [](Args &a) -> Value {
+	bindAs(m, "EndTextureMode", {}, "None", "End drawing to render texture", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("RenderTexture.end", a.line, a.col);
 		::EndTextureMode();
 		return Value::None();
 	});
-	bindAs(m, "BeginShaderMode", {{"shader", "Shader"}}, "None", "Begin custom shader drawing", [](Args &a) -> Value {
+	bindAs(m, "BeginShaderMode", {{"shader", "Shader"}}, "None", "Begin custom shader drawing", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Shader.begin", a.line, a.col);
 		Shader p0 = *Shader_ptr(a.v(0), a.line, a.col);
 		::BeginShaderMode(p0);
 		return Value::None();
 	});
-	bindAs(m, "EndShaderMode", {}, "None", "End custom shader drawing (use default shader)", [](Args &a) -> Value {
+	bindAs(m, "EndShaderMode", {}, "None", "End custom shader drawing (use default shader)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Shader.end", a.line, a.col);
 		::EndShaderMode();
 		return Value::None();
 	});
-	bindAs(m, "BeginBlendMode", {{"mode", "BlendMode"}}, "None", "Begin blending mode (alpha, additive, multiplied, subtract, custom)", [](Args &a) -> Value {
+	bindAs(m, "BeginBlendMode", {{"mode", "BlendMode"}}, "None", "Begin blending mode (alpha, additive, multiplied, subtract, custom)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.begin_blend_mode", a.line, a.col);
 		::BeginBlendMode((int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "EndBlendMode", {}, "None", "End blending mode (reset to default: alpha blending)", [](Args &a) -> Value {
+	bindAs(m, "EndBlendMode", {}, "None", "End blending mode (reset to default: alpha blending)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.end_blend_mode", a.line, a.col);
 		::EndBlendMode();
 		return Value::None();
 	});
-	bindAs(m, "BeginScissorMode", {{"x", "int"}, {"y", "int"}, {"width", "int"}, {"height", "int"}}, "None", "Begin scissor mode (define screen area for following drawing)", [](Args &a) -> Value {
+	bindAs(m, "BeginScissorMode", {{"x", "int"}, {"y", "int"}, {"width", "int"}, {"height", "int"}}, "None", "Begin scissor mode (define screen area for following drawing)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.begin_scissor_mode", a.line, a.col);
 		::BeginScissorMode((int)a.i(0), (int)a.i(1), (int)a.i(2), (int)a.i(3));
 		return Value::None();
 	});
-	bindAs(m, "EndScissorMode", {}, "None", "End scissor mode", [](Args &a) -> Value {
+	bindAs(m, "EndScissorMode", {}, "None", "End scissor mode", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.end_scissor_mode", a.line, a.col);
 		::EndScissorMode();
 		return Value::None();
 	});
-	bindAs(m, "BeginVrStereoMode", {{"config", "VrStereoConfig | vector | list"}}, "None", "Begin stereo rendering (requires VR simulator)", [](Args &a) -> Value {
+	bindAs(m, "BeginVrStereoMode", {{"config", "VrStereoConfig | vector | list"}}, "None", "Begin stereo rendering (requires VR simulator)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("VrStereoConfig.begin", a.line, a.col);
 		VrStereoConfig p0 = VrStereoConfig_in(a.v(0), "config", a.line, a.col);
 		::BeginVrStereoMode(p0);
 		return Value::None();
 	});
-	bindAs(m, "EndVrStereoMode", {}, "None", "End stereo rendering (requires VR simulator)", [](Args &a) -> Value {
+	bindAs(m, "EndVrStereoMode", {}, "None", "End stereo rendering (requires VR simulator)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("VrStereoConfig.end", a.line, a.col);
 		::EndVrStereoMode();
 		return Value::None();
 	});
-	bindAs(m, "LoadVrStereoConfig", {{"device", "VrDeviceInfo | vector | list"}}, "VrStereoConfig", "Load VR stereo config for VR simulator device parameters", [](Args &a) -> Value {
+	bindAs(m, "LoadVrStereoConfig", {{"device", "VrDeviceInfo | vector | list"}}, "VrStereoConfig", "Load VR stereo config for VR simulator device parameters", []([[maybe_unused]] Args &a) -> Value {
 		VrDeviceInfo p0 = VrDeviceInfo_in(a.v(0), "device", a.line, a.col);
 		VrStereoConfig r = ::LoadVrStereoConfig(p0);
 		return VrStereoConfig_out(r);
 	});
-	bindAs(m, "LoadShader", {{"vsFileName", "str | None"}, {"fsFileName", "str | None"}}, "Shader", "Load shader from files and bind default locations", [](Args &a) -> Value {
+	bindAs(m, "LoadShader", {{"vsFileName", "str | None"}, {"fsFileName", "str | None"}}, "Shader", "Load shader from files and bind default locations", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Raylib.Shader", a.line, a.col);
 		if (a.has(0)) fileMustExist("Raylib.Shader", a.s(0), a.line, a.col);
 		if (a.has(1)) fileMustExist("Raylib.Shader", a.s(1), a.line, a.col);
@@ -373,563 +373,563 @@ void registerGenerated0(Module &m) {
 		Shader r = ::LoadShader((a.has(0) ? s0.c_str() : nullptr), (a.has(1) ? s1.c_str() : nullptr));
 		return Shader_new(r, "Raylib.Shader", a.line, a.col);
 	});
-	bindAs(m, "LoadShaderFromMemory", {{"vsCode", "str | None"}, {"fsCode", "str | None"}}, "Shader", "Load shader from code strings and bind default locations", [](Args &a) -> Value {
+	bindAs(m, "LoadShaderFromMemory", {{"vsCode", "str | None"}, {"fsCode", "str | None"}}, "Shader", "Load shader from code strings and bind default locations", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Shader.from_memory", a.line, a.col);
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		Shader r = ::LoadShaderFromMemory((a.has(0) ? s0.c_str() : nullptr), (a.has(1) ? s1.c_str() : nullptr));
 		return Shader_new(r, "Shader.from_memory", a.line, a.col);
 	});
-	bindAs(m, "IsShaderValid", {{"shader", "Shader"}}, "bool", "Check if shader is valid (loaded on GPU)", [](Args &a) -> Value {
+	bindAs(m, "IsShaderValid", {{"shader", "Shader"}}, "bool", "Check if shader is valid (loaded on GPU)", []([[maybe_unused]] Args &a) -> Value {
 		Shader p0 = *Shader_ptr(a.v(0), a.line, a.col);
 		bool r = ::IsShaderValid(p0);
 		return Value::Bool(r);
 	});
-	bindAs(m, "GetShaderLocation", {{"shader", "Shader"}, {"uniformName", "str"}}, "int", "Get shader uniform location", [](Args &a) -> Value {
+	bindAs(m, "GetShaderLocation", {{"shader", "Shader"}, {"uniformName", "str"}}, "int", "Get shader uniform location", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Shader.location", a.line, a.col);
 		Shader p0 = *Shader_ptr(a.v(0), a.line, a.col);
 		std::string s1 = a.s(1);
 		long long r = (long long)::GetShaderLocation(p0, s1.c_str());
 		return Value::Int(r);
 	});
-	bindAs(m, "GetShaderLocationAttrib", {{"shader", "Shader"}, {"attribName", "str"}}, "int", "Get shader attribute location", [](Args &a) -> Value {
+	bindAs(m, "GetShaderLocationAttrib", {{"shader", "Shader"}, {"attribName", "str"}}, "int", "Get shader attribute location", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Shader.location_attrib", a.line, a.col);
 		Shader p0 = *Shader_ptr(a.v(0), a.line, a.col);
 		std::string s1 = a.s(1);
 		long long r = (long long)::GetShaderLocationAttrib(p0, s1.c_str());
 		return Value::Int(r);
 	});
-	bindAs(m, "SetShaderValueMatrix", {{"shader", "Shader"}, {"locIndex", "int"}, {"mat", "Matrix | vector | list"}}, "None", "Set shader uniform value (matrix 4x4)", [](Args &a) -> Value {
+	bindAs(m, "SetShaderValueMatrix", {{"shader", "Shader"}, {"locIndex", "int"}, {"mat", "Matrix | vector | list"}}, "None", "Set shader uniform value (matrix 4x4)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Shader.set_value_matrix", a.line, a.col);
 		Shader p0 = *Shader_ptr(a.v(0), a.line, a.col);
 		Matrix p2 = Matrix_in(a.v(2), "mat", a.line, a.col);
 		::SetShaderValueMatrix(p0, (int)a.i(1), p2);
 		return Value::None();
 	});
-	bindAs(m, "SetShaderValueTexture", {{"shader", "Shader"}, {"locIndex", "int"}, {"texture", "Texture"}}, "None", "Set shader uniform value and bind the texture (sampler2d)", [](Args &a) -> Value {
+	bindAs(m, "SetShaderValueTexture", {{"shader", "Shader"}, {"locIndex", "int"}, {"texture", "Texture"}}, "None", "Set shader uniform value and bind the texture (sampler2d)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Shader.set_value_texture", a.line, a.col);
 		Shader p0 = *Shader_ptr(a.v(0), a.line, a.col);
 		Texture p2 = *Texture_ptr(a.v(2), a.line, a.col);
 		::SetShaderValueTexture(p0, (int)a.i(1), p2);
 		return Value::None();
 	});
-	bindAs(m, "GetScreenToWorldRay", {{"position", "Vector2 | vector | list"}, {"camera", "Camera3D | vector | list"}}, "Ray", "Get a ray trace from screen position (i.e mouse)", [](Args &a) -> Value {
+	bindAs(m, "GetScreenToWorldRay", {{"position", "Vector2 | vector | list"}, {"camera", "Camera3D | vector | list"}}, "Ray", "Get a ray trace from screen position (i.e mouse)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Camera3D.screen_to_world_ray", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "position", a.line, a.col);
 		Camera3D p1 = Camera3D_in(a.v(1), "camera", a.line, a.col);
 		Ray r = ::GetScreenToWorldRay(p0, p1);
 		return Ray_out(r);
 	});
-	bindAs(m, "GetScreenToWorldRayEx", {{"position", "Vector2 | vector | list"}, {"camera", "Camera3D | vector | list"}, {"width", "int"}, {"height", "int"}}, "Ray", "Get a ray trace from screen position (i.e mouse) in a viewport", [](Args &a) -> Value {
+	bindAs(m, "GetScreenToWorldRayEx", {{"position", "Vector2 | vector | list"}, {"camera", "Camera3D | vector | list"}, {"width", "int"}, {"height", "int"}}, "Ray", "Get a ray trace from screen position (i.e mouse) in a viewport", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Camera3D.screen_to_world_ray_ex", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "position", a.line, a.col);
 		Camera3D p1 = Camera3D_in(a.v(1), "camera", a.line, a.col);
 		Ray r = ::GetScreenToWorldRayEx(p0, p1, (int)a.i(2), (int)a.i(3));
 		return Ray_out(r);
 	});
-	bindAs(m, "GetWorldToScreen", {{"position", "Vector3 | vector | list"}, {"camera", "Camera3D | vector | list"}}, "Vector2", "Get screen space position for a 3d world space position", [](Args &a) -> Value {
+	bindAs(m, "GetWorldToScreen", {{"position", "Vector3 | vector | list"}, {"camera", "Camera3D | vector | list"}}, "Vector2", "Get screen space position for a 3d world space position", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Camera3D.world_to_screen", a.line, a.col);
 		Vector3 p0 = Vector3_in(a.v(0), "position", a.line, a.col);
 		Camera3D p1 = Camera3D_in(a.v(1), "camera", a.line, a.col);
 		Vector2 r = ::GetWorldToScreen(p0, p1);
 		return Vector2_out(r);
 	});
-	bindAs(m, "GetWorldToScreenEx", {{"position", "Vector3 | vector | list"}, {"camera", "Camera3D | vector | list"}, {"width", "int"}, {"height", "int"}}, "Vector2", "Get sized screen space position for a 3d world space position", [](Args &a) -> Value {
+	bindAs(m, "GetWorldToScreenEx", {{"position", "Vector3 | vector | list"}, {"camera", "Camera3D | vector | list"}, {"width", "int"}, {"height", "int"}}, "Vector2", "Get sized screen space position for a 3d world space position", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Camera3D.world_to_screen_ex", a.line, a.col);
 		Vector3 p0 = Vector3_in(a.v(0), "position", a.line, a.col);
 		Camera3D p1 = Camera3D_in(a.v(1), "camera", a.line, a.col);
 		Vector2 r = ::GetWorldToScreenEx(p0, p1, (int)a.i(2), (int)a.i(3));
 		return Vector2_out(r);
 	});
-	bindAs(m, "GetWorldToScreen2D", {{"position", "Vector2 | vector | list"}, {"camera", "Camera2D | vector | list"}}, "Vector2", "Get screen space position for a 2d camera world space position", [](Args &a) -> Value {
+	bindAs(m, "GetWorldToScreen2D", {{"position", "Vector2 | vector | list"}, {"camera", "Camera2D | vector | list"}}, "Vector2", "Get screen space position for a 2d camera world space position", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Camera2D.world_to_screen", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "position", a.line, a.col);
 		Camera2D p1 = Camera2D_in(a.v(1), "camera", a.line, a.col);
 		Vector2 r = ::GetWorldToScreen2D(p0, p1);
 		return Vector2_out(r);
 	});
-	bindAs(m, "GetScreenToWorld2D", {{"position", "Vector2 | vector | list"}, {"camera", "Camera2D | vector | list"}}, "Vector2", "Get world space position for a 2d camera screen space position", [](Args &a) -> Value {
+	bindAs(m, "GetScreenToWorld2D", {{"position", "Vector2 | vector | list"}, {"camera", "Camera2D | vector | list"}}, "Vector2", "Get world space position for a 2d camera screen space position", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Camera2D.screen_to_world", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "position", a.line, a.col);
 		Camera2D p1 = Camera2D_in(a.v(1), "camera", a.line, a.col);
 		Vector2 r = ::GetScreenToWorld2D(p0, p1);
 		return Vector2_out(r);
 	});
-	bindAs(m, "GetCameraMatrix", {{"camera", "Camera3D | vector | list"}}, "Matrix", "Get camera transform matrix (view matrix)", [](Args &a) -> Value {
+	bindAs(m, "GetCameraMatrix", {{"camera", "Camera3D | vector | list"}}, "Matrix", "Get camera transform matrix (view matrix)", []([[maybe_unused]] Args &a) -> Value {
 		Camera3D p0 = Camera3D_in(a.v(0), "camera", a.line, a.col);
 		Matrix r = ::GetCameraMatrix(p0);
 		return Matrix_out(r);
 	});
-	bindAs(m, "GetCameraMatrix2D", {{"camera", "Camera2D | vector | list"}}, "Matrix", "Get camera 2d transform matrix", [](Args &a) -> Value {
+	bindAs(m, "GetCameraMatrix2D", {{"camera", "Camera2D | vector | list"}}, "Matrix", "Get camera 2d transform matrix", []([[maybe_unused]] Args &a) -> Value {
 		Camera2D p0 = Camera2D_in(a.v(0), "camera", a.line, a.col);
 		Matrix r = ::GetCameraMatrix2D(p0);
 		return Matrix_out(r);
 	});
-	bindAs(m, "SetTargetFPS", {{"fps", "int"}}, "None", "Set target FPS (maximum)", [](Args &a) -> Value {
+	bindAs(m, "SetTargetFPS", {{"fps", "int"}}, "None", "Set target FPS (maximum)", []([[maybe_unused]] Args &a) -> Value {
 		::SetTargetFPS((int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "GetFrameTime", {}, "float", "Get time in seconds for last frame drawn (delta time)", [](Args &a) -> Value {
+	bindAs(m, "GetFrameTime", {}, "float", "Get time in seconds for last frame drawn (delta time)", []([[maybe_unused]] Args &a) -> Value {
 		double r = ::GetFrameTime();
 		return Value::Float(r);
 	});
-	bindAs(m, "GetTime", {}, "float", "Get elapsed time in seconds since InitWindow()", [](Args &a) -> Value {
+	bindAs(m, "GetTime", {}, "float", "Get elapsed time in seconds since InitWindow()", []([[maybe_unused]] Args &a) -> Value {
 		double r = ::GetTime();
 		return Value::Float(r);
 	});
-	bindAs(m, "GetFPS", {}, "int", "Get current FPS", [](Args &a) -> Value {
+	bindAs(m, "GetFPS", {}, "int", "Get current FPS", []([[maybe_unused]] Args &a) -> Value {
 		long long r = (long long)::GetFPS();
 		return Value::Int(r);
 	});
-	bindAs(m, "SwapScreenBuffer", {}, "None", "Swap back buffer with front buffer (screen drawing)", [](Args &a) -> Value {
+	bindAs(m, "SwapScreenBuffer", {}, "None", "Swap back buffer with front buffer (screen drawing)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.swap_screen_buffer", a.line, a.col);
 		::SwapScreenBuffer();
 		return Value::None();
 	});
-	bindAs(m, "PollInputEvents", {}, "None", "Register all input events", [](Args &a) -> Value {
+	bindAs(m, "PollInputEvents", {}, "None", "Register all input events", []([[maybe_unused]] Args &a) -> Value {
 		::PollInputEvents();
 		return Value::None();
 	});
-	bindAs(m, "WaitTime", {{"seconds", "float"}}, "None", "Wait for some time (halt program execution)", [](Args &a) -> Value {
+	bindAs(m, "WaitTime", {{"seconds", "float"}}, "None", "Wait for some time (halt program execution)", []([[maybe_unused]] Args &a) -> Value {
 		::WaitTime((double)a.f(0));
 		return Value::None();
 	});
-	bindAs(m, "SetRandomSeed", {{"seed", "int"}}, "None", "Set the seed for the random number generator", [](Args &a) -> Value {
+	bindAs(m, "SetRandomSeed", {{"seed", "int"}}, "None", "Set the seed for the random number generator", []([[maybe_unused]] Args &a) -> Value {
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Raylib.set_random_seed: seed must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		::SetRandomSeed((unsigned int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "GetRandomValue", {{"min", "int"}, {"max", "int"}}, "int", "Get a random value between min and max (both included)", [](Args &a) -> Value {
+	bindAs(m, "GetRandomValue", {{"min", "int"}, {"max", "int"}}, "int", "Get a random value between min and max (both included)", []([[maybe_unused]] Args &a) -> Value {
 		long long r = (long long)::GetRandomValue((int)a.i(0), (int)a.i(1));
 		return Value::Int(r);
 	});
-	bindAs(m, "TakeScreenshot", {{"fileName", "str"}}, "None", "Takes a screenshot of current screen (filename extension defines format)", [](Args &a) -> Value {
+	bindAs(m, "TakeScreenshot", {{"fileName", "str"}}, "None", "Takes a screenshot of current screen (filename extension defines format)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.take_screenshot", a.line, a.col);
 		std::string s0 = a.s(0);
 		::TakeScreenshot(s0.c_str());
 		return Value::None();
 	});
-	bindAs(m, "SetConfigFlags", {{"*flags", "Flag | list | int"}}, "None", "Set init configuration flags (view FLAGS)", [](Args &a) -> Value {
+	bindAs(m, "SetConfigFlags", {{"*flags", "Flag | list | int"}}, "None", "Set init configuration flags (view FLAGS)", []([[maybe_unused]] Args &a) -> Value {
 		::SetConfigFlags((unsigned int)a.flags(0, "flags"));
 		return Value::None();
 	});
-	bindAs(m, "OpenURL", {{"url", "str"}}, "None", "Open URL with default system browser (if available)", [](Args &a) -> Value {
+	bindAs(m, "OpenURL", {{"url", "str"}}, "None", "Open URL with default system browser (if available)", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		::OpenURL(s0.c_str());
 		return Value::None();
 	});
-	bindAs(m, "SetTraceLogLevel", {{"logLevel", "LogLevel"}}, "None", "Set the current threshold (minimum) log level", [](Args &a) -> Value {
+	bindAs(m, "SetTraceLogLevel", {{"logLevel", "LogLevel"}}, "None", "Set the current threshold (minimum) log level", []([[maybe_unused]] Args &a) -> Value {
 		::SetTraceLogLevel((int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "ExportDataAsCode", {{"data", "list[int] | str"}, {"fileName", "str"}}, "bool", "Export data to code (.h), returns true on success", [](Args &a) -> Value {
+	bindAs(m, "ExportDataAsCode", {{"data", "list[int] | str"}, {"fileName", "str"}}, "bool", "Export data to code (.h), returns true on success", []([[maybe_unused]] Args &a) -> Value {
 		std::string p0 = bytesArg(a.v(0), "data", a.line, a.col);
 		std::string s2 = a.s(1);
 		bool r = ::ExportDataAsCode((const unsigned char *)p0.data(), (int)p0.size(), s2.c_str());
 		return Value::Bool(r);
 	});
-	bindAs(m, "SaveFileText", {{"fileName", "str"}, {"text", "str"}}, "bool", "Save text data to file (write), string must be '\\0' terminated, returns true on success", [](Args &a) -> Value {
+	bindAs(m, "SaveFileText", {{"fileName", "str"}, {"text", "str"}}, "bool", "Save text data to file (write), string must be '\\0' terminated, returns true on success", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		std::string s1 = a.s(1);
 		bool r = ::SaveFileText(s0.c_str(), s1.c_str());
 		return Value::Bool(r);
 	});
-	bindAs(m, "FileRename", {{"fileName", "str"}, {"fileRename", "str"}}, "int", "Rename file (if exists), returns 0 on success", [](Args &a) -> Value {
+	bindAs(m, "FileRename", {{"fileName", "str"}, {"fileRename", "str"}}, "int", "Rename file (if exists), returns 0 on success", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		std::string s1 = a.s(1);
 		long long r = (long long)::FileRename(s0.c_str(), s1.c_str());
 		return Value::Int(r);
 	});
-	bindAs(m, "FileRemove", {{"fileName", "str"}}, "int", "Remove file (if exists), returns 0 on success", [](Args &a) -> Value {
+	bindAs(m, "FileRemove", {{"fileName", "str"}}, "int", "Remove file (if exists), returns 0 on success", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		long long r = (long long)::FileRemove(s0.c_str());
 		return Value::Int(r);
 	});
-	bindAs(m, "FileCopy", {{"srcPath", "str"}, {"dstPath", "str"}}, "int", "Copy file from one path to another, dstPath created if it doesn't exist, returns 0 on success", [](Args &a) -> Value {
+	bindAs(m, "FileCopy", {{"srcPath", "str"}, {"dstPath", "str"}}, "int", "Copy file from one path to another, dstPath created if it doesn't exist, returns 0 on success", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		std::string s1 = a.s(1);
 		long long r = (long long)::FileCopy(s0.c_str(), s1.c_str());
 		return Value::Int(r);
 	});
-	bindAs(m, "FileMove", {{"srcPath", "str"}, {"dstPath", "str"}}, "int", "Move file from one directory to another, dstPath created if it doesn't exist, returns 0 on success", [](Args &a) -> Value {
+	bindAs(m, "FileMove", {{"srcPath", "str"}, {"dstPath", "str"}}, "int", "Move file from one directory to another, dstPath created if it doesn't exist, returns 0 on success", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		std::string s1 = a.s(1);
 		long long r = (long long)::FileMove(s0.c_str(), s1.c_str());
 		return Value::Int(r);
 	});
-	bindAs(m, "FileTextReplace", {{"fileName", "str"}, {"search", "str"}, {"replacement", "str"}}, "int", "Replace text in an existing file, returns 0 on success", [](Args &a) -> Value {
+	bindAs(m, "FileTextReplace", {{"fileName", "str"}, {"search", "str"}, {"replacement", "str"}}, "int", "Replace text in an existing file, returns 0 on success", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		std::string s1 = a.s(1);
 		std::string s2 = a.s(2);
 		long long r = (long long)::FileTextReplace(s0.c_str(), s1.c_str(), s2.c_str());
 		return Value::Int(r);
 	});
-	bindAs(m, "FileTextFindIndex", {{"fileName", "str"}, {"search", "str"}}, "int", "Find text in existing file, returns -1 if index not found or index otherwise", [](Args &a) -> Value {
+	bindAs(m, "FileTextFindIndex", {{"fileName", "str"}, {"search", "str"}}, "int", "Find text in existing file, returns -1 if index not found or index otherwise", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		std::string s1 = a.s(1);
 		long long r = (long long)::FileTextFindIndex(s0.c_str(), s1.c_str());
 		return Value::Int(r);
 	});
-	bindAs(m, "FileExists", {{"fileName", "str"}}, "bool", "Check if file exists", [](Args &a) -> Value {
+	bindAs(m, "FileExists", {{"fileName", "str"}}, "bool", "Check if file exists", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		bool r = ::FileExists(s0.c_str());
 		return Value::Bool(r);
 	});
-	bindAs(m, "DirectoryExists", {{"dirPath", "str"}}, "bool", "Check if directory path exists", [](Args &a) -> Value {
+	bindAs(m, "DirectoryExists", {{"dirPath", "str"}}, "bool", "Check if directory path exists", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		bool r = ::DirectoryExists(s0.c_str());
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsFileExtension", {{"fileName", "str"}, {"ext", "str"}}, "bool", "Check file extension (recommended include point: .png, .wav)", [](Args &a) -> Value {
+	bindAs(m, "IsFileExtension", {{"fileName", "str"}, {"ext", "str"}}, "bool", "Check file extension (recommended include point: .png, .wav)", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		std::string s1 = a.s(1);
 		bool r = ::IsFileExtension(s0.c_str(), s1.c_str());
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsFileHidden", {{"filePath", "str"}}, "bool", "Check if file path (file or directory) is hidden by OS", [](Args &a) -> Value {
+	bindAs(m, "IsFileHidden", {{"filePath", "str"}}, "bool", "Check if file path (file or directory) is hidden by OS", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		bool r = ::IsFileHidden(s0.c_str());
 		return Value::Bool(r);
 	});
-	bindAs(m, "GetFileLength", {{"fileName", "str"}}, "int", "Get file length in bytes (NOTE: GetFileSize() conflicts with windows.h)", [](Args &a) -> Value {
+	bindAs(m, "GetFileLength", {{"fileName", "str"}}, "int", "Get file length in bytes (NOTE: GetFileSize() conflicts with windows.h)", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		long long r = (long long)::GetFileLength(s0.c_str());
 		return Value::Int(r);
 	});
-	bindAs(m, "GetFileModTime", {{"fileName", "str"}}, "int", "Get file modification time (last write time)", [](Args &a) -> Value {
+	bindAs(m, "GetFileModTime", {{"fileName", "str"}}, "int", "Get file modification time (last write time)", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		long long r = (long long)::GetFileModTime(s0.c_str());
 		return Value::Int(r);
 	});
-	bindAs(m, "GetFileExtension", {{"fileName", "str"}}, "str", "Get pointer to extension for a filename string (includes dot: '.png')", [](Args &a) -> Value {
+	bindAs(m, "GetFileExtension", {{"fileName", "str"}}, "str", "Get pointer to extension for a filename string (includes dot: '.png')", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		const char *r = ::GetFileExtension(s0.c_str());
 		std::string s = r ? r : "";
 		return Value::String(s);
 	});
-	bindAs(m, "GetFileName", {{"filePath", "str"}}, "str", "Get pointer to filename for a path string", [](Args &a) -> Value {
+	bindAs(m, "GetFileName", {{"filePath", "str"}}, "str", "Get pointer to filename for a path string", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		const char *r = ::GetFileName(s0.c_str());
 		std::string s = r ? r : "";
 		return Value::String(s);
 	});
-	bindAs(m, "GetFileNameWithoutExt", {{"filePath", "str"}}, "str", "Get filename string without extension (uses static string)", [](Args &a) -> Value {
+	bindAs(m, "GetFileNameWithoutExt", {{"filePath", "str"}}, "str", "Get filename string without extension (uses static string)", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		const char *r = ::GetFileNameWithoutExt(s0.c_str());
 		std::string s = r ? r : "";
 		return Value::String(s);
 	});
-	bindAs(m, "GetDirectoryPath", {{"filePath", "str"}}, "str", "Get full path for a provided fileName with path (uses static string)", [](Args &a) -> Value {
+	bindAs(m, "GetDirectoryPath", {{"filePath", "str"}}, "str", "Get full path for a provided fileName with path (uses static string)", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		const char *r = ::GetDirectoryPath(s0.c_str());
 		std::string s = r ? r : "";
 		return Value::String(s);
 	});
-	bindAs(m, "GetPrevDirectoryPath", {{"dirPath", "str"}}, "str", "Get previous directory path for a provided path (uses static string)", [](Args &a) -> Value {
+	bindAs(m, "GetPrevDirectoryPath", {{"dirPath", "str"}}, "str", "Get previous directory path for a provided path (uses static string)", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		const char *r = ::GetPrevDirectoryPath(s0.c_str());
 		std::string s = r ? r : "";
 		return Value::String(s);
 	});
-	bindAs(m, "GetWorkingDirectory", {}, "str", "Get current working directory (uses static string)", [](Args &a) -> Value {
+	bindAs(m, "GetWorkingDirectory", {}, "str", "Get current working directory (uses static string)", []([[maybe_unused]] Args &a) -> Value {
 		const char *r = ::GetWorkingDirectory();
 		std::string s = r ? r : "";
 		return Value::String(s);
 	});
-	bindAs(m, "GetApplicationDirectory", {}, "str", "Get the directory of the running application (uses static string)", [](Args &a) -> Value {
+	bindAs(m, "GetApplicationDirectory", {}, "str", "Get the directory of the running application (uses static string)", []([[maybe_unused]] Args &a) -> Value {
 		const char *r = ::GetApplicationDirectory();
 		std::string s = r ? r : "";
 		return Value::String(s);
 	});
-	bindAs(m, "MakeDirectory", {{"dirPath", "str"}}, "int", "Create directories (including full path requested), returns 0 on success", [](Args &a) -> Value {
+	bindAs(m, "MakeDirectory", {{"dirPath", "str"}}, "int", "Create directories (including full path requested), returns 0 on success", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		long long r = (long long)::MakeDirectory(s0.c_str());
 		return Value::Int(r);
 	});
-	bindAs(m, "ChangeDirectory", {{"dirPath", "str"}}, "int", "Change working directory, returns 0 on success", [](Args &a) -> Value {
+	bindAs(m, "ChangeDirectory", {{"dirPath", "str"}}, "int", "Change working directory, returns 0 on success", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		long long r = (long long)::ChangeDirectory(s0.c_str());
 		return Value::Int(r);
 	});
-	bindAs(m, "IsPathFile", {{"path", "str"}}, "bool", "Check if provided path points to a file", [](Args &a) -> Value {
+	bindAs(m, "IsPathFile", {{"path", "str"}}, "bool", "Check if provided path points to a file", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		bool r = ::IsPathFile(s0.c_str());
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsPathDirectory", {{"path", "str"}}, "bool", "Check if provided path points to a directory", [](Args &a) -> Value {
+	bindAs(m, "IsPathDirectory", {{"path", "str"}}, "bool", "Check if provided path points to a directory", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		bool r = ::IsPathDirectory(s0.c_str());
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsPathAbsolute", {{"path", "str"}}, "bool", "Check if provided path is an absolute path", [](Args &a) -> Value {
+	bindAs(m, "IsPathAbsolute", {{"path", "str"}}, "bool", "Check if provided path is an absolute path", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		bool r = ::IsPathAbsolute(s0.c_str());
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsFileNameValid", {{"fileName", "str"}}, "bool", "Check if fileName is valid for the platform/OS", [](Args &a) -> Value {
+	bindAs(m, "IsFileNameValid", {{"fileName", "str"}}, "bool", "Check if fileName is valid for the platform/OS", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		bool r = ::IsFileNameValid(s0.c_str());
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsFileDropped", {}, "bool", "Check if file has been dropped into window", [](Args &a) -> Value {
+	bindAs(m, "IsFileDropped", {}, "bool", "Check if file has been dropped into window", []([[maybe_unused]] Args &a) -> Value {
 		bool r = ::IsFileDropped();
 		return Value::Bool(r);
 	});
-	bindAs(m, "GetDirectoryFileCount", {{"dirPath", "str"}}, "int", "Get the file count in a directory", [](Args &a) -> Value {
+	bindAs(m, "GetDirectoryFileCount", {{"dirPath", "str"}}, "int", "Get the file count in a directory", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		long long r = (long long)::GetDirectoryFileCount(s0.c_str());
 		return Value::Int(r);
 	});
-	bindAs(m, "GetDirectoryFileCountEx", {{"basePath", "str"}, {"filter", "str"}, {"scanSubdirs", "bool"}}, "int", "Get the file count in a directory with extension filtering and recursive directory scan. Use 'DIR' in the filter string to include directories in the result", [](Args &a) -> Value {
+	bindAs(m, "GetDirectoryFileCountEx", {{"basePath", "str"}, {"filter", "str"}, {"scanSubdirs", "bool"}}, "int", "Get the file count in a directory with extension filtering and recursive directory scan. Use 'DIR' in the filter string to include directories in the result", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		std::string s1 = a.s(1);
 		long long r = (long long)::GetDirectoryFileCountEx(s0.c_str(), s1.c_str(), a.b(2));
 		return Value::Int(r);
 	});
-	bindAs(m, "ComputeCRC32", {{"data", "list[int] | str"}}, "int", "Compute CRC32 hash code", [](Args &a) -> Value {
+	bindAs(m, "ComputeCRC32", {{"data", "list[int] | str"}}, "int", "Compute CRC32 hash code", []([[maybe_unused]] Args &a) -> Value {
 		std::string p0 = bytesArg(a.v(0), "data", a.line, a.col);
 		long long r = (long long)::ComputeCRC32((const unsigned char *)p0.data(), (int)p0.size());
 		return Value::Int(r);
 	});
-	bindAs(m, "LoadAutomationEventList", {{"fileName", "str"}}, "AutomationEventList", "Load automation events list from file, NULL for empty list, capacity = MAX_AUTOMATION_EVENTS", [](Args &a) -> Value {
+	bindAs(m, "LoadAutomationEventList", {{"fileName", "str"}}, "AutomationEventList", "Load automation events list from file, NULL for empty list, capacity = MAX_AUTOMATION_EVENTS", []([[maybe_unused]] Args &a) -> Value {
 		fileMustExist("Raylib.AutomationEventList", a.s(0), a.line, a.col);
 		std::string s0 = a.s(0);
 		AutomationEventList r = ::LoadAutomationEventList(s0.c_str());
 		return AutomationEventList_new(r, "Raylib.AutomationEventList", a.line, a.col);
 	});
-	bindAs(m, "ExportAutomationEventList", {{"list", "AutomationEventList"}, {"fileName", "str"}}, "bool", "Export automation events list as text file", [](Args &a) -> Value {
+	bindAs(m, "ExportAutomationEventList", {{"list", "AutomationEventList"}, {"fileName", "str"}}, "bool", "Export automation events list as text file", []([[maybe_unused]] Args &a) -> Value {
 		AutomationEventList p0 = *AutomationEventList_ptr(a.v(0), a.line, a.col);
 		std::string s1 = a.s(1);
 		bool r = ::ExportAutomationEventList(p0, s1.c_str());
 		return Value::Bool(r);
 	});
-	bindAs(m, "SetAutomationEventBaseFrame", {{"frame", "int"}}, "None", "Set automation event internal base frame to start recording", [](Args &a) -> Value {
+	bindAs(m, "SetAutomationEventBaseFrame", {{"frame", "int"}}, "None", "Set automation event internal base frame to start recording", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("AutomationEventList.set_base_frame", a.line, a.col);
 		::SetAutomationEventBaseFrame((int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "StartAutomationEventRecording", {}, "None", "Start recording automation events (AutomationEventList must be set)", [](Args &a) -> Value {
+	bindAs(m, "StartAutomationEventRecording", {}, "None", "Start recording automation events (AutomationEventList must be set)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("AutomationEventList.start_recording", a.line, a.col);
 		::StartAutomationEventRecording();
 		return Value::None();
 	});
-	bindAs(m, "PlayAutomationEvent", {{"event", "AutomationEvent | vector | list"}}, "None", "Play a recorded automation event", [](Args &a) -> Value {
+	bindAs(m, "PlayAutomationEvent", {{"event", "AutomationEvent | vector | list"}}, "None", "Play a recorded automation event", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("AutomationEventList.play_event", a.line, a.col);
 		AutomationEvent p0 = AutomationEvent_in(a.v(0), "event", a.line, a.col);
 		::PlayAutomationEvent(p0);
 		return Value::None();
 	});
-	bindAs(m, "IsKeyPressed", {{"key", "Key"}}, "bool", "Check if key has been pressed once", [](Args &a) -> Value {
+	bindAs(m, "IsKeyPressed", {{"key", "Key"}}, "bool", "Check if key has been pressed once", []([[maybe_unused]] Args &a) -> Value {
 		bool r = ::IsKeyPressed((int)a.i(0));
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsKeyPressedRepeat", {{"key", "Key"}}, "bool", "Check if key has been pressed again", [](Args &a) -> Value {
+	bindAs(m, "IsKeyPressedRepeat", {{"key", "Key"}}, "bool", "Check if key has been pressed again", []([[maybe_unused]] Args &a) -> Value {
 		bool r = ::IsKeyPressedRepeat((int)a.i(0));
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsKeyDown", {{"key", "Key"}}, "bool", "Check if key is being pressed", [](Args &a) -> Value {
+	bindAs(m, "IsKeyDown", {{"key", "Key"}}, "bool", "Check if key is being pressed", []([[maybe_unused]] Args &a) -> Value {
 		bool r = ::IsKeyDown((int)a.i(0));
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsKeyReleased", {{"key", "Key"}}, "bool", "Check if key has been released once", [](Args &a) -> Value {
+	bindAs(m, "IsKeyReleased", {{"key", "Key"}}, "bool", "Check if key has been released once", []([[maybe_unused]] Args &a) -> Value {
 		bool r = ::IsKeyReleased((int)a.i(0));
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsKeyUp", {{"key", "Key"}}, "bool", "Check if key is NOT being pressed", [](Args &a) -> Value {
+	bindAs(m, "IsKeyUp", {{"key", "Key"}}, "bool", "Check if key is NOT being pressed", []([[maybe_unused]] Args &a) -> Value {
 		bool r = ::IsKeyUp((int)a.i(0));
 		return Value::Bool(r);
 	});
-	bindAs(m, "GetKeyPressed", {}, "Key", "Get key pressed (keycode), call it multiple times for keys queued, returns 0 when the queue is empty", [](Args &a) -> Value {
+	bindAs(m, "GetKeyPressed", {}, "Key", "Get key pressed (keycode), call it multiple times for keys queued, returns 0 when the queue is empty", []([[maybe_unused]] Args &a) -> Value {
 		long long r = (long long)::GetKeyPressed();
 		return Value::Int(r);
 	});
-	bindAs(m, "GetCharPressed", {}, "int", "Get char pressed (unicode), call it multiple times for chars queued, returns 0 when the queue is empty", [](Args &a) -> Value {
+	bindAs(m, "GetCharPressed", {}, "int", "Get char pressed (unicode), call it multiple times for chars queued, returns 0 when the queue is empty", []([[maybe_unused]] Args &a) -> Value {
 		long long r = (long long)::GetCharPressed();
 		return Value::Int(r);
 	});
-	bindAs(m, "GetKeyName", {{"key", "Key"}}, "str", "Get name of a QWERTY key on the current keyboard layout (eg returns string 'q' for KEY_A on an AZERTY keyboard)", [](Args &a) -> Value {
+	bindAs(m, "GetKeyName", {{"key", "Key"}}, "str", "Get name of a QWERTY key on the current keyboard layout (eg returns string 'q' for KEY_A on an AZERTY keyboard)", []([[maybe_unused]] Args &a) -> Value {
 		const char *r = ::GetKeyName((int)a.i(0));
 		std::string s = r ? r : "";
 		return Value::String(s);
 	});
-	bindAs(m, "SetExitKey", {{"key", "Key"}}, "None", "Set a custom key to exit program (default is ESC)", [](Args &a) -> Value {
+	bindAs(m, "SetExitKey", {{"key", "Key"}}, "None", "Set a custom key to exit program (default is ESC)", []([[maybe_unused]] Args &a) -> Value {
 		::SetExitKey((int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "IsGamepadAvailable", {{"gamepad", "int"}}, "bool", "Check if gamepad is available", [](Args &a) -> Value {
+	bindAs(m, "IsGamepadAvailable", {{"gamepad", "int"}}, "bool", "Check if gamepad is available", []([[maybe_unused]] Args &a) -> Value {
 		bool r = ::IsGamepadAvailable((int)a.i(0));
 		return Value::Bool(r);
 	});
-	bindAs(m, "GetGamepadName", {{"gamepad", "int"}}, "str", "Get gamepad internal name id", [](Args &a) -> Value {
+	bindAs(m, "GetGamepadName", {{"gamepad", "int"}}, "str", "Get gamepad internal name id", []([[maybe_unused]] Args &a) -> Value {
 		const char *r = ::GetGamepadName((int)a.i(0));
 		std::string s = r ? r : "";
 		return Value::String(s);
 	});
-	bindAs(m, "IsGamepadButtonPressed", {{"gamepad", "int"}, {"button", "GamepadButton"}}, "bool", "Check if gamepad button has been pressed once", [](Args &a) -> Value {
+	bindAs(m, "IsGamepadButtonPressed", {{"gamepad", "int"}, {"button", "GamepadButton"}}, "bool", "Check if gamepad button has been pressed once", []([[maybe_unused]] Args &a) -> Value {
 		bool r = ::IsGamepadButtonPressed((int)a.i(0), (int)a.i(1));
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsGamepadButtonDown", {{"gamepad", "int"}, {"button", "GamepadButton"}}, "bool", "Check if gamepad button is being pressed", [](Args &a) -> Value {
+	bindAs(m, "IsGamepadButtonDown", {{"gamepad", "int"}, {"button", "GamepadButton"}}, "bool", "Check if gamepad button is being pressed", []([[maybe_unused]] Args &a) -> Value {
 		bool r = ::IsGamepadButtonDown((int)a.i(0), (int)a.i(1));
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsGamepadButtonReleased", {{"gamepad", "int"}, {"button", "GamepadButton"}}, "bool", "Check if gamepad button has been released once", [](Args &a) -> Value {
+	bindAs(m, "IsGamepadButtonReleased", {{"gamepad", "int"}, {"button", "GamepadButton"}}, "bool", "Check if gamepad button has been released once", []([[maybe_unused]] Args &a) -> Value {
 		bool r = ::IsGamepadButtonReleased((int)a.i(0), (int)a.i(1));
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsGamepadButtonUp", {{"gamepad", "int"}, {"button", "GamepadButton"}}, "bool", "Check if gamepad button is NOT being pressed", [](Args &a) -> Value {
+	bindAs(m, "IsGamepadButtonUp", {{"gamepad", "int"}, {"button", "GamepadButton"}}, "bool", "Check if gamepad button is NOT being pressed", []([[maybe_unused]] Args &a) -> Value {
 		bool r = ::IsGamepadButtonUp((int)a.i(0), (int)a.i(1));
 		return Value::Bool(r);
 	});
-	bindAs(m, "GetGamepadButtonPressed", {}, "GamepadButton", "Get the last gamepad button pressed", [](Args &a) -> Value {
+	bindAs(m, "GetGamepadButtonPressed", {}, "GamepadButton", "Get the last gamepad button pressed", []([[maybe_unused]] Args &a) -> Value {
 		long long r = (long long)::GetGamepadButtonPressed();
 		return Value::Int(r);
 	});
-	bindAs(m, "GetGamepadAxisCount", {{"gamepad", "int"}}, "int", "Get axis count for a gamepad", [](Args &a) -> Value {
+	bindAs(m, "GetGamepadAxisCount", {{"gamepad", "int"}}, "int", "Get axis count for a gamepad", []([[maybe_unused]] Args &a) -> Value {
 		long long r = (long long)::GetGamepadAxisCount((int)a.i(0));
 		return Value::Int(r);
 	});
-	bindAs(m, "GetGamepadAxisMovement", {{"gamepad", "int"}, {"axis", "GamepadAxis"}}, "float", "Get movement value for a gamepad axis", [](Args &a) -> Value {
+	bindAs(m, "GetGamepadAxisMovement", {{"gamepad", "int"}, {"axis", "GamepadAxis"}}, "float", "Get movement value for a gamepad axis", []([[maybe_unused]] Args &a) -> Value {
 		double r = ::GetGamepadAxisMovement((int)a.i(0), (int)a.i(1));
 		return Value::Float(r);
 	});
-	bindAs(m, "SetGamepadMappings", {{"mappings", "str"}}, "int", "Set internal gamepad mappings (SDL_GameControllerDB)", [](Args &a) -> Value {
+	bindAs(m, "SetGamepadMappings", {{"mappings", "str"}}, "int", "Set internal gamepad mappings (SDL_GameControllerDB)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Gamepad.set_mappings", a.line, a.col);
 		std::string s0 = a.s(0);
 		long long r = (long long)::SetGamepadMappings(s0.c_str());
 		return Value::Int(r);
 	});
-	bindAs(m, "SetGamepadVibration", {{"gamepad", "int"}, {"leftMotor", "float"}, {"rightMotor", "float"}, {"duration", "float"}}, "None", "Set gamepad vibration for both motors (duration in seconds)", [](Args &a) -> Value {
+	bindAs(m, "SetGamepadVibration", {{"gamepad", "int"}, {"leftMotor", "float"}, {"rightMotor", "float"}, {"duration", "float"}}, "None", "Set gamepad vibration for both motors (duration in seconds)", []([[maybe_unused]] Args &a) -> Value {
 		::SetGamepadVibration((int)a.i(0), (float)a.f(1), (float)a.f(2), (float)a.f(3));
 		return Value::None();
 	});
-	bindAs(m, "IsMouseButtonPressed", {{"button", "MouseButton"}}, "bool", "Check if mouse button has been pressed once", [](Args &a) -> Value {
+	bindAs(m, "IsMouseButtonPressed", {{"button", "MouseButton"}}, "bool", "Check if mouse button has been pressed once", []([[maybe_unused]] Args &a) -> Value {
 		bool r = ::IsMouseButtonPressed((int)a.i(0));
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsMouseButtonDown", {{"button", "MouseButton"}}, "bool", "Check if mouse button is being pressed", [](Args &a) -> Value {
+	bindAs(m, "IsMouseButtonDown", {{"button", "MouseButton"}}, "bool", "Check if mouse button is being pressed", []([[maybe_unused]] Args &a) -> Value {
 		bool r = ::IsMouseButtonDown((int)a.i(0));
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsMouseButtonReleased", {{"button", "MouseButton"}}, "bool", "Check if mouse button has been released once", [](Args &a) -> Value {
+	bindAs(m, "IsMouseButtonReleased", {{"button", "MouseButton"}}, "bool", "Check if mouse button has been released once", []([[maybe_unused]] Args &a) -> Value {
 		bool r = ::IsMouseButtonReleased((int)a.i(0));
 		return Value::Bool(r);
 	});
-	bindAs(m, "IsMouseButtonUp", {{"button", "MouseButton"}}, "bool", "Check if mouse button is NOT being pressed", [](Args &a) -> Value {
+	bindAs(m, "IsMouseButtonUp", {{"button", "MouseButton"}}, "bool", "Check if mouse button is NOT being pressed", []([[maybe_unused]] Args &a) -> Value {
 		bool r = ::IsMouseButtonUp((int)a.i(0));
 		return Value::Bool(r);
 	});
-	bindAs(m, "GetMouseX", {}, "int", "Get mouse position X", [](Args &a) -> Value {
+	bindAs(m, "GetMouseX", {}, "int", "Get mouse position X", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Mouse.x", a.line, a.col);
 		long long r = (long long)::GetMouseX();
 		return Value::Int(r);
 	});
-	bindAs(m, "GetMouseY", {}, "int", "Get mouse position Y", [](Args &a) -> Value {
+	bindAs(m, "GetMouseY", {}, "int", "Get mouse position Y", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Mouse.y", a.line, a.col);
 		long long r = (long long)::GetMouseY();
 		return Value::Int(r);
 	});
-	bindAs(m, "GetMousePosition", {}, "Vector2", "Get mouse position XY", [](Args &a) -> Value {
+	bindAs(m, "GetMousePosition", {}, "Vector2", "Get mouse position XY", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Mouse.position", a.line, a.col);
 		Vector2 r = ::GetMousePosition();
 		return Vector2_out(r);
 	});
-	bindAs(m, "GetMouseDelta", {}, "Vector2", "Get mouse delta between frames", [](Args &a) -> Value {
+	bindAs(m, "GetMouseDelta", {}, "Vector2", "Get mouse delta between frames", []([[maybe_unused]] Args &a) -> Value {
 		Vector2 r = ::GetMouseDelta();
 		return Vector2_out(r);
 	});
-	bindAs(m, "SetMousePosition", {{"x", "int"}, {"y", "int"}}, "None", "Set mouse position XY", [](Args &a) -> Value {
+	bindAs(m, "SetMousePosition", {{"x", "int"}, {"y", "int"}}, "None", "Set mouse position XY", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Mouse.set_position", a.line, a.col);
 		::SetMousePosition((int)a.i(0), (int)a.i(1));
 		return Value::None();
 	});
-	bindAs(m, "SetMouseOffset", {{"offsetX", "int"}, {"offsetY", "int"}}, "None", "Set mouse offset", [](Args &a) -> Value {
+	bindAs(m, "SetMouseOffset", {{"offsetX", "int"}, {"offsetY", "int"}}, "None", "Set mouse offset", []([[maybe_unused]] Args &a) -> Value {
 		::SetMouseOffset((int)a.i(0), (int)a.i(1));
 		return Value::None();
 	});
-	bindAs(m, "SetMouseScale", {{"scaleX", "float"}, {"scaleY", "float"}}, "None", "Set mouse scaling", [](Args &a) -> Value {
+	bindAs(m, "SetMouseScale", {{"scaleX", "float"}, {"scaleY", "float"}}, "None", "Set mouse scaling", []([[maybe_unused]] Args &a) -> Value {
 		::SetMouseScale((float)a.f(0), (float)a.f(1));
 		return Value::None();
 	});
-	bindAs(m, "GetMouseWheelMove", {}, "float", "Get mouse wheel movement for X or Y, whichever is larger", [](Args &a) -> Value {
+	bindAs(m, "GetMouseWheelMove", {}, "float", "Get mouse wheel movement for X or Y, whichever is larger", []([[maybe_unused]] Args &a) -> Value {
 		double r = ::GetMouseWheelMove();
 		return Value::Float(r);
 	});
-	bindAs(m, "GetMouseWheelMoveV", {}, "Vector2", "Get mouse wheel movement for both X and Y", [](Args &a) -> Value {
+	bindAs(m, "GetMouseWheelMoveV", {}, "Vector2", "Get mouse wheel movement for both X and Y", []([[maybe_unused]] Args &a) -> Value {
 		Vector2 r = ::GetMouseWheelMoveV();
 		return Vector2_out(r);
 	});
-	bindAs(m, "SetMouseCursor", {{"cursor", "MouseCursor"}}, "None", "Set mouse cursor", [](Args &a) -> Value {
+	bindAs(m, "SetMouseCursor", {{"cursor", "MouseCursor"}}, "None", "Set mouse cursor", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Mouse.set_cursor", a.line, a.col);
 		::SetMouseCursor((int)a.i(0));
 		return Value::None();
 	});
-	bindAs(m, "GetTouchX", {}, "int", "Get touch position X for touch point 0 (relative to screen size)", [](Args &a) -> Value {
+	bindAs(m, "GetTouchX", {}, "int", "Get touch position X for touch point 0 (relative to screen size)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Touch.x", a.line, a.col);
 		long long r = (long long)::GetTouchX();
 		return Value::Int(r);
 	});
-	bindAs(m, "GetTouchY", {}, "int", "Get touch position Y for touch point 0 (relative to screen size)", [](Args &a) -> Value {
+	bindAs(m, "GetTouchY", {}, "int", "Get touch position Y for touch point 0 (relative to screen size)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Touch.y", a.line, a.col);
 		long long r = (long long)::GetTouchY();
 		return Value::Int(r);
 	});
-	bindAs(m, "GetTouchPosition", {{"index", "int"}}, "Vector2", "Get touch position XY for a touch point index (relative to screen size)", [](Args &a) -> Value {
+	bindAs(m, "GetTouchPosition", {{"index", "int"}}, "Vector2", "Get touch position XY for a touch point index (relative to screen size)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Touch.position", a.line, a.col);
 		Vector2 r = ::GetTouchPosition((int)a.i(0));
 		return Vector2_out(r);
 	});
-	bindAs(m, "GetTouchPointId", {{"index", "int"}}, "int", "Get touch point identifier for provided index", [](Args &a) -> Value {
+	bindAs(m, "GetTouchPointId", {{"index", "int"}}, "int", "Get touch point identifier for provided index", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Touch.point_id", a.line, a.col);
 		long long r = (long long)::GetTouchPointId((int)a.i(0));
 		return Value::Int(r);
 	});
-	bindAs(m, "GetTouchPointCount", {}, "int", "Get number of touch points", [](Args &a) -> Value {
+	bindAs(m, "GetTouchPointCount", {}, "int", "Get number of touch points", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Touch.point_count", a.line, a.col);
 		long long r = (long long)::GetTouchPointCount();
 		return Value::Int(r);
 	});
-	bindAs(m, "SetGesturesEnabled", {{"*flags", "GestureType | list | int"}}, "None", "Enable a set of gestures using flags", [](Args &a) -> Value {
+	bindAs(m, "SetGesturesEnabled", {{"*flags", "GestureType | list | int"}}, "None", "Enable a set of gestures using flags", []([[maybe_unused]] Args &a) -> Value {
 		::SetGesturesEnabled((unsigned int)a.flags(0, "flags"));
 		return Value::None();
 	});
-	bindAs(m, "IsGestureDetected", {{"gesture", "int"}}, "bool", "Check if gesture has been detected", [](Args &a) -> Value {
+	bindAs(m, "IsGestureDetected", {{"gesture", "int"}}, "bool", "Check if gesture has been detected", []([[maybe_unused]] Args &a) -> Value {
 		if (a.i(0) < 0 || a.i(0) > 4294967295LL) throw ValueError("Gesture.is_detected: gesture must be from 0 to " + std::string("4294967295LL").substr(0, std::string("4294967295LL").find("L")), a.line, a.col);
 		bool r = ::IsGestureDetected((unsigned int)a.i(0));
 		return Value::Bool(r);
 	});
-	bindAs(m, "GetGestureDetected", {}, "GestureType", "Get latest detected gesture", [](Args &a) -> Value {
+	bindAs(m, "GetGestureDetected", {}, "GestureType", "Get latest detected gesture", []([[maybe_unused]] Args &a) -> Value {
 		long long r = (long long)::GetGestureDetected();
 		return Value::Int(r);
 	});
-	bindAs(m, "GetGestureHoldDuration", {}, "float", "Get gesture hold time in seconds", [](Args &a) -> Value {
+	bindAs(m, "GetGestureHoldDuration", {}, "float", "Get gesture hold time in seconds", []([[maybe_unused]] Args &a) -> Value {
 		double r = ::GetGestureHoldDuration();
 		return Value::Float(r);
 	});
-	bindAs(m, "GetGestureDragVector", {}, "Vector2", "Get gesture drag vector", [](Args &a) -> Value {
+	bindAs(m, "GetGestureDragVector", {}, "Vector2", "Get gesture drag vector", []([[maybe_unused]] Args &a) -> Value {
 		Vector2 r = ::GetGestureDragVector();
 		return Vector2_out(r);
 	});
-	bindAs(m, "GetGestureDragAngle", {}, "float", "Get gesture drag angle", [](Args &a) -> Value {
+	bindAs(m, "GetGestureDragAngle", {}, "float", "Get gesture drag angle", []([[maybe_unused]] Args &a) -> Value {
 		double r = ::GetGestureDragAngle();
 		return Value::Float(r);
 	});
-	bindAs(m, "GetGesturePinchVector", {}, "Vector2", "Get gesture pinch delta", [](Args &a) -> Value {
+	bindAs(m, "GetGesturePinchVector", {}, "Vector2", "Get gesture pinch delta", []([[maybe_unused]] Args &a) -> Value {
 		Vector2 r = ::GetGesturePinchVector();
 		return Vector2_out(r);
 	});
-	bindAs(m, "GetGesturePinchAngle", {}, "float", "Get gesture pinch angle", [](Args &a) -> Value {
+	bindAs(m, "GetGesturePinchAngle", {}, "float", "Get gesture pinch angle", []([[maybe_unused]] Args &a) -> Value {
 		double r = ::GetGesturePinchAngle();
 		return Value::Float(r);
 	});
-	bindAs(m, "UpdateCamera", {{"camera", "Camera3D"}, {"mode", "CameraMode"}}, "None", "Update camera position for selected mode", [](Args &a) -> Value {
+	bindAs(m, "UpdateCamera", {{"camera", "Camera3D"}, {"mode", "CameraMode"}}, "None", "Update camera position for selected mode", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Camera3D.update", a.line, a.col);
 		Camera3D p0 = Camera3D_in(a.v(0), "camera", a.line, a.col);
 		::UpdateCamera(&p0, (int)a.i(1));
 		Camera3D_back(a.v(0), p0);
 		return Value::None();
 	});
-	bindAs(m, "UpdateCameraPro", {{"camera", "Camera3D"}, {"movement", "Vector3 | vector | list"}, {"rotation", "Vector3 | vector | list"}, {"zoom", "float"}}, "None", "Update camera movement/rotation", [](Args &a) -> Value {
+	bindAs(m, "UpdateCameraPro", {{"camera", "Camera3D"}, {"movement", "Vector3 | vector | list"}, {"rotation", "Vector3 | vector | list"}, {"zoom", "float"}}, "None", "Update camera movement/rotation", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Camera3D.update_pro", a.line, a.col);
 		Camera3D p0 = Camera3D_in(a.v(0), "camera", a.line, a.col);
 		Vector3 p1 = Vector3_in(a.v(1), "movement", a.line, a.col);
@@ -938,31 +938,31 @@ void registerGenerated0(Module &m) {
 		Camera3D_back(a.v(0), p0);
 		return Value::None();
 	});
-	bindAs(m, "GetShapesTextureRectangle", {}, "Rectangle", "Get texture source rectangle that is used for shapes drawing", [](Args &a) -> Value {
+	bindAs(m, "GetShapesTextureRectangle", {}, "Rectangle", "Get texture source rectangle that is used for shapes drawing", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Texture.shapes_rectangle", a.line, a.col);
 		Rectangle r = ::GetShapesTextureRectangle();
 		return Rectangle_out(r);
 	});
-	bindAs(m, "DrawPixel", {{"posX", "int"}, {"posY", "int"}, {"color", "Color | vector | list"}}, "None", "Draw a pixel using geometry [Can be slow, use with care]", [](Args &a) -> Value {
+	bindAs(m, "DrawPixel", {{"posX", "int"}, {"posY", "int"}, {"color", "Color | vector | list"}}, "None", "Draw a pixel using geometry [Can be slow, use with care]", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_pixel", a.line, a.col);
 		Color p2 = Color_in(a.v(2), "color", a.line, a.col);
 		::DrawPixel((int)a.i(0), (int)a.i(1), p2);
 		return Value::None();
 	});
-	bindAs(m, "DrawPixelV", {{"position", "Vector2 | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw a pixel using geometry (Vector version) [Can be slow, use with care]", [](Args &a) -> Value {
+	bindAs(m, "DrawPixelV", {{"position", "Vector2 | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw a pixel using geometry (Vector version) [Can be slow, use with care]", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_pixel_v", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "position", a.line, a.col);
 		Color p1 = Color_in(a.v(1), "color", a.line, a.col);
 		::DrawPixelV(p0, p1);
 		return Value::None();
 	});
-	bindAs(m, "DrawLine", {{"startPosX", "int"}, {"startPosY", "int"}, {"endPosX", "int"}, {"endPosY", "int"}, {"color", "Color | vector | list"}}, "None", "Draw a line", [](Args &a) -> Value {
+	bindAs(m, "DrawLine", {{"startPosX", "int"}, {"startPosY", "int"}, {"endPosX", "int"}, {"endPosY", "int"}, {"color", "Color | vector | list"}}, "None", "Draw a line", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_line", a.line, a.col);
 		Color p4 = Color_in(a.v(4), "color", a.line, a.col);
 		::DrawLine((int)a.i(0), (int)a.i(1), (int)a.i(2), (int)a.i(3), p4);
 		return Value::None();
 	});
-	bindAs(m, "DrawLineV", {{"startPos", "Vector2 | vector | list"}, {"endPos", "Vector2 | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw a line (using gl lines)", [](Args &a) -> Value {
+	bindAs(m, "DrawLineV", {{"startPos", "Vector2 | vector | list"}, {"endPos", "Vector2 | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw a line (using gl lines)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_line_v", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "startPos", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "endPos", a.line, a.col);
@@ -970,7 +970,7 @@ void registerGenerated0(Module &m) {
 		::DrawLineV(p0, p1, p2);
 		return Value::None();
 	});
-	bindAs(m, "DrawLineEx", {{"startPos", "Vector2 | vector | list"}, {"endPos", "Vector2 | vector | list"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw a line (using triangles/quads)", [](Args &a) -> Value {
+	bindAs(m, "DrawLineEx", {{"startPos", "Vector2 | vector | list"}, {"endPos", "Vector2 | vector | list"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw a line (using triangles/quads)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_line_ex", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "startPos", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "endPos", a.line, a.col);
@@ -978,14 +978,14 @@ void registerGenerated0(Module &m) {
 		::DrawLineEx(p0, p1, (float)a.f(2), p3);
 		return Value::None();
 	});
-	bindAs(m, "DrawLineStrip", {{"points", "list"}, {"color", "Color | vector | list"}}, "None", "Draw lines sequence (using gl lines)", [](Args &a) -> Value {
+	bindAs(m, "DrawLineStrip", {{"points", "list"}, {"color", "Color | vector | list"}}, "None", "Draw lines sequence (using gl lines)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_line_strip", a.line, a.col);
 		std::vector<Vector2> p0; for (const auto &e : listOf(a.v(0), "points", a.line, a.col)) p0.push_back(Vector2_in(e, "points", a.line, a.col));
 		Color p2 = Color_in(a.v(1), "color", a.line, a.col);
 		::DrawLineStrip(p0.data(), (int)p0.size(), p2);
 		return Value::None();
 	});
-	bindAs(m, "DrawLineBezier", {{"startPos", "Vector2 | vector | list"}, {"endPos", "Vector2 | vector | list"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw line segment cubic-bezier in-out interpolation", [](Args &a) -> Value {
+	bindAs(m, "DrawLineBezier", {{"startPos", "Vector2 | vector | list"}, {"endPos", "Vector2 | vector | list"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw line segment cubic-bezier in-out interpolation", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_line_bezier", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "startPos", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "endPos", a.line, a.col);
@@ -993,7 +993,7 @@ void registerGenerated0(Module &m) {
 		::DrawLineBezier(p0, p1, (float)a.f(2), p3);
 		return Value::None();
 	});
-	bindAs(m, "DrawLineDashed", {{"startPos", "Vector2 | vector | list"}, {"endPos", "Vector2 | vector | list"}, {"dashSize", "int"}, {"spaceSize", "int"}, {"color", "Color | vector | list"}}, "None", "Draw a dashed line", [](Args &a) -> Value {
+	bindAs(m, "DrawLineDashed", {{"startPos", "Vector2 | vector | list"}, {"endPos", "Vector2 | vector | list"}, {"dashSize", "int"}, {"spaceSize", "int"}, {"color", "Color | vector | list"}}, "None", "Draw a dashed line", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_line_dashed", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "startPos", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "endPos", a.line, a.col);
@@ -1001,7 +1001,7 @@ void registerGenerated0(Module &m) {
 		::DrawLineDashed(p0, p1, (int)a.i(2), (int)a.i(3), p4);
 		return Value::None();
 	});
-	bindAs(m, "DrawTriangle", {{"v1", "Vector2 | vector | list"}, {"v2", "Vector2 | vector | list"}, {"v3", "Vector2 | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw a color-filled triangle, counter-clockwise vertex order", [](Args &a) -> Value {
+	bindAs(m, "DrawTriangle", {{"v1", "Vector2 | vector | list"}, {"v2", "Vector2 | vector | list"}, {"v3", "Vector2 | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw a color-filled triangle, counter-clockwise vertex order", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_triangle", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "v1", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "v2", a.line, a.col);
@@ -1010,7 +1010,7 @@ void registerGenerated0(Module &m) {
 		::DrawTriangle(p0, p1, p2, p3);
 		return Value::None();
 	});
-	bindAs(m, "DrawTriangleGradient", {{"v1", "Vector2 | vector | list"}, {"v2", "Vector2 | vector | list"}, {"v3", "Vector2 | vector | list"}, {"c1", "Color | vector | list"}, {"c2", "Color | vector | list"}, {"c3", "Color | vector | list"}}, "None", "Draw triangle with interpolated colors, counter-clockwise vertex/color order", [](Args &a) -> Value {
+	bindAs(m, "DrawTriangleGradient", {{"v1", "Vector2 | vector | list"}, {"v2", "Vector2 | vector | list"}, {"v3", "Vector2 | vector | list"}, {"c1", "Color | vector | list"}, {"c2", "Color | vector | list"}, {"c3", "Color | vector | list"}}, "None", "Draw triangle with interpolated colors, counter-clockwise vertex/color order", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_triangle_gradient", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "v1", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "v2", a.line, a.col);
@@ -1021,7 +1021,7 @@ void registerGenerated0(Module &m) {
 		::DrawTriangleGradient(p0, p1, p2, p3, p4, p5);
 		return Value::None();
 	});
-	bindAs(m, "DrawTriangleLines", {{"v1", "Vector2 | vector | list"}, {"v2", "Vector2 | vector | list"}, {"v3", "Vector2 | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw triangle outline, counter-clockwise vertex order", [](Args &a) -> Value {
+	bindAs(m, "DrawTriangleLines", {{"v1", "Vector2 | vector | list"}, {"v2", "Vector2 | vector | list"}, {"v3", "Vector2 | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw triangle outline, counter-clockwise vertex order", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_triangle_lines", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "v1", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "v2", a.line, a.col);
@@ -1030,7 +1030,7 @@ void registerGenerated0(Module &m) {
 		::DrawTriangleLines(p0, p1, p2, p3);
 		return Value::None();
 	});
-	bindAs(m, "DrawTriangleLinesEx", {{"v1", "Vector2 | vector | list"}, {"v2", "Vector2 | vector | list"}, {"v3", "Vector2 | vector | list"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw triangle outline with line thickness, counter-clockwise vertex order", [](Args &a) -> Value {
+	bindAs(m, "DrawTriangleLinesEx", {{"v1", "Vector2 | vector | list"}, {"v2", "Vector2 | vector | list"}, {"v3", "Vector2 | vector | list"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw triangle outline with line thickness, counter-clockwise vertex order", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_triangle_lines_ex", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "v1", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "v2", a.line, a.col);
@@ -1039,27 +1039,27 @@ void registerGenerated0(Module &m) {
 		::DrawTriangleLinesEx(p0, p1, p2, (float)a.f(3), p4);
 		return Value::None();
 	});
-	bindAs(m, "DrawTriangleFan", {{"points", "list"}, {"color", "Color | vector | list"}}, "None", "Draw a triangle fan defined by points (first vertex is the center)", [](Args &a) -> Value {
+	bindAs(m, "DrawTriangleFan", {{"points", "list"}, {"color", "Color | vector | list"}}, "None", "Draw a triangle fan defined by points (first vertex is the center)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_triangle_fan", a.line, a.col);
 		std::vector<Vector2> p0; for (const auto &e : listOf(a.v(0), "points", a.line, a.col)) p0.push_back(Vector2_in(e, "points", a.line, a.col));
 		Color p2 = Color_in(a.v(1), "color", a.line, a.col);
 		::DrawTriangleFan(p0.data(), (int)p0.size(), p2);
 		return Value::None();
 	});
-	bindAs(m, "DrawTriangleStrip", {{"points", "list"}, {"color", "Color | vector | list"}}, "None", "Draw a triangle strip defined by points", [](Args &a) -> Value {
+	bindAs(m, "DrawTriangleStrip", {{"points", "list"}, {"color", "Color | vector | list"}}, "None", "Draw a triangle strip defined by points", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_triangle_strip", a.line, a.col);
 		std::vector<Vector2> p0; for (const auto &e : listOf(a.v(0), "points", a.line, a.col)) p0.push_back(Vector2_in(e, "points", a.line, a.col));
 		Color p2 = Color_in(a.v(1), "color", a.line, a.col);
 		::DrawTriangleStrip(p0.data(), (int)p0.size(), p2);
 		return Value::None();
 	});
-	bindAs(m, "DrawRectangle", {{"posX", "int"}, {"posY", "int"}, {"width", "int"}, {"height", "int"}, {"color", "Color | vector | list"}}, "None", "Draw a color-filled rectangle", [](Args &a) -> Value {
+	bindAs(m, "DrawRectangle", {{"posX", "int"}, {"posY", "int"}, {"width", "int"}, {"height", "int"}, {"color", "Color | vector | list"}}, "None", "Draw a color-filled rectangle", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_rectangle", a.line, a.col);
 		Color p4 = Color_in(a.v(4), "color", a.line, a.col);
 		::DrawRectangle((int)a.i(0), (int)a.i(1), (int)a.i(2), (int)a.i(3), p4);
 		return Value::None();
 	});
-	bindAs(m, "DrawRectangleV", {{"position", "Vector2 | vector | list"}, {"size", "Vector2 | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw a color-filled rectangle (Vector version)", [](Args &a) -> Value {
+	bindAs(m, "DrawRectangleV", {{"position", "Vector2 | vector | list"}, {"size", "Vector2 | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw a color-filled rectangle (Vector version)", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_rectangle_v", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "position", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "size", a.line, a.col);
@@ -1067,14 +1067,14 @@ void registerGenerated0(Module &m) {
 		::DrawRectangleV(p0, p1, p2);
 		return Value::None();
 	});
-	bindAs(m, "DrawRectangleRec", {{"rec", "Rectangle | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw a color-filled rectangle", [](Args &a) -> Value {
+	bindAs(m, "DrawRectangleRec", {{"rec", "Rectangle | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw a color-filled rectangle", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_rectangle_rec", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "rec", a.line, a.col);
 		Color p1 = Color_in(a.v(1), "color", a.line, a.col);
 		::DrawRectangleRec(p0, p1);
 		return Value::None();
 	});
-	bindAs(m, "DrawRectanglePro", {{"rec", "Rectangle | vector | list"}, {"origin", "Vector2 | vector | list"}, {"rotation", "float"}, {"color", "Color | vector | list"}}, "None", "Draw a color-filled rectangle with pro parameters", [](Args &a) -> Value {
+	bindAs(m, "DrawRectanglePro", {{"rec", "Rectangle | vector | list"}, {"origin", "Vector2 | vector | list"}, {"rotation", "float"}, {"color", "Color | vector | list"}}, "None", "Draw a color-filled rectangle with pro parameters", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_rectangle_pro", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "rec", a.line, a.col);
 		Vector2 p1 = Vector2_in(a.v(1), "origin", a.line, a.col);
@@ -1082,21 +1082,21 @@ void registerGenerated0(Module &m) {
 		::DrawRectanglePro(p0, p1, (float)a.f(2), p3);
 		return Value::None();
 	});
-	bindAs(m, "DrawRectangleGradientV", {{"posX", "int"}, {"posY", "int"}, {"width", "int"}, {"height", "int"}, {"top", "Color | vector | list"}, {"bottom", "Color | vector | list"}}, "None", "Draw a vertical-gradient-filled rectangle", [](Args &a) -> Value {
+	bindAs(m, "DrawRectangleGradientV", {{"posX", "int"}, {"posY", "int"}, {"width", "int"}, {"height", "int"}, {"top", "Color | vector | list"}, {"bottom", "Color | vector | list"}}, "None", "Draw a vertical-gradient-filled rectangle", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_rectangle_gradient_v", a.line, a.col);
 		Color p4 = Color_in(a.v(4), "top", a.line, a.col);
 		Color p5 = Color_in(a.v(5), "bottom", a.line, a.col);
 		::DrawRectangleGradientV((int)a.i(0), (int)a.i(1), (int)a.i(2), (int)a.i(3), p4, p5);
 		return Value::None();
 	});
-	bindAs(m, "DrawRectangleGradientH", {{"posX", "int"}, {"posY", "int"}, {"width", "int"}, {"height", "int"}, {"left", "Color | vector | list"}, {"right", "Color | vector | list"}}, "None", "Draw a horizontal-gradient-filled rectangle", [](Args &a) -> Value {
+	bindAs(m, "DrawRectangleGradientH", {{"posX", "int"}, {"posY", "int"}, {"width", "int"}, {"height", "int"}, {"left", "Color | vector | list"}, {"right", "Color | vector | list"}}, "None", "Draw a horizontal-gradient-filled rectangle", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_rectangle_gradient_h", a.line, a.col);
 		Color p4 = Color_in(a.v(4), "left", a.line, a.col);
 		Color p5 = Color_in(a.v(5), "right", a.line, a.col);
 		::DrawRectangleGradientH((int)a.i(0), (int)a.i(1), (int)a.i(2), (int)a.i(3), p4, p5);
 		return Value::None();
 	});
-	bindAs(m, "DrawRectangleGradientEx", {{"rec", "Rectangle | vector | list"}, {"col1", "Color | vector | list"}, {"col2", "Color | vector | list"}, {"col3", "Color | vector | list"}, {"col4", "Color | vector | list"}}, "None", "Draw a gradient-filled rectangle with custom vertex colors, counter-clockwise color order", [](Args &a) -> Value {
+	bindAs(m, "DrawRectangleGradientEx", {{"rec", "Rectangle | vector | list"}, {"col1", "Color | vector | list"}, {"col2", "Color | vector | list"}, {"col3", "Color | vector | list"}, {"col4", "Color | vector | list"}}, "None", "Draw a gradient-filled rectangle with custom vertex colors, counter-clockwise color order", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_rectangle_gradient_ex", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "rec", a.line, a.col);
 		Color p1 = Color_in(a.v(1), "col1", a.line, a.col);
@@ -1106,27 +1106,27 @@ void registerGenerated0(Module &m) {
 		::DrawRectangleGradientEx(p0, p1, p2, p3, p4);
 		return Value::None();
 	});
-	bindAs(m, "DrawRectangleLines", {{"posX", "int"}, {"posY", "int"}, {"width", "int"}, {"height", "int"}, {"color", "Color | vector | list"}}, "None", "Draw rectangle outline", [](Args &a) -> Value {
+	bindAs(m, "DrawRectangleLines", {{"posX", "int"}, {"posY", "int"}, {"width", "int"}, {"height", "int"}, {"color", "Color | vector | list"}}, "None", "Draw rectangle outline", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_rectangle_lines", a.line, a.col);
 		Color p4 = Color_in(a.v(4), "color", a.line, a.col);
 		::DrawRectangleLines((int)a.i(0), (int)a.i(1), (int)a.i(2), (int)a.i(3), p4);
 		return Value::None();
 	});
-	bindAs(m, "DrawRectangleLinesEx", {{"rec", "Rectangle | vector | list"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw rectangle outline with line thickness", [](Args &a) -> Value {
+	bindAs(m, "DrawRectangleLinesEx", {{"rec", "Rectangle | vector | list"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw rectangle outline with line thickness", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_rectangle_lines_ex", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "rec", a.line, a.col);
 		Color p2 = Color_in(a.v(2), "color", a.line, a.col);
 		::DrawRectangleLinesEx(p0, (float)a.f(1), p2);
 		return Value::None();
 	});
-	bindAs(m, "DrawRectangleRounded", {{"rec", "Rectangle | vector | list"}, {"roundness", "float"}, {"segments", "int"}, {"color", "Color | vector | list"}}, "None", "Draw rectangle with rounded edges", [](Args &a) -> Value {
+	bindAs(m, "DrawRectangleRounded", {{"rec", "Rectangle | vector | list"}, {"roundness", "float"}, {"segments", "int"}, {"color", "Color | vector | list"}}, "None", "Draw rectangle with rounded edges", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_rectangle_rounded", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "rec", a.line, a.col);
 		Color p3 = Color_in(a.v(3), "color", a.line, a.col);
 		::DrawRectangleRounded(p0, (float)a.f(1), (int)a.i(2), p3);
 		return Value::None();
 	});
-	bindAs(m, "DrawRectangleRoundedLines", {{"rec", "Rectangle | vector | list"}, {"roundness", "float"}, {"segments", "int"}, {"color", "Color | vector | list"}}, "None", "Draw rectangle lines with rounded edges", [](Args &a) -> Value {
+	bindAs(m, "DrawRectangleRoundedLines", {{"rec", "Rectangle | vector | list"}, {"roundness", "float"}, {"segments", "int"}, {"color", "Color | vector | list"}}, "None", "Draw rectangle lines with rounded edges", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_rectangle_rounded_lines", a.line, a.col);
 		Rectangle p0 = Rectangle_in(a.v(0), "rec", a.line, a.col);
 		Color p3 = Color_in(a.v(3), "color", a.line, a.col);

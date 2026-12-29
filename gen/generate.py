@@ -250,7 +250,7 @@ def in_stmt(k, dst, src, what, field, l='l', c='c'):
         return f'textInto({dst}, {n}, {src}, {W}, {l}, {c});'
     if et in ('float', 'int'):
         return f'numsInto({dst}, {n}, {src}, {W}, {l}, {c});'
-    return f'{{ const auto &xs = listOf({src}, {what}, {l}, {c}); if (xs.size() != {n}) throw ValueError(std::string({what}) + ".{field} needs {n} elements", {l}, {c}); for (int i = 0; i < {n}; i++) {dst}[i] = {et}_in(xs[i], {what}, {l}, {c}); }}'
+    return f'{{ const Value held = {src}; const auto &xs = listOf(held, {what}, {l}, {c}); if (xs.size() != {n}) throw ValueError(std::string({what}) + ".{field} needs {n} elements", {l}, {c}); for (int i = 0; i < {n}; i++) {dst}[i] = {et}_in(xs[i], {what}, {l}, {c}); }}'
 
 
 # --------------------------------------------------------------------------------------------- constants
@@ -492,7 +492,7 @@ def bind(f, mod):
         ret = 'str'
         body = [f'const char *r = {c};', 'std::string s = r ? r : "";']
         if name in FREE_RET:
-            body.append('MemFree((void *)r);')
+            body.append('MemFree(const_cast<char *>(r));')
         body += [*post, 'return Value::String(s);']
     elif rt in VALUES:
         ret, body = rt, [f'{rt} r = {c};', *post, f'return {rt}_out(r);']
@@ -546,7 +546,7 @@ def gen_functions():
             cover.append(f'{mod}\t{n}\tgenerated')
             pj = ', '.join('{"%s", "%s"}' % p for p in ps)
             body = '\n'.join('\t\t' + l for l in lines)
-            entries.append(f'\tbindAs(m, "{n}", {{{pj}}}, "{ret}", {json.dumps(doc_of(f))}, [](Args &a) -> Value {{\n{body}\n\t}});')
+            entries.append(f'\tbindAs(m, "{n}", {{{pj}}}, "{ret}", {json.dumps(doc_of(f))}, []([[maybe_unused]] Args &a) -> Value {{\n{body}\n\t}});')
     files = []
     per = (len(entries) + 3) // 4
     for k in range(4):

@@ -679,8 +679,8 @@ VrStereoConfig VrStereoConfig_in(const Value &v, const char *what, int l, int c)
 	VrStereoConfig x;
 	memset(&x, 0, sizeof x);
 	if (isA(v, VrStereoConfig_cls)) {
-		{ const auto &xs = listOf(fieldOf(v, "projection"), what, l, c); if (xs.size() != 2) throw ValueError(std::string(what) + ".projection needs 2 elements", l, c); for (int i = 0; i < 2; i++) x.projection[i] = Matrix_in(xs[i], what, l, c); }
-		{ const auto &xs = listOf(fieldOf(v, "view_offset"), what, l, c); if (xs.size() != 2) throw ValueError(std::string(what) + ".view_offset needs 2 elements", l, c); for (int i = 0; i < 2; i++) x.viewOffset[i] = Matrix_in(xs[i], what, l, c); }
+		{ const Value held = fieldOf(v, "projection"); const auto &xs = listOf(held, what, l, c); if (xs.size() != 2) throw ValueError(std::string(what) + ".projection needs 2 elements", l, c); for (int i = 0; i < 2; i++) x.projection[i] = Matrix_in(xs[i], what, l, c); }
+		{ const Value held = fieldOf(v, "view_offset"); const auto &xs = listOf(held, what, l, c); if (xs.size() != 2) throw ValueError(std::string(what) + ".view_offset needs 2 elements", l, c); for (int i = 0; i < 2; i++) x.viewOffset[i] = Matrix_in(xs[i], what, l, c); }
 		numsInto(x.leftLensCenter, 2, fieldOf(v, "left_lens_center"), what, "left_lens_center", l, c);
 		numsInto(x.rightLensCenter, 2, fieldOf(v, "right_lens_center"), what, "right_lens_center", l, c);
 		numsInto(x.leftScreenCenter, 2, fieldOf(v, "left_screen_center"), what, "left_screen_center", l, c);
@@ -693,8 +693,8 @@ VrStereoConfig VrStereoConfig_in(const Value &v, const char *what, int l, int c)
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 8)
 			throw ValueError(std::string(what) + ": a VrStereoConfig as a list has 8 elements (projection, view_offset, left_lens_center, right_lens_center, left_screen_center, right_screen_center, scale, scale_in)", l, c);
-		{ const auto &xs = listOf(e[0], what, l, c); if (xs.size() != 2) throw ValueError(std::string(what) + ".projection needs 2 elements", l, c); for (int i = 0; i < 2; i++) x.projection[i] = Matrix_in(xs[i], what, l, c); }
-		{ const auto &xs = listOf(e[1], what, l, c); if (xs.size() != 2) throw ValueError(std::string(what) + ".viewOffset needs 2 elements", l, c); for (int i = 0; i < 2; i++) x.viewOffset[i] = Matrix_in(xs[i], what, l, c); }
+		{ const Value held = e[0]; const auto &xs = listOf(held, what, l, c); if (xs.size() != 2) throw ValueError(std::string(what) + ".projection needs 2 elements", l, c); for (int i = 0; i < 2; i++) x.projection[i] = Matrix_in(xs[i], what, l, c); }
+		{ const Value held = e[1]; const auto &xs = listOf(held, what, l, c); if (xs.size() != 2) throw ValueError(std::string(what) + ".viewOffset needs 2 elements", l, c); for (int i = 0; i < 2; i++) x.viewOffset[i] = Matrix_in(xs[i], what, l, c); }
 		numsInto(x.leftLensCenter, 2, e[2], what, "leftLensCenter", l, c);
 		numsInto(x.rightLensCenter, 2, e[3], what, "rightLensCenter", l, c);
 		numsInto(x.leftScreenCenter, 2, e[4], what, "leftScreenCenter", l, c);
@@ -997,8 +997,8 @@ void registerStructs(Module &m) {
 		C.ctor({{"projection?", "list"}, {"view_offset?", "list"}, {"left_lens_center?", "list"}, {"right_lens_center?", "list"}, {"left_screen_center?", "list"}, {"right_screen_center?", "list"}, {"scale?", "list"}, {"scale_in?", "list"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			VrStereoConfig x;
 			memset(&x, 0, sizeof x);
-			if (a.has(0)) { const auto &xs = listOf(a.v(0), "VrStereoConfig", a.line, a.col); if (xs.size() != 2) throw ValueError(std::string("VrStereoConfig") + ".projection needs 2 elements", a.line, a.col); for (int i = 0; i < 2; i++) x.projection[i] = Matrix_in(xs[i], "VrStereoConfig", a.line, a.col); }
-			if (a.has(1)) { const auto &xs = listOf(a.v(1), "VrStereoConfig", a.line, a.col); if (xs.size() != 2) throw ValueError(std::string("VrStereoConfig") + ".viewOffset needs 2 elements", a.line, a.col); for (int i = 0; i < 2; i++) x.viewOffset[i] = Matrix_in(xs[i], "VrStereoConfig", a.line, a.col); }
+			if (a.has(0)) { const Value held = a.v(0); const auto &xs = listOf(held, "VrStereoConfig", a.line, a.col); if (xs.size() != 2) throw ValueError(std::string("VrStereoConfig") + ".projection needs 2 elements", a.line, a.col); for (int i = 0; i < 2; i++) x.projection[i] = Matrix_in(xs[i], "VrStereoConfig", a.line, a.col); }
+			if (a.has(1)) { const Value held = a.v(1); const auto &xs = listOf(held, "VrStereoConfig", a.line, a.col); if (xs.size() != 2) throw ValueError(std::string("VrStereoConfig") + ".viewOffset needs 2 elements", a.line, a.col); for (int i = 0; i < 2; i++) x.viewOffset[i] = Matrix_in(xs[i], "VrStereoConfig", a.line, a.col); }
 			if (a.has(2)) numsInto(x.leftLensCenter, 2, a.v(2), "VrStereoConfig", "leftLensCenter", a.line, a.col);
 			if (a.has(3)) numsInto(x.rightLensCenter, 2, a.v(3), "VrStereoConfig", "rightLensCenter", a.line, a.col);
 			if (a.has(4)) numsInto(x.leftScreenCenter, 2, a.v(4), "VrStereoConfig", "leftScreenCenter", a.line, a.col);

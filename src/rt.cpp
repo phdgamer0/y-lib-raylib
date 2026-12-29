@@ -526,7 +526,7 @@ Value Material_view(Material *p, ResP parent) {
 	std::map<unsigned int, Value> t, s;
 	return materialObject(o, t, s);
 }
-Value Materials_new(Material *ms, int count, int l, int c) {
+Value Materials_new(Material *ms, int count, int, int) {
 	std::vector<Value> out;
 	std::map<unsigned int, Value> t, s;
 	for (int i = 0; i < count; i++) {

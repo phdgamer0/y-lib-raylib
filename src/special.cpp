@@ -452,7 +452,7 @@ void registerSpecial(Module &m) {
 		needWindow("Texture.update_rec", L);
 		Texture t = *Texture_ptr(a.v(0), L);
 		Rectangle r = Rectangle_in(a.v(1), "rec", L);
-		if (r.x < 0 || r.y < 0 || r.width < 0 || r.height < 0 || r.x + r.width > t.width || r.y + r.height > t.height)
+		if (r.x < 0 || r.y < 0 || r.width < 0 || r.height < 0 || r.x + r.width > (float)t.width || r.y + r.height > (float)t.height)
 			throw ValueError("Texture.update_rec: the rectangle is not inside the texture", L);
 		std::string d = pixelsFor(a.v(2), (int)r.width, (int)r.height, t.format, "Texture.update_rec", L);
 		UpdateTextureRec(t, r, d.data());
@@ -545,7 +545,7 @@ void registerSpecial(Module &m) {
 		return r;
 	});
 	auto cpFn = [&m](const char *name, int (*f)(const char *, int *), const char *doc) {
-		bindAs(m, name, {{"text", "str"}, {"codepointSize?", "any"}}, "int", doc, [name, f](Args &a) -> Value {
+		bindAs(m, name, {{"text", "str"}, {"codepointSize?", "any"}}, "int", doc, [f](Args &a) -> Value {
 			std::string s = a.s(0);
 			int size = 0;
 			int r = f(s.c_str(), &size);
@@ -933,7 +933,7 @@ void registerSpecial(Module &m) {
 		Font_out(r);
 		return r;
 	});
-	bindAs(m, "GuiGetIcons", {}, "list[int]", "Get raygui icons data: 8 ints of 32 bits per 16x16 icon.", [](Args &a) -> Value {
+	bindAs(m, "GuiGetIcons", {}, "list[int]", "Get raygui icons data: 8 ints of 32 bits per 16x16 icon.", [](Args &) -> Value {
 		unsigned int *p = GuiGetIcons();
 		std::vector<Value> out;
 		for (int i = 0; i < RAYGUI_ICON_MAX_ICONS * YRAY_ICON_DATA_ELEMENTS; i++)
@@ -999,7 +999,7 @@ void registerSpecial(Module &m) {
 			for (auto &s : items)
 				ptrs.push_back(s.c_str());
 			int x = refInt(a, 2), act = refInt(a, 3), focus = refInt(a, 4);
-			int r = f(Rectangle_in(a.v(0), "bounds", L), (char **)ptrs.data(), (int)ptrs.size(), &x, &act, &focus);
+			int r = f(Rectangle_in(a.v(0), "bounds", L), const_cast<char **>(ptrs.data()), (int)ptrs.size(), &x, &act, &focus);
 			setRef(a, 2, Value::Int(x));
 			setRef(a, 3, Value::Int(act));
 			setRef(a, 4, Value::Int(focus));
