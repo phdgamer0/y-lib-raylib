@@ -38,10 +38,6 @@ FUNCTION: Raylib.export_data_as_code(data: list[int] | str, file_name: str) -> b
     Export data to code (.h), returns true on success [raylib: ExportDataAsCode]
 
 ----------------------------------------------------------------------------
-FUNCTION: Raylib.save_file_text(file_name: str, text: str) -> bool
-    Save text data to file (write), string must be '\0' terminated, returns true on success [raylib: SaveFileText]
-
-----------------------------------------------------------------------------
 FUNCTION: Raylib.file_rename(file_name: str, file_rename: str) -> int
     Rename file (if exists), returns 0 on success [raylib: FileRename]
 
@@ -328,6 +324,10 @@ FUNCTION: Raylib.save_file_data(file_name: str, data: list[int] | str) -> bool
 ----------------------------------------------------------------------------
 FUNCTION: Raylib.load_file_text(file_name: str) -> str
     Load text data from file. [raylib: LoadFileText]
+
+----------------------------------------------------------------------------
+FUNCTION: Raylib.save_file_text(file_name: str, text: str) -> bool
+    Save text data to file (write), returns true on success [raylib: SaveFileText]
 
 ----------------------------------------------------------------------------
 FUNCTION: Raylib.set_load_file_data_callback(callback: function | None) -> None

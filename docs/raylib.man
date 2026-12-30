@@ -36,10 +36,6 @@ Set the current threshold (minimum) log level [raylib: SetTraceLogLevel]
 .PP
 Export data to code (.h), returns true on success [raylib: ExportDataAsCode]
 .SH FUNCTION
-.B Raylib.save_file_text(file_name: str, text: str) \-> bool
-.PP
-Save text data to file (write), string must be '\\0' terminated, returns true on success [raylib: SaveFileText]
-.SH FUNCTION
 .B Raylib.file_rename(file_name: str, file_rename: str) \-> int
 .PP
 Rename file (if exists), returns 0 on success [raylib: FileRename]
@@ -327,6 +323,10 @@ Save bytes to file, returns true on success. [raylib: SaveFileData]
 .B Raylib.load_file_text(file_name: str) \-> str
 .PP
 Load text data from file. [raylib: LoadFileText]
+.SH FUNCTION
+.B Raylib.save_file_text(file_name: str, text: str) \-> bool
+.PP
+Save text data to file (write), returns true on success [raylib: SaveFileText]
 .SH FUNCTION
 .B Raylib.set_load_file_data_callback(callback: function | None) \-> None
 .PP
