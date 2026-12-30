@@ -1127,12 +1127,5 @@ void registerGenerated0(Module &m) {
 		::DrawRectangleRoundedLines(p0, (float)a.f(1), (int)a.i(2), p3);
 		return Value::None();
 	});
-	bindAs(m, "DrawRectangleRoundedLinesEx", {{"rec", "Rectangle | vector | list"}, {"roundness", "float"}, {"segments", "int"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw rectangle lines with rounded edges outline and line thickness", []([[maybe_unused]] Args &a) -> Value {
-		needWindow("Window.draw_rectangle_rounded_lines_ex", a.line, a.col);
-		Rectangle p0 = Rectangle_in(a.v(0), "rec", a.line, a.col);
-		Color p4 = Color_in(a.v(4), "color", a.line, a.col);
-		::DrawRectangleRoundedLinesEx(p0, (float)a.f(1), (int)a.i(2), (float)a.f(3), p4);
-		return Value::None();
-	});
 }
 } // namespace yray

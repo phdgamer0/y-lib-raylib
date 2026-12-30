@@ -96,7 +96,7 @@ library, runs `tests/` on the VM, from `.ymc` and as a native executable, and wr
   built from lists, raygui, and the window's lifetime.
 - `audio.ymm` opens the audio device and plays at volume 0.
 
-On Windows `Raylib.save_file_text` writes the bytes as given (raylib itself would turn each `\n` into `\r\n` there).
+`Raylib.save_file_text` writes the whole text as given on every system, also a `\0` inside it (raylib itself stops at the first `\0`, and on Windows turns each `\n` into `\r\n`).
 
 `gpu.ymm` and `audio.ymm` need a display with OpenGL and a sound device. On a machine without them (a CI runner) the test prints `SKIP` and the reason and stops; the lines before it are still compared.
 

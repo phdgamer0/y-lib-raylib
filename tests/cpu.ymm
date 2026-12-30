@@ -79,6 +79,7 @@ define function main(): {
     println(Raylib.decompress_data(data) === Raylib.load_codepoints("hello hello hello hello"), Raylib.encode_data_base64("hi"), Raylib.decode_data_base64("aGk="))
     println(Raylib.compute_crc32("abc"), length(Raylib.compute_sha256("abc")))
     println(Raylib.save_file_text("rl_test_tmp.txt", "one\ntwo"), Raylib.load_file_text("rl_test_tmp.txt"), length(Raylib.load_file_data("rl_test_tmp.txt")))
+    println(Raylib.save_file_text("rl_test_tmp.txt", "a\0b"), length(Raylib.load_file_data("rl_test_tmp.txt")))
     println(Raylib.get_file_extension("a/b.txt"), Raylib.get_file_name("a/b.txt"), Raylib.is_file_extension("x.png", ".png;.jpg"), length(Raylib.load_random_sequence(5, 1, 5)))
 
     ~ waves

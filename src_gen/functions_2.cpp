@@ -4,6 +4,13 @@
 
 namespace yray {
 void registerGenerated2(Module &m) {
+	bindAs(m, "DrawRay", {{"ray", "Ray | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw a ray line", []([[maybe_unused]] Args &a) -> Value {
+		needWindow("Ray.draw", a.line, a.col);
+		Ray p0 = Ray_in(a.v(0), "ray", a.line, a.col);
+		Color p1 = Color_in(a.v(1), "color", a.line, a.col);
+		::DrawRay(p0, p1);
+		return Value::None();
+	});
 	bindAs(m, "DrawGrid", {{"slices", "int"}, {"spacing", "float"}}, "None", "Draw a grid (centered at (0, 0, 0))", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_grid", a.line, a.col);
 		::DrawGrid((int)a.i(0), (float)a.f(1));
@@ -1177,13 +1184,6 @@ void registerGenerated2(Module &m) {
 	});
 	bindAs(m, "MatrixOrtho", {{"left", "float"}, {"right", "float"}, {"bottom", "float"}, {"top", "float"}, {"nearPlane", "float"}, {"farPlane", "float"}}, "Matrix", "", []([[maybe_unused]] Args &a) -> Value {
 		Matrix r = ::MatrixOrtho((double)a.f(0), (double)a.f(1), (double)a.f(2), (double)a.f(3), (double)a.f(4), (double)a.f(5));
-		return Matrix_out(r);
-	});
-	bindAs(m, "MatrixLookAt", {{"eye", "Vector3 | vector | list"}, {"target", "Vector3 | vector | list"}, {"up", "Vector3 | vector | list"}}, "Matrix", "", []([[maybe_unused]] Args &a) -> Value {
-		Vector3 p0 = Vector3_in(a.v(0), "eye", a.line, a.col);
-		Vector3 p1 = Vector3_in(a.v(1), "target", a.line, a.col);
-		Vector3 p2 = Vector3_in(a.v(2), "up", a.line, a.col);
-		Matrix r = ::MatrixLookAt(p0, p1, p2);
 		return Matrix_out(r);
 	});
 }

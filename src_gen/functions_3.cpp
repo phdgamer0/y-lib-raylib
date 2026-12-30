@@ -4,6 +4,13 @@
 
 namespace yray {
 void registerGenerated3(Module &m) {
+	bindAs(m, "MatrixLookAt", {{"eye", "Vector3 | vector | list"}, {"target", "Vector3 | vector | list"}, {"up", "Vector3 | vector | list"}}, "Matrix", "", []([[maybe_unused]] Args &a) -> Value {
+		Vector3 p0 = Vector3_in(a.v(0), "eye", a.line, a.col);
+		Vector3 p1 = Vector3_in(a.v(1), "target", a.line, a.col);
+		Vector3 p2 = Vector3_in(a.v(2), "up", a.line, a.col);
+		Matrix r = ::MatrixLookAt(p0, p1, p2);
+		return Matrix_out(r);
+	});
 	bindAs(m, "QuaternionAdd", {{"q1", "Quaternion | vector | list"}, {"q2", "Quaternion | vector | list"}}, "Quaternion", "", []([[maybe_unused]] Args &a) -> Value {
 		Quaternion p0 = Quaternion_in(a.v(0), "q1", a.line, a.col);
 		Quaternion p1 = Quaternion_in(a.v(1), "q2", a.line, a.col);
