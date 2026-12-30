@@ -1,4 +1,4 @@
-# 989 functions: 836 generated, 100 hand-written, 53 left out on purpose, 0 not bound
+# 989 functions: 835 generated, 101 hand-written, 53 left out on purpose, 0 not bound
 raylib	InitWindow	left out: a Window object opens the window
 raylib	CloseWindow	left out: the window closes when the last Window and GPU object go
 raylib	WindowShouldClose	generated
@@ -117,7 +117,7 @@ raylib	SaveFileData	hand-written (src/special.cpp)
 raylib	ExportDataAsCode	generated
 raylib	LoadFileText	hand-written (src/special.cpp)
 raylib	UnloadFileText	left out: text is a y-- str
-raylib	SaveFileText	generated
+raylib	SaveFileText	hand-written (src/special.cpp)
 raylib	SetLoadFileDataCallback	hand-written (src/special.cpp)
 raylib	SetSaveFileDataCallback	hand-written (src/special.cpp)
 raylib	SetLoadFileTextCallback	hand-written (src/special.cpp)

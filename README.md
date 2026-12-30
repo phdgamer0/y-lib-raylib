@@ -96,6 +96,10 @@ library, runs `tests/` on the VM, from `.ymc` and as a native executable, and wr
   built from lists, raygui, and the window's lifetime.
 - `audio.ymm` opens the audio device and plays at volume 0.
 
+On Windows `Raylib.save_file_text` writes the bytes as given (raylib itself would turn each `\n` into `\r\n` there).
+
+`gpu.ymm` and `audio.ymm` need a display with OpenGL and a sound device. On a machine without them (a CI runner) the test prints `SKIP` and the reason and stops; the lines before it are still compared.
+
 All three pass under AddressSanitizer.
 
 The bindings are generated: `gen/generate.py` reads `gen/api/*_api.json` (raylib's `tools/rlparser` output for

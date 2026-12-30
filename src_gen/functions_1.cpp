@@ -4,13 +4,6 @@
 
 namespace yray {
 void registerGenerated1(Module &m) {
-	bindAs(m, "DrawRectangleRoundedLinesEx", {{"rec", "Rectangle | vector | list"}, {"roundness", "float"}, {"segments", "int"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw rectangle lines with rounded edges outline and line thickness", []([[maybe_unused]] Args &a) -> Value {
-		needWindow("Window.draw_rectangle_rounded_lines_ex", a.line, a.col);
-		Rectangle p0 = Rectangle_in(a.v(0), "rec", a.line, a.col);
-		Color p4 = Color_in(a.v(4), "color", a.line, a.col);
-		::DrawRectangleRoundedLinesEx(p0, (float)a.f(1), (int)a.i(2), (float)a.f(3), p4);
-		return Value::None();
-	});
 	bindAs(m, "DrawPoly", {{"center", "Vector2 | vector | list"}, {"sides", "int"}, {"radius", "float"}, {"rotation", "float"}, {"color", "Color | vector | list"}}, "None", "Draw a polygon of n sides", []([[maybe_unused]] Args &a) -> Value {
 		needWindow("Window.draw_poly", a.line, a.col);
 		Vector2 p0 = Vector2_in(a.v(0), "center", a.line, a.col);
@@ -1445,6 +1438,13 @@ void registerGenerated1(Module &m) {
 		Vector2 p1 = Vector2_in(a.v(1), "size", a.line, a.col);
 		Color p2 = Color_in(a.v(2), "color", a.line, a.col);
 		::DrawPlane(p0, p1, p2);
+		return Value::None();
+	});
+	bindAs(m, "DrawRay", {{"ray", "Ray | vector | list"}, {"color", "Color | vector | list"}}, "None", "Draw a ray line", []([[maybe_unused]] Args &a) -> Value {
+		needWindow("Ray.draw", a.line, a.col);
+		Ray p0 = Ray_in(a.v(0), "ray", a.line, a.col);
+		Color p1 = Color_in(a.v(1), "color", a.line, a.col);
+		::DrawRay(p0, p1);
 		return Value::None();
 	});
 }

@@ -265,6 +265,14 @@ void registerSpecial(Module &m) {
 		UnloadFileText(p);
 		return Value::String(s);
 	});
+	bindAs(m, "SaveFileText", {{"fileName", "str"}, {"text", "str"}}, "bool", "Save text data to file (write), returns true on success", [](Args &a) -> Value {
+		std::string s0 = a.s(0), s1 = a.s(1);
+#ifdef _WIN32
+		if (saveTextFn.type == ValueType::NOTYPE || saveTextFn.type == ValueType::NONE) // no callback set: raylib writes text in text mode there, which turns each \n into \r\n: write the bytes as given, as on other systems
+			return Value::Bool(SaveFileData(s0.c_str(), (void *)s1.data(), (int)s1.size()));
+#endif
+		return Value::Bool(::SaveFileText(s0.c_str(), s1.c_str()));
+	});
 	bindAs(m, "SetLoadFileDataCallback", {{"callback", "function | None"}}, "None", "Set custom file binary data loader: callback(fileName) returns bytes (list[int] or str) or None. None restores raylib's loader.", [](Args &a) -> Value {
 		loadDataFn = a.has(0) ? a.v(0) : Value::None();
 		SetLoadFileDataCallback(a.has(0) ? loadDataCallback : nullptr);

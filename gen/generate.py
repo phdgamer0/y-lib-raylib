@@ -44,7 +44,7 @@ def canon(t):
 # ----------------------------------------------------------------------------------- functions written by hand
 SPECIAL = set('''
 SetShaderValue SetShaderValueV LoadRandomSequence TraceLog SetTraceLogCallback LoadFileData SaveFileData
-LoadFileText SetLoadFileDataCallback SetSaveFileDataCallback SetLoadFileTextCallback SetSaveFileTextCallback CompressData
+LoadFileText SaveFileText SetLoadFileDataCallback SetSaveFileDataCallback SetLoadFileTextCallback SetSaveFileTextCallback CompressData
 DecompressData EncodeDataBase64 DecodeDataBase64 ComputeMD5 ComputeSHA1 ComputeSHA256 SetAutomationEventList
 LoadImageAnim LoadImageAnimFromMemory ExportImageToMemory LoadImageColors LoadImagePalette UpdateTexture
 UpdateTextureRec GetPixelColor SetPixelColor LoadFontEx LoadFontFromMemory LoadFontData GenImageFontAtlas

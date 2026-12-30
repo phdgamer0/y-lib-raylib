@@ -528,12 +528,6 @@ void registerGenerated0(Module &m) {
 		bool r = ::ExportDataAsCode((const unsigned char *)p0.data(), (int)p0.size(), s2.c_str());
 		return Value::Bool(r);
 	});
-	bindAs(m, "SaveFileText", {{"fileName", "str"}, {"text", "str"}}, "bool", "Save text data to file (write), string must be '\\0' terminated, returns true on success", []([[maybe_unused]] Args &a) -> Value {
-		std::string s0 = a.s(0);
-		std::string s1 = a.s(1);
-		bool r = ::SaveFileText(s0.c_str(), s1.c_str());
-		return Value::Bool(r);
-	});
 	bindAs(m, "FileRename", {{"fileName", "str"}, {"fileRename", "str"}}, "int", "Rename file (if exists), returns 0 on success", []([[maybe_unused]] Args &a) -> Value {
 		std::string s0 = a.s(0);
 		std::string s1 = a.s(1);
@@ -1131,6 +1125,13 @@ void registerGenerated0(Module &m) {
 		Rectangle p0 = Rectangle_in(a.v(0), "rec", a.line, a.col);
 		Color p3 = Color_in(a.v(3), "color", a.line, a.col);
 		::DrawRectangleRoundedLines(p0, (float)a.f(1), (int)a.i(2), p3);
+		return Value::None();
+	});
+	bindAs(m, "DrawRectangleRoundedLinesEx", {{"rec", "Rectangle | vector | list"}, {"roundness", "float"}, {"segments", "int"}, {"thick", "float"}, {"color", "Color | vector | list"}}, "None", "Draw rectangle lines with rounded edges outline and line thickness", []([[maybe_unused]] Args &a) -> Value {
+		needWindow("Window.draw_rectangle_rounded_lines_ex", a.line, a.col);
+		Rectangle p0 = Rectangle_in(a.v(0), "rec", a.line, a.col);
+		Color p4 = Color_in(a.v(4), "color", a.line, a.col);
+		::DrawRectangleRoundedLinesEx(p0, (float)a.f(1), (int)a.i(2), (float)a.f(3), p4);
 		return Value::None();
 	});
 }

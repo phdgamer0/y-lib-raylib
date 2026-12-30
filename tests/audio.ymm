@@ -4,7 +4,11 @@ define function main(): {
     Raylib.set_trace_log_level(Raylib.LogLevel.ERROR)
     println(Raylib.AudioDevice.is_ready())
     let w = Raylib.Wave("tone.wav")
-    let s = w.to_sound()
+    let s = None
+    try: { s = w.to_sound() } catch IOError as e do: {
+        println("SKIP no audio device: " + e.message) ~ a machine without a sound device cannot run the rest
+        return
+    }
     println(Raylib.AudioDevice.is_ready(), s.frame_count, s.stream.channels, s.is_valid())
     Raylib.AudioDevice.set_master_volume(0.0)
     println(Raylib.AudioDevice.master_volume())

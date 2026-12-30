@@ -11,7 +11,11 @@ define function snap(target): {
 define function main(): {
     Raylib.set_trace_log_level(Raylib.LogLevel.ERROR)
     Raylib.set_config_flags(Raylib.Flag.WINDOW_HIDDEN)
-    let win = Raylib.Window(320, 240, "y-- raylib test")
+    let win = None
+    try: { win = Raylib.Window(320, 240, "y-- raylib test") } catch IOError as e do: {
+        println("SKIP no window: " + e.message) ~ a machine without a display or an OpenGL driver cannot run this test
+        return
+    }
     win.set_target_fps(60)
     println(win.is_ready(), win.screen_width(), win.screen_height(), win.is_state(Raylib.Flag.WINDOW_HIDDEN), win.is_state(Raylib.Flag.WINDOW_HIDDEN, Raylib.Flag.WINDOW_RESIZABLE))
     win.set_state(Raylib.Flag.WINDOW_RESIZABLE, Raylib.Flag.WINDOW_ALWAYS_RUN)
