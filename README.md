@@ -112,3 +112,12 @@ function belongs to and its y-- name. Do not edit `src_gen/`. `src_gen/coverage.
 - Audio callbacks and processors: they run on the audio thread, where y-- code never runs.
 - Native pointers: `GetWindowHandle`, `rlGetProcAddress`, `rlLoadExtensions`, `rlEnableStatePointer`.
 - Not run here: a visible window with real input, gamepads, VR, model files with animations, and sound you can hear.
+
+## Code of other projects
+
+The library file contains these projects on every system, linked statically. CMake downloads them and checks their SHA-256.
+
+- raylib 6.2. zlib licence: [LICENSE](https://github.com/raysan5/raylib/blob/6.2/LICENSE).
+- GLFW, which comes with raylib. zlib licence: [LICENSE.md](https://github.com/raysan5/raylib/blob/6.2/src/external/glfw/LICENSE.md).
+- The single-file libraries in raylib's [src/external](https://github.com/raysan5/raylib/tree/6.2/src/external) (stb, miniaudio, dr_libs, cgltf, qoi and others). Each file names its own licence in its header: public domain, MIT, zlib or the like.
+- raygui 5.0. zlib licence: [LICENSE](https://github.com/raysan5/raygui/blob/5.0/LICENSE).
