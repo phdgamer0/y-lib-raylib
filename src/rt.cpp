@@ -847,11 +847,20 @@ void registerResources(Module &m) {
 		addClass(&C);
 		return C;
 	};
+	// the fields that always hold one type: the strict checker and native programs know it then (enum fields and objects are left out)
+	auto fields = [](Class *C, const char *type, std::initializer_list<const char *> names) {
+		for (const char *n : names) C->property(n, type, "");
+	};
 	res(Image_cls, "Image", "An image in CPU memory (fields width, height, mipmaps, format). Made by LoadImage, GenImage*, ImageCopy and the like; freed when the last reference goes.");
+	fields(Image_cls, "int", {"width", "height", "mipmaps"});
 	res(Texture_cls, "Texture", "An image in GPU memory (fields id, width, height, mipmaps, format). Needs a Window and keeps it open; unloaded when the last reference goes. Texture2D and TextureCubemap are the same class.");
+	fields(Texture_cls, "int", {"id", "width", "height", "mipmaps"});
 	res(RenderTexture_cls, "RenderTexture", "A framebuffer to draw into (fields id, texture, depth). RenderTexture2D is the same class.");
+	fields(RenderTexture_cls, "int", {"id"});
 	res(Font_cls, "Font", "A font (fields base_size, glyph_count, glyph_padding, texture, recs).");
+	fields(Font_cls, "int", {"base_size", "glyph_count", "glyph_padding"});
 	Class &ME = res(Mesh_cls, "Mesh", "Vertex data (fields vertex_count, triangle_count, bone_count, vao_id). Made by GenMesh* or Mesh({...}); read and change the arrays with get_array and set_array.");
+	fields(Mesh_cls, "int", {"vertex_count", "triangle_count", "bone_count", "vao_id"});
 	// a mesh built from y-- lists: raylib's arrays, allocated the way UnloadMesh frees them
 	struct MeshArray {
 		const char *name;
@@ -958,15 +967,27 @@ void registerResources(Module &m) {
 		return Value::None();
 	});
 	res(Shader_cls, "Shader", "A shader program (fields id, locs). Setting an element of locs takes effect at the next call that uses the shader.");
+	fields(Shader_cls, "int", {"id"});
 	res(Material_cls, "Material", "A shader with texture maps (fields shader, maps: a list of MaterialMap, params). Changes to the fields take effect at the next call that uses the material or its model.");
 	res(Model_cls, "Model", "Meshes with materials (fields transform, mesh_count, material_count, meshes, materials, mesh_material, bone_count, bones). Set transform, meshMaterial or a material's shader and maps directly; textures and shaders stay alive while the model uses them.");
+	fields(Model_cls, "int", {"mesh_count", "material_count", "bone_count"});
 	res(ModelAnimation_cls, "ModelAnimation", "One animation of a model file (fields name, bone_count, keyframe_count), from LoadModelAnimations.");
+	fields(ModelAnimation_cls, "int", {"bone_count", "keyframe_count"});
+	fields(ModelAnimation_cls, "str", {"name"});
 	res(Wave_cls, "Wave", "Audio samples in CPU memory (fields frame_count, sample_rate, sample_size, channels).");
+	fields(Wave_cls, "int", {"frame_count", "sample_rate", "sample_size", "channels"});
 	res(Sound_cls, "Sound", "A sound loaded into the audio device (fields frame_count, stream). Opens the audio device and keeps it open.");
+	fields(Sound_cls, "int", {"frame_count"});
 	res(Music_cls, "Music", "Streamed music (fields frame_count, looping, ctx_type, stream). Set looping directly. Opens the audio device and keeps it open.");
+	fields(Music_cls, "int", {"frame_count", "ctx_type"});
+	fields(Music_cls, "bool", {"looping"});
 	res(AudioStream_cls, "AudioStream", "A raw stream fed with UpdateAudioStream (fields sample_rate, sample_size, channels). Opens the audio device and keeps it open.");
+	fields(AudioStream_cls, "int", {"sample_rate", "sample_size", "channels"});
 	res(AutomationEventList_cls, "AutomationEventList", "Recorded input events (fields capacity, count, events), refreshed whenever the list is passed to a function.");
+	fields(AutomationEventList_cls, "int", {"capacity", "count"});
 	res(rlRenderBatch_cls, "rlRenderBatch", "An rlgl render batch (fields buffer_count, current_buffer, draw_counter, current_depth).");
+	fields(rlRenderBatch_cls, "int", {"buffer_count", "current_buffer", "draw_counter"});
+	fields(rlRenderBatch_cls, "float", {"current_depth"});
 
 	Class &W = res(Window_cls, "Window", "The window and its OpenGL context. Create one before drawing or loading anything for the GPU; it closes when this object and every GPU object (texture, shader, model, ...) are gone. Set flags with SetConfigFlags before creating it.");
 	W.ctor({{"width", "int"}, {"height", "int"}, {"title", "str"}}, "Open the window (InitWindow). Only one window can be open.", [](Args &a) -> void * {
@@ -991,6 +1012,7 @@ void registerResources(Module &m) {
 
 	Class &G = m.cls("GlyphInfo", "A glyph: value (codepoint), offsetX, offsetY, advanceX, image (an Image or None).");
 	GlyphInfo_cls = &G;
+	fields(&G, "int", {"value", "offset_x", "offset_y", "advance_x"});
 	addClass(&G);
 	G.ctor({{"value?", "int"}, {"offsetX?", "int"}, {"offsetY?", "int"}, {"advanceX?", "int"}, {"image?", "Image"}}, "Every field is optional.", [](Args &a) -> void * {
 		const char *names[] = {"value", "offset_x", "offset_y", "advance_x"};
@@ -1001,6 +1023,7 @@ void registerResources(Module &m) {
 	});
 	Class &MM = m.cls("MaterialMap", "One map of a Material: texture (a Texture), color (a Color), value (a float).");
 	MaterialMap_cls = &MM;
+	fields(&MM, "float", {"value"});
 	addClass(&MM);
 	MM.ctor({{"texture?", "Texture"}, {"color?", "Color | list"}, {"value?", "float"}}, "Every field is optional.", [](Args &a) -> void * {
 		setField(a.all[0], "texture", a.has(0) ? a.v(0) : Value::None());

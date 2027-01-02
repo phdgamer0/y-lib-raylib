@@ -200,6 +200,10 @@ def gen_structs():
         params = ', '.join('{"%s?", "%s"}' % (yfield(f['name']), ENUM_FIELDS.get((v, f['name']), ytype_field(field_kind(f['type'])))) for f in fs)
         o.append(f'\t{{\n\t\tClass &C = m.cls("{v}", {json.dumps(desc + ". A value: fields " + ", ".join(yfield(f["name"]) for f in fs) + "; a vector <...> or list in this order is accepted wherever a " + v + " is asked.")});')
         o.append(f'\t\t{v}_cls = &C;\n\t\taddClass(&C);')
+        for f in fs: # the fields that always hold one type: an enum field takes members, a struct field a vector or a list too
+            y = ytype_field(field_kind(f['type']))
+            if y in ('float', 'int', 'bool', 'str') and (v, f['name']) not in ENUM_FIELDS:
+                o.append(f'\t\tC.property("{yfield(f["name"])}", "{y}", {json.dumps(f.get("description", ""))});')
         o.append(f'\t\tC.ctor({{{params}}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {{')
         o.append(f'\t\t\t{v} x;\n\t\t\tmemset(&x, 0, sizeof x);')
         for i, f in enumerate(fs):

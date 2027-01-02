@@ -744,6 +744,8 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("Vector2", "Vector2, 2 components. A value: fields x, y; a vector <...> or list in this order is accepted wherever a Vector2 is asked.");
 		Vector2_cls = &C;
 		addClass(&C);
+		C.property("x", "float", "Vector x component");
+		C.property("y", "float", "Vector y component");
 		C.ctor({{"x?", "float"}, {"y?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			Vector2 x;
 			memset(&x, 0, sizeof x);
@@ -757,6 +759,9 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("Vector3", "Vector3, 3 components. A value: fields x, y, z; a vector <...> or list in this order is accepted wherever a Vector3 is asked.");
 		Vector3_cls = &C;
 		addClass(&C);
+		C.property("x", "float", "Vector x component");
+		C.property("y", "float", "Vector y component");
+		C.property("z", "float", "Vector z component");
 		C.ctor({{"x?", "float"}, {"y?", "float"}, {"z?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			Vector3 x;
 			memset(&x, 0, sizeof x);
@@ -771,6 +776,10 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("Vector4", "Vector4, 4 components. A value: fields x, y, z, w; a vector <...> or list in this order is accepted wherever a Vector4 is asked.");
 		Vector4_cls = &C;
 		addClass(&C);
+		C.property("x", "float", "Vector x component");
+		C.property("y", "float", "Vector y component");
+		C.property("z", "float", "Vector z component");
+		C.property("w", "float", "Vector w component");
 		C.ctor({{"x?", "float"}, {"y?", "float"}, {"z?", "float"}, {"w?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			Vector4 x;
 			memset(&x, 0, sizeof x);
@@ -786,6 +795,10 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("Quaternion", "Quaternion, 4 components (x, y, z, w). A value: fields x, y, z, w; a vector <...> or list in this order is accepted wherever a Quaternion is asked.");
 		Quaternion_cls = &C;
 		addClass(&C);
+		C.property("x", "float", "Vector x component");
+		C.property("y", "float", "Vector y component");
+		C.property("z", "float", "Vector z component");
+		C.property("w", "float", "Vector w component");
 		C.ctor({{"x?", "float"}, {"y?", "float"}, {"z?", "float"}, {"w?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			Quaternion x;
 			memset(&x, 0, sizeof x);
@@ -801,6 +814,22 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("Matrix", "Matrix, 4x4 components, column major, OpenGL style, right-handed. A value: fields m0, m4, m8, m12, m1, m5, m9, m13, m2, m6, m10, m14, m3, m7, m11, m15; a vector <...> or list in this order is accepted wherever a Matrix is asked.");
 		Matrix_cls = &C;
 		addClass(&C);
+		C.property("m0", "float", "Matrix first row (4 components)");
+		C.property("m4", "float", "Matrix first row (4 components)");
+		C.property("m8", "float", "Matrix first row (4 components)");
+		C.property("m12", "float", "Matrix first row (4 components)");
+		C.property("m1", "float", "Matrix second row (4 components)");
+		C.property("m5", "float", "Matrix second row (4 components)");
+		C.property("m9", "float", "Matrix second row (4 components)");
+		C.property("m13", "float", "Matrix second row (4 components)");
+		C.property("m2", "float", "Matrix third row (4 components)");
+		C.property("m6", "float", "Matrix third row (4 components)");
+		C.property("m10", "float", "Matrix third row (4 components)");
+		C.property("m14", "float", "Matrix third row (4 components)");
+		C.property("m3", "float", "Matrix fourth row (4 components)");
+		C.property("m7", "float", "Matrix fourth row (4 components)");
+		C.property("m11", "float", "Matrix fourth row (4 components)");
+		C.property("m15", "float", "Matrix fourth row (4 components)");
 		C.ctor({{"m0?", "float"}, {"m4?", "float"}, {"m8?", "float"}, {"m12?", "float"}, {"m1?", "float"}, {"m5?", "float"}, {"m9?", "float"}, {"m13?", "float"}, {"m2?", "float"}, {"m6?", "float"}, {"m10?", "float"}, {"m14?", "float"}, {"m3?", "float"}, {"m7?", "float"}, {"m11?", "float"}, {"m15?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			Matrix x;
 			memset(&x, 0, sizeof x);
@@ -828,6 +857,10 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("Color", "Color, 4 components, R8G8B8A8 (32bit). A value: fields r, g, b, a; a vector <...> or list in this order is accepted wherever a Color is asked.");
 		Color_cls = &C;
 		addClass(&C);
+		C.property("r", "int", "Color red value");
+		C.property("g", "int", "Color green value");
+		C.property("b", "int", "Color blue value");
+		C.property("a", "int", "Color alpha value");
 		C.ctor({{"r?", "int"}, {"g?", "int"}, {"b?", "int"}, {"a?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			Color x;
 			memset(&x, 0, sizeof x);
@@ -843,6 +876,10 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("Rectangle", "Rectangle, 4 components. A value: fields x, y, width, height; a vector <...> or list in this order is accepted wherever a Rectangle is asked.");
 		Rectangle_cls = &C;
 		addClass(&C);
+		C.property("x", "float", "Rectangle top-left corner position x");
+		C.property("y", "float", "Rectangle top-left corner position y");
+		C.property("width", "float", "Rectangle width");
+		C.property("height", "float", "Rectangle height");
 		C.ctor({{"x?", "float"}, {"y?", "float"}, {"width?", "float"}, {"height?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			Rectangle x;
 			memset(&x, 0, sizeof x);
@@ -858,6 +895,10 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("NPatchInfo", "NPatchInfo, n-patch layout info. A value: fields source, left, top, right, bottom, layout; a vector <...> or list in this order is accepted wherever a NPatchInfo is asked.");
 		NPatchInfo_cls = &C;
 		addClass(&C);
+		C.property("left", "int", "Left border offset");
+		C.property("top", "int", "Top border offset");
+		C.property("right", "int", "Right border offset");
+		C.property("bottom", "int", "Bottom border offset");
 		C.ctor({{"source?", "Rectangle | vector | list"}, {"left?", "int"}, {"top?", "int"}, {"right?", "int"}, {"bottom?", "int"}, {"layout?", "NPatchLayout"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			NPatchInfo x;
 			memset(&x, 0, sizeof x);
@@ -875,6 +916,7 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("Camera3D", "Camera, defines position/orientation in 3d space. A value: fields position, target, up, fovy, projection; a vector <...> or list in this order is accepted wherever a Camera3D is asked.");
 		Camera3D_cls = &C;
 		addClass(&C);
+		C.property("fovy", "float", "Camera field-of-view aperture in Y (degrees) in perspective, used as near plane height in world units in orthographic");
 		C.ctor({{"position?", "Vector3 | vector | list"}, {"target?", "Vector3 | vector | list"}, {"up?", "Vector3 | vector | list"}, {"fovy?", "float"}, {"projection?", "CameraProjection"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			Camera3D x;
 			memset(&x, 0, sizeof x);
@@ -891,6 +933,8 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("Camera2D", "Camera2D, defines position/orientation in 2d space. A value: fields offset, target, rotation, zoom; a vector <...> or list in this order is accepted wherever a Camera2D is asked.");
 		Camera2D_cls = &C;
 		addClass(&C);
+		C.property("rotation", "float", "Camera rotation in degrees (pivots around target)");
+		C.property("zoom", "float", "Camera zoom (scaling around target), must not be set to 0, set to 1.0f for no scale");
 		C.ctor({{"offset?", "Vector2 | vector | list"}, {"target?", "Vector2 | vector | list"}, {"rotation?", "float"}, {"zoom?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			Camera2D x;
 			memset(&x, 0, sizeof x);
@@ -919,6 +963,8 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("RayCollision", "RayCollision, ray hit information. A value: fields hit, distance, point, normal; a vector <...> or list in this order is accepted wherever a RayCollision is asked.");
 		RayCollision_cls = &C;
 		addClass(&C);
+		C.property("hit", "bool", "Did the ray hit something?");
+		C.property("distance", "float", "Distance to the nearest hit");
 		C.ctor({{"hit?", "bool"}, {"distance?", "float"}, {"point?", "Vector3 | vector | list"}, {"normal?", "Vector3 | vector | list"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			RayCollision x;
 			memset(&x, 0, sizeof x);
@@ -961,6 +1007,8 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("BoneInfo", "Bone, skeletal animation bone. A value: fields name, parent; a vector <...> or list in this order is accepted wherever a BoneInfo is asked.");
 		BoneInfo_cls = &C;
 		addClass(&C);
+		C.property("name", "str", "Bone name");
+		C.property("parent", "int", "Bone parent");
 		C.ctor({{"name?", "str"}, {"parent?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			BoneInfo x;
 			memset(&x, 0, sizeof x);
@@ -974,6 +1022,13 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("VrDeviceInfo", "VrDeviceInfo, Head-Mounted-Display device parameters. A value: fields h_resolution, v_resolution, h_screen_size, v_screen_size, eye_to_screen_distance, lens_separation_distance, interpupillary_distance, lens_distortion_values, chroma_ab_correction; a vector <...> or list in this order is accepted wherever a VrDeviceInfo is asked.");
 		VrDeviceInfo_cls = &C;
 		addClass(&C);
+		C.property("h_resolution", "int", "Horizontal resolution in pixels");
+		C.property("v_resolution", "int", "Vertical resolution in pixels");
+		C.property("h_screen_size", "float", "Horizontal size in meters");
+		C.property("v_screen_size", "float", "Vertical size in meters");
+		C.property("eye_to_screen_distance", "float", "Distance between eye and display in meters");
+		C.property("lens_separation_distance", "float", "Lens separation distance in meters");
+		C.property("interpupillary_distance", "float", "IPD (distance between pupils) in meters");
 		C.ctor({{"h_resolution?", "int"}, {"v_resolution?", "int"}, {"h_screen_size?", "float"}, {"v_screen_size?", "float"}, {"eye_to_screen_distance?", "float"}, {"lens_separation_distance?", "float"}, {"interpupillary_distance?", "float"}, {"lens_distortion_values?", "list"}, {"chroma_ab_correction?", "list"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			VrDeviceInfo x;
 			memset(&x, 0, sizeof x);
@@ -1013,6 +1068,8 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("AutomationEvent", "Automation event. A value: fields frame, type, params; a vector <...> or list in this order is accepted wherever a AutomationEvent is asked.");
 		AutomationEvent_cls = &C;
 		addClass(&C);
+		C.property("frame", "int", "Event frame");
+		C.property("type", "int", "Event type (AutomationEventType)");
 		C.ctor({{"frame?", "int"}, {"type?", "int"}, {"params?", "list"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			AutomationEvent x;
 			memset(&x, 0, sizeof x);

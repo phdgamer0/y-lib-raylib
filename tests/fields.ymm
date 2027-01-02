@@ -1,0 +1,31 @@
+#mode=strict
+~ the fields of the value classes have their types: arithmetic, parameters and inference work in a strict program
+import Raylib
+define function half(const x: float) -> float: { return x / 2.0 }
+define function area(const r: Raylib.Rectangle) -> float: { return r.width * r.height }
+define function main() -> None: {
+   let v := Raylib.Vector2(3.5, 4.0)
+   let const w: float = v.x
+   println(w, half(v.y), v.x * 2.0 + v.y, v.x < v.y, max(v.x, 2.0))
+   v.x += 1.5
+   v.y = half(v.x)
+   println(v.x, v.y, v)
+   println(area(Raylib.Rectangle(0.0, 0.0, 3.0, 5.0)))
+   let const c := Raylib.Color(200, 100, 50, 255)
+   let const light := (c.r + c.g + c.b) // 3
+   println(light, c.r === 200, f"{v.x:.3f}")
+   let xs: list[float] = []
+   for let i = 0 if i < 3 then i++ do: { xs.append(v.x * i) }
+   println(xs)
+   ~ an image: whole numbers
+   let const im := Raylib.Image.gen_color(6, 4, c)
+   let pixels := im.width * im.height
+   pixels += im.mipmaps
+   println(pixels)
+   ~ a field that also takes a vector or a list keeps doing so
+   let cam := Raylib.Camera2D(v, [5, 6], 0.0, 1.0)
+   cam.target = <1.0, 2.0>
+   println(cam.offset, cam.target, cam.zoom + cam.rotation)
+   let const hit := Raylib.RayCollision(true, 2.5)
+   println("hit" if hit.hit else "missed", hit.distance)
+}
